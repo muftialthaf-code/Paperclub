@@ -322,27 +322,27 @@
     {
       "id": "np-likely",
       "english": {
-        "Easy": 40,
-        "Medium": 40,
-        "Hard": 38
+        "Easy": 100,
+        "Medium": 100,
+        "Hard": 100
       },
       "arabic": {
-        "Easy": 40,
-        "Medium": 40,
-        "Hard": 38
+        "Easy": 100,
+        "Medium": 100,
+        "Hard": 100
       }
     },
     {
       "id": "np-hottakes",
       "english": {
-        "Easy": 35,
-        "Medium": 35,
-        "Hard": 31
+        "Easy": 100,
+        "Medium": 100,
+        "Hard": 100
       },
       "arabic": {
-        "Easy": 35,
-        "Medium": 35,
-        "Hard": 31
+        "Easy": 100,
+        "Medium": 100,
+        "Hard": 100
       }
     }
   ]
