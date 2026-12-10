@@ -92,7 +92,7 @@ function App({venue}:{venue?:VenueRuntime}={}) {
     const locale=useLocale();
     const club = useClub();const account=useAccount();const privateScope=venue?'venue:'+venue.access.venue.id:account.user?account.user.id+':'+(account.selected?.id||'setup'):undefined;
     const [soundEnabled, setSoundEnabled] = useSaved<boolean>('pc-timer-sound', true);
-    const [recordOpen, setRecordOpen] = useState(false);const recordedRun=React.useRef('');const completedRun=React.useRef('');
+    const [recordOpen, setRecordOpen] = useState(false);const recordedRun=React.useRef('');const completedRun=React.useRef('');const reportedRounds=React.useRef({id:'',n:0});
     const [page, setPage] = useState(()=>venue?'Game Library':new URLSearchParams(location.search).has('signedin')?'Game Library':location.pathname.startsWith('/account')?'Account':new URLSearchParams(location.search).has('account')?'Clubhouse':'Home');
     const [mobile, setMobile] = useState(false);
     const [favs, setFavs] = useSaved<string[]>('pc-favs', []);
@@ -118,6 +118,8 @@ function App({venue}:{venue?:VenueRuntime}={}) {
     useEffect(() => { const t = setInterval(() => setTick(Date.now()), 200); return () => clearInterval(t); }, []);
     const g = games.find(x => x.id === session?.game);
     useEffect(()=>{if(venue&&playing&&session?.id&&recordedRun.current!==session.id){recordedRun.current=session.id;venue.recordStart(session.id,session.game)}},[venue,playing,session?.id]);
+    const roundsDone=session?Math.max(0,(session.noProps?session.noProps.round:session.round)-1):0;
+    useEffect(()=>{if(venue&&playing&&session?.id&&roundsDone>0){const r=reportedRounds.current;if(r.id!==session.id){r.id=session.id;r.n=0}if(roundsDone>r.n){r.n=roundsDone;venue.recordRounds(session.id,roundsDone)}}},[venue,playing,session?.id,roundsDone]);
     useEffect(()=>{if(venue&&session?.completed&&session.id&&completedRun.current!==session.id){completedRun.current=session.id;venue.recordComplete(session.id)}},[venue,session?.completed,session?.id]);
     useEffect(()=>()=>{if(venue)for(const key of privateGameState.keys())if(key.startsWith('private:venue:'))privateGameState.delete(key)},[venue?.access.venue.id]);
     const remaining = session?.deadline ? Math.max(0, Math.ceil((session.deadline - tick) / 1000)) : session?.seconds || 0;

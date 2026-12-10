@@ -52,6 +52,8 @@ try{
    const size=await digits.evaluate(el=>parseFloat(getComputedStyle(el).fontSize));assert.ok(size>=110,'digits are table-sized: '+size);
    const box=(await big.boundingBox())!;assert.ok(box.width>=389&&box.height>=843,'full screen: '+JSON.stringify(box));
    await p2.screenshot({path:output+'/big-timer.png'});await big.getByRole('button',{name:'Hide the big timer'}).click();assert.equal(await p2.getByRole('timer',{name:'Time left'}).count(),0,'the big timer can be hidden')}
+  {const roundCalls:string[]=[];p2.on('request',r=>{if(/\/runs\/[^/]+\/rounds$/.test(r.url()))roundCalls.push(r.postData()||'')});
+   await p2.getByRole('button',{name:'Next round'}).click();await p2.waitForTimeout(800);assert.deepEqual(roundCalls,['{"rounds":1}'],'finishing round one reports one round played, with no player data')}
   await p2.screenshot({path:output+'/venue-cafe-menu.png',fullPage:true});assert.equal(await p2.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false)}
  assert.deepEqual(errors,[]);console.log('PASS: venue homepage promo, featured game, tenant categories, Arabic labels and mobile fit. Screenshots: '+output);
 }finally{await browser?.close();if(server)await new Promise<void>(r=>server!.close(()=>r()));await pool.end();await master.query('DROP SCHEMA '+schema+' CASCADE');await master.end()}
