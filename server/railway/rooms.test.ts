@@ -50,3 +50,9 @@ test('Table Vote: Menu Vote accepts only two different items from the venue menu
  const s=r.round('L1',h.code,h.key,{a:'Karak tea',b:'كيكة التمر'},menu);assert.equal(s.prompt!.a,'Karak tea');assert.equal(s.phase,'voting');
 });
 test('Table Vote: the polling interval is a single shared constant',async()=>{const{ROOM_POLL_MS}=await import('../../src/business/roomConfig');assert.equal(ROOM_POLL_MS,1500)});
+test('Table Vote: the Friends dilemmas are accepted in English and Arabic, invented pairs are still refused',async()=>{
+ const{friendsDilemmas}=await import('../../src/content/cafeContent');const{arabicFriendsDilemmas}=await import('../../src/arabic/cafeContent');
+ const r=new Rooms();const h=r.create('L1','rather','Host');
+ for(const d of [friendsDilemmas[0],arabicFriendsDilemmas[0]])r.round('L1',h.code,h.key,{a:d.a,b:d.b});
+ err(()=>r.round('L1',h.code,h.key,{a:'Always be right',b:'Never be wrong'}),'prompt_not_allowed');
+});

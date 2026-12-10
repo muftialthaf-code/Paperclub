@@ -1,6 +1,6 @@
 import React,{useCallback,useEffect,useMemo,useRef,useState}from'react';
 import{b,request,message,useBusinessLocale}from'./api';
-import{dilemmaPools}from'../creativeGames';import{arabicDilemmas}from'../arabic/prompts';import{spokenPrompt}from'../noPropsContent';import{chooseContent}from'../newGames';
+import{dilemmaPools}from'../creativeGames';import{arabicDilemmas}from'../arabic/prompts';import{friendsDilemmas}from'../content/cafeContent';import{arabicFriendsDilemmas}from'../arabic/cafeContent';import{spokenPrompt}from'../noPropsContent';import{chooseContent}from'../newGames';
 import{isArabic}from'../i18n/locale';
 import{qrMatrix}from'./qrCard';
 import{ROOM_POLL_MS,type RoomKind}from'./roomConfig';
@@ -38,7 +38,7 @@ export default function TableVote({slug,menu=[],initialCode='',onClose}:{slug:st
  const join=()=>act(async()=>{const r=await request<{code:string,key:string}>(base+'/'+code.trim()+'/join','POST',{name});save({code:r.code,key:r.key})});
  const send=(prompt:unknown)=>act(async()=>{if(state){setPicked([]);setState(await call<RoomState>(base+'/'+state.code+'/round','POST',prompt))}});
  const nextRound=(chosen?:number[])=>{if(!state)return;const kind=state.kind;
-  if(kind==='rather'||kind==='majority'){const pool=(isArabic()?arabicDilemmas[level]:dilemmaPools[level]) as Array<{key:string,a:string,b:string}>;const c=chooseContent(pool.map(p=>({...p,key:p.key})),used.current);used.current.push(c.key);return send({a:c.a,b:c.b,text:b('Which would you choose?','وش تختار؟')})}
+  if(kind==='rather'||kind==='majority'){const pool=(level==='Medium'?(isArabic()?arabicFriendsDilemmas:friendsDilemmas):isArabic()?arabicDilemmas[level]:dilemmaPools[level]) as Array<{key:string,a:string,b:string}>;const c=chooseContent(pool.map(p=>({...p,key:p.key})),used.current);used.current.push(c.key);return send({a:c.a,b:c.b,text:b('Which would you choose?','وش تختار؟')})}
   if(kind==='menu'){const ids=chosen&&chosen.length===2?chosen:(()=>{const a=Math.floor(Math.random()*usableMenu.length);let c=Math.floor(Math.random()*(usableMenu.length-1));if(c>=a)c++;return[a,c]})();return send({a:itemName(usableMenu[ids[0]]),b:itemName(usableMenu[ids[1]]),text:b('Which one should the table share?','وش تبون تتشاركون؟')})}
   const game=kind==='hottakes'?'np-hottakes':'np-likely';const p=spokenPrompt(game,level,used.current);used.current.push(p.key);return send({text:p.text})};
  const vote=(choice:string)=>act(async()=>{if(state)setState(await call<RoomState>(base+'/'+state.code+'/vote','POST',{choice}))});

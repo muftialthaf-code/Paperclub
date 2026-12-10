@@ -1,5 +1,7 @@
 import{randomBytes,randomInt,createHash}from'node:crypto';
 import{dilemmaPools}from'../../../src/creativeGames';
+import{friendsDilemmas}from'../../../src/content/cafeContent';
+import{arabicFriendsDilemmas}from'../../../src/arabic/cafeContent';
 import{arabicDilemmas}from'../../../src/arabic/prompts';
 import{likelyTo,hotTakes}from'../../../src/content/friendsContent';
 import{likelyTo as arLikelyTo,hotTakes as arHotTakes}from'../../../src/arabic/friendsContent';
@@ -21,7 +23,7 @@ const sha=(v:string)=>createHash('sha256').update(v).digest('hex');
 const allowedPairs=new Set<string>();
 /** Extra libraries (for example the Friends dilemmas) register their pairs here so the server accepts them. */
 export const allowDilemmaPairs=(rows:Array<{a:string,b:string}>)=>{for(const r of rows)allowedPairs.add(r.a+'\n'+r.b)};
-allowDilemmaPairs([...Object.values(dilemmaPools).flat(),...Object.values(arabicDilemmas).flat()] as Array<{a:string,b:string}>);
+allowDilemmaPairs([...Object.values(dilemmaPools).flat(),...Object.values(arabicDilemmas).flat(),...friendsDilemmas,...arabicFriendsDilemmas] as Array<{a:string,b:string}>);
 const allowedLikely=new Set<string>();
 for(const rows of Object.values(likelyTo))for(const x of rows)allowedLikely.add(`Who at the table is most likely to ${x}?`);
 for(const rows of Object.values(arLikelyTo))for(const x of rows)allowedLikely.add(`مين على الطاولة أكثر واحد ممكن ${x}؟`);
