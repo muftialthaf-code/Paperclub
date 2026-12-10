@@ -29,3 +29,24 @@ test('Table Vote: rooms expire when idle and finish when the host leaves',()=>{
  let t=1_000_000;const r=new Rooms(()=>t);const h=r.create('L1','rather','Host');const a=r.join('L1',h.code,'Amal');r.leave('L1',h.code,h.key);assert.equal(r.state('L1',h.code,a.key).phase,'finished');err(()=>r.join('L1',h.code,'Late'),'room_finished');
  t+=ROOM_LIMITS.idle+1;err(()=>r.state('L1',h.code,a.key),'room_not_found');
 });
+import{hotTakes}from'../../src/content/friendsContent';
+const menu=[{kind:'drink' as const,en:'Karak tea',ar:'شاي كرك'},{kind:'dessert' as const,en:'Date cake',ar:'كيكة التمر'}];
+test('Table Vote: Hot Takes accepts only shipped takes, records names at the reveal and gives no points',()=>{
+ const r=new Rooms();const h=r.create('L1','hottakes','Host');const a=r.join('L1',h.code,'Amal');
+ err(()=>r.round('L1',h.code,h.key,{text:'Free text'}),'prompt_not_allowed');r.round('L1',h.code,h.key,{text:hotTakes.Medium[0]});
+ err(()=>r.vote('L1',h.code,h.key,'A'),'invalid_choice');r.vote('L1',h.code,h.key,'agree');r.vote('L1',h.code,a.key,'disagree');
+ assert.equal(r.state('L1',h.code,a.key).voters,null);const s=r.reveal('L1',h.code,h.key);assert.deepEqual(s.voters,{agree:['Host'],disagree:['Amal']});assert.deepEqual(s.players.map(p=>p.score),[0,0]);
+});
+test('Table Vote: Guess the Majority needs a vote and a prediction, and scores correct predictions',()=>{
+ const r=new Rooms();const h=r.create('L1','majority','Host');const a=r.join('L1',h.code,'Amal'),c=r.join('L1',h.code,'Sami');r.round('L1',h.code,h.key,{a:pair.a,b:pair.b});
+ r.vote('L1',h.code,h.key,'A');assert.equal(r.state('L1',h.code,h.key).players[0].voted,false,'a vote alone is not enough');r.vote('L1',h.code,h.key,undefined,'A');assert.equal(r.state('L1',h.code,h.key).players[0].voted,true);
+ r.vote('L1',h.code,a.key,'A',undefined);r.vote('L1',h.code,a.key,undefined,'B');r.vote('L1',h.code,c.key,'B');r.vote('L1',h.code,c.key,undefined,'A');
+ const s=r.reveal('L1',h.code,h.key);assert.deepEqual(s.tally,{A:2,B:1});assert.deepEqual(s.players.map(p=>p.score),[1,0,1]);assert.deepEqual(s.predicted,{A:['Host','Sami'],B:['Amal']});
+ err(()=>r.vote('L1',h.code,h.key,'C'),'not_voting');
+});
+test('Table Vote: Menu Vote accepts only two different items from the venue menu',()=>{
+ const r=new Rooms();err(()=>r.create('L1','menu','Host',[menu[0]]),'menu_too_short');const h=r.create('L1','menu','Host',menu);r.join('L1',h.code,'Amal');
+ err(()=>r.round('L1',h.code,h.key,{a:'Karak tea',b:'Free text'},menu),'prompt_not_allowed');err(()=>r.round('L1',h.code,h.key,{a:'Karak tea',b:'Karak tea'},menu),'prompt_not_allowed');
+ const s=r.round('L1',h.code,h.key,{a:'Karak tea',b:'كيكة التمر'},menu);assert.equal(s.prompt!.a,'Karak tea');assert.equal(s.phase,'voting');
+});
+test('Table Vote: the polling interval is a single shared constant',async()=>{const{ROOM_POLL_MS}=await import('../../src/business/roomConfig');assert.equal(ROOM_POLL_MS,1500)});

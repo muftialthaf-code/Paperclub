@@ -111,11 +111,12 @@ export function businessRouters(pool:Pool,c:RailwayConfig,auth:Auth,now:()=>numb
  const rooms=new Rooms(now);
  const roomKey=(ctx:any)=>ctx.req.header('x-room-key');
  const roomLocation=async(ctx:any)=>{const l=await publicLocation(pool,identifier(ctx.req.param('slug')),now());await guest(pool,c,ctx.req.raw,l,now());if(!live(l).games.includes('vote'))fail(403,'game_not_available');return l};
- venues.post('/:slug/rooms',async ctx=>{const l=await roomLocation(ctx),p=await body(ctx.req.raw);return json(rooms.create(l.id,p.kind,p.name),201)});
+ venues.post('/:slug/rooms',async ctx=>{const l=await roomLocation(ctx),p=await body(ctx.req.raw);return json(rooms.create(l.id,p.kind,p.name,live(l).menu||[]),201)});
  venues.post('/:slug/rooms/:code/join',async ctx=>{const l=await roomLocation(ctx),p=await body(ctx.req.raw);return json(rooms.join(l.id,String(ctx.req.param('code')),p.name),201)});
+ venues.get('/:slug/rooms/:code/peek',async ctx=>{const l=await roomLocation(ctx);return json(rooms.peek(l.id,String(ctx.req.param('code'))))});
  venues.get('/:slug/rooms/:code',async ctx=>{const l=await roomLocation(ctx);return json(rooms.state(l.id,String(ctx.req.param('code')),roomKey(ctx)))});
- venues.post('/:slug/rooms/:code/round',async ctx=>{const l=await roomLocation(ctx),p=await body(ctx.req.raw);return json(rooms.round(l.id,String(ctx.req.param('code')),roomKey(ctx),p))});
- venues.post('/:slug/rooms/:code/vote',async ctx=>{const l=await roomLocation(ctx),p=await body(ctx.req.raw);return json(rooms.vote(l.id,String(ctx.req.param('code')),roomKey(ctx),p.choice))});
+ venues.post('/:slug/rooms/:code/round',async ctx=>{const l=await roomLocation(ctx),p=await body(ctx.req.raw);return json(rooms.round(l.id,String(ctx.req.param('code')),roomKey(ctx),p,live(l).menu||[]))});
+ venues.post('/:slug/rooms/:code/vote',async ctx=>{const l=await roomLocation(ctx),p=await body(ctx.req.raw);return json(rooms.vote(l.id,String(ctx.req.param('code')),roomKey(ctx),p.choice,p.predict))});
  venues.post('/:slug/rooms/:code/reveal',async ctx=>{const l=await roomLocation(ctx);return json(rooms.reveal(l.id,String(ctx.req.param('code')),roomKey(ctx)))});
  venues.post('/:slug/rooms/:code/finish',async ctx=>{const l=await roomLocation(ctx);return json(rooms.finish(l.id,String(ctx.req.param('code')),roomKey(ctx)))});
  venues.post('/:slug/rooms/:code/leave',async ctx=>{const l=await roomLocation(ctx);return json(rooms.leave(l.id,String(ctx.req.param('code')),roomKey(ctx)))});

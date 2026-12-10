@@ -15,20 +15,42 @@ try{
  await pool.query("INSERT INTO venue_daily_codes(id,location_id,starts_at,expires_at,verifier,ciphertext) VALUES ($1,$2,NOW()-INTERVAL '1 hour',NOW()+INTERVAL '23 hours','x','x')",[codeId,locationId]);
  const raw2='second-guest-token-for-browser-test';await pool.query('INSERT INTO venue_guest_sessions(id,location_id,token_hash,code_id,expires_at) VALUES ($1,$2,$3,$4,NOW()+INTERVAL \'2 hours\')',[crypto.randomUUID(),locationId,createHash('sha256').update(raw2).digest('hex'),codeId]);const raw='guest-token-for-browser-test';await pool.query('INSERT INTO venue_guest_sessions(id,location_id,token_hash,code_id,expires_at) VALUES ($1,$2,$3,$4,NOW()+INTERVAL \'2 hours\')',[sessionId,locationId,createHash('sha256').update(raw).digest('hex'),codeId]);
  browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/opt/pw-browsers/chromium',headless:true,args:['--no-sandbox']});const errors:string[]=[];
- const phone=async(token:string)=>{const context=await browser!.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2});await context.addCookies([{name:'pc-venue-'+locationId,value:token,url:origin+'/api/venue/harbour-vote',httpOnly:true,sameSite:'Strict'}]);const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));await page.goto(origin+'/venue/harbour-vote');await page.getByRole('button',{name:'Table Vote',exact:true}).click();return page};
- const host=await phone(raw),guest=await phone(raw2);
- await host.getByLabel('Your name').fill('Host');await host.getByRole('button',{name:'Host · Would You Rather'}).click();
+ const jsqr=await import('jsqr' as string).then(m=>m.default||m).catch(()=>null);
+ const phone=async(token:string,path='/venue/harbour-vote',motion:'reduce'|'no-preference'='reduce')=>{const context=await browser!.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2,reducedMotion:motion});await context.addCookies([{name:'pc-venue-'+locationId,value:token,url:origin+'/api/venue/harbour-vote',httpOnly:true,sameSite:'Strict'}]);const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));await page.goto(origin+path);if(!path.includes('room='))await page.getByRole('button',{name:'Table Vote',exact:true}).click();return page};
+ const host=await phone(raw),guest=await phone(raw2,'/venue/harbour-vote','no-preference');
+ // Host a Would You Rather table, show the QR, join by scanning (the room URL pre-fills the code).
+ await host.getByLabel('Your name').fill('Host');await host.getByRole('button',{name:'Would You Rather',exact:true}).click();
  const code=(await host.locator('.table-vote-code').innerText()).trim();assert.match(code,/^\d{4}$/);
- await guest.getByLabel('Your name').fill('Amal');await guest.getByLabel('Four-digit code').fill(code);await guest.getByRole('button',{name:'Join',exact:true}).click();
- await host.getByText('Amal').first().waitFor();await guest.getByText('Waiting for the table').waitFor();
+ const qr=host.locator('.table-vote-qr');await qr.waitFor();
+ if(jsqr){const png=await qr.screenshot();const{data,info}=await sharp(png).ensureAlpha().raw().toBuffer({resolveWithObject:true});assert.equal(jsqr(new Uint8ClampedArray(data),info.width,info.height)?.data,origin+'/venue/harbour-vote?room='+code,'the lobby QR decodes to the venue URL with the room code')}else console.log('NOTE: jsqr missing; QR not decoded');
+ await guest.close();const guest2=await phone(raw2,'/venue/harbour-vote?room='+code,'no-preference');
+ await guest2.getByText('Joining table').waitFor();await guest2.getByLabel('Your name').fill('Amal');await guest2.getByRole('button',{name:'Join this table'}).click();
+ await host.getByText('Amal').first().waitFor();await guest2.getByRole('heading',{name:'Scan to join'}).waitFor();
  await host.getByRole('button',{name:'Start first round'}).click();
- const options=guest.locator('.table-vote-options button');await options.first().waitFor();assert.equal(await options.count(),2);
+ const options=guest2.locator('.table-vote-options button');await options.first().waitFor();assert.equal(await options.count(),2);
  await host.locator('.table-vote-options button').first().click();await options.first().click();await host.getByText('2/2 voted').waitFor();
+ await host.getByRole('button',{name:'Reveal results'}).click();
+ await guest2.getByRole('timer').waitFor();assert.ok(/[123]/.test(await guest2.getByRole('timer').innerText()),'a count-in is shown before the reveal');
+ await guest2.locator('.table-vote-names li').nth(1).waitFor({timeout:9000});
+ await guest2.getByText('The majority gets a point.').waitFor();assert.deepEqual(await guest2.locator('.table-vote-names li').allInnerTexts().then(v=>v.sort()),['Amal','Host']);
+ assert.equal(await guest2.locator('.score-row b').allInnerTexts().then(v=>v.sort().join(',')),'1,1');
  await host.screenshot({path:output+'/table-vote-host.png',fullPage:true});
- await host.getByRole('button',{name:'Reveal results'}).click();await guest.getByRole('heading',{name:'Results'}).waitFor();assert.equal(await guest.locator('.table-vote-result').count(),2);
- await guest.getByText('The majority gets a point.').waitFor();assert.equal(await guest.locator('.score-row b').allInnerTexts().then(v=>v.sort().join(',')),'1,1');
- await host.getByRole('button',{name:'Finish game'}).click();await guest.getByRole('heading',{name:'Thanks for playing'}).waitFor();
+ await host.getByRole('button',{name:'Finish game'}).click();await guest2.getByRole('heading',{name:'Thanks for playing'}).waitFor();
+ await host.getByRole('button',{name:'Back to games'}).click();await guest2.getByRole('button',{name:'Back to games'}).click();
+ const lobby=async(label:string)=>{await host.getByRole('button',{name:'Table Vote',exact:true}).click();await host.getByLabel('Your name').fill('Host');await host.getByRole('button',{name:label,exact:true}).click();const c=(await host.locator('.table-vote-code').innerText()).trim();await guest2.getByRole('button',{name:'Table Vote',exact:true}).click();await guest2.getByLabel('Your name').fill('Amal');await guest2.getByLabel('Four-digit code').fill(c);await guest2.getByRole('button',{name:'Join',exact:true}).click();await host.getByText('Amal').first().waitFor()};
+ // Hot Takes: agree / disagree with names and no points.
+ await lobby('Hot Takes');await host.getByRole('button',{name:'Start first round'}).click();await guest2.getByRole('button',{name:'Agree',exact:true}).click();await host.getByRole('button',{name:'Disagree',exact:true}).click();await host.getByText('2/2 voted').waitFor();await host.getByRole('button',{name:'Reveal results'}).click();
+ await host.getByText('Agree',{exact:true}).waitFor({timeout:9000});await host.locator('.table-vote-names li').nth(1).waitFor({timeout:9000});assert.equal(await host.locator('.score-panel').count(),0,'Hot Takes has no scoreboard');
+ await host.getByRole('button',{name:'Leave table'}).click();await guest2.getByRole('button',{name:'Back to games'}).or(guest2.getByRole('button',{name:'Leave table'})).click();
+ // Guess the Majority: one point for a correct prediction.
+ await lobby('Guess the Majority');await host.getByRole('button',{name:'Start first round'}).click();const hostOpts=host.locator('.table-vote-options button'),guestOpts=guest2.locator('.table-vote-options button');await guestOpts.first().waitFor();
+ await hostOpts.first().click();await host.locator('.table-vote-levels button').first().click();await guestOpts.first().click();await guest2.locator('.table-vote-levels button').nth(1).click();await host.getByText('2/2 voted').waitFor();await host.getByRole('button',{name:'Reveal results'}).click();
+ await host.getByText(/Right on the majority: Host/).waitFor({timeout:9000});assert.equal(await host.locator('.score-row').filter({hasText:'Host'}).locator('b').innerText(),'1');assert.equal(await host.locator('.score-row').filter({hasText:'Amal'}).locator('b').innerText(),'0');
+ await host.getByRole('button',{name:'Leave table'}).click();await guest2.getByRole('button',{name:'Back to games'}).or(guest2.getByRole('button',{name:'Leave table'})).click();
+ // Menu Vote: the host picks two of the venue's own items.
+ await lobby('Menu Vote');await host.getByRole('button',{name:'Karak tea',exact:true}).click();await host.getByRole('button',{name:'Date cake',exact:true}).click();await host.getByRole('button',{name:'Start first round'}).click();
+ await guest2.getByRole('button',{name:'Karak tea',exact:true}).waitFor();await guest2.getByRole('button',{name:'Date cake',exact:true}).waitFor();
+ await guest2.getByRole('button',{name:'Karak tea',exact:true}).click();await host.getByRole('button',{name:'Karak tea',exact:true}).click();await host.getByText('2/2 voted').waitFor();await host.getByRole('button',{name:'Reveal results'}).click();await host.getByText('The majority gets a point.').waitFor({timeout:9000});
  assert.equal(await host.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'fits mobile width');
- await guest.getByRole('button',{name:'العربية',exact:true}).click().catch(()=>{});
- assert.deepEqual(errors,[]);console.log('PASS: two phones host and join a Table Vote room, vote at once, see results and a shared scoreboard. Screenshots: '+output);
+ assert.deepEqual(errors,[]);console.log('PASS: QR join, count-in reveal with names, Would You Rather, Hot Takes, Guess the Majority and Menu Vote on two phones. Screenshots: '+output);
 }finally{await browser?.close();if(server)await new Promise<void>(r=>server!.close(()=>r()));await pool.end();await master.query('DROP SCHEMA '+schema+' CASCADE');await master.end()}
