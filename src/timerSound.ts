@@ -40,10 +40,10 @@ export function playTimerBuzzer(key: string, enabled: boolean, loud = false) {
     // Normalised waveform and gain headroom keep the signal below clipping.
     gain.gain.setValueAtTime(0.001,start);
     // Café tables are noisy: the loud buzzer runs at full level for longer.
-    const peak = loud ? 0.95 : 0.38, hold = loud ? 1.9 : 1.15;
+    const peak = loud ? 0.95 : 0.38, hold = loud ? 1.9 : 1.15, fade = loud ? 2.02 : 1.27, stop = loud ? 2.03 : 1.28;
     gain.gain.linearRampToValueAtTime(peak,start+0.012);
     gain.gain.setValueAtTime(peak,start+hold);
-    gain.gain.exponentialRampToValueAtTime(0.001,start+hold+0.12);
-    tone.start();tone.stop(start+hold+0.13);
+    gain.gain.exponentialRampToValueAtTime(0.001,start+fade);
+    tone.start();tone.stop(start+stop);
   } catch { /* Missing audio must never interrupt play or scoring. */ }
 }
