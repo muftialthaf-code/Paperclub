@@ -97,3 +97,4 @@ details.business-card[open]>summary{margin-bottom:6px}
 .table-vote-qr{width:min(260px,70vw);height:auto;display:block;margin:8px auto;border:1px solid #deded4;border-radius:12px}.table-vote-count{font-size:5rem;font-weight:700;text-align:center;margin:12px 0}.table-vote-reveal{min-height:120px}.table-vote-result{flex-direction:column;align-items:stretch;cursor:default}.table-vote-names{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px}.table-vote-names li{padding:4px 10px;border-radius:999px;background:#f0eee4;animation:tvpop .3s ease-out}.table-vote-joinbar{font-weight:700}.score-row.gained b{color:#1a7a3f}.table-vote-menu h3{margin:8px 0}
 @keyframes tvpop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
 @media (prefers-reduced-motion:reduce){.table-vote-names li{animation:none}}
+.venue-section{margin-top:28px}.venue-section h2{margin:0 0 12px}.venue-more{margin-top:24px;text-align:center}

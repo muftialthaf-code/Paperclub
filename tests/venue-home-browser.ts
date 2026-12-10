@@ -14,6 +14,11 @@ try{
  await pool.query("INSERT INTO venue_locations(id,business_id,slug,name,status,draft,published,rotation_anchor) VALUES ($1,$2,'harbour-home','Harbour','active',$3,$3,NOW())",[locationId,businessId,JSON.stringify(brand)]);
  await pool.query("INSERT INTO venue_daily_codes(id,location_id,starts_at,expires_at,verifier,ciphertext) VALUES ($1,$2,NOW()-INTERVAL '1 hour',NOW()+INTERVAL '23 hours','x','x')",[codeId,locationId]);
  const raw='guest-token-for-browser-test';await pool.query('INSERT INTO venue_guest_sessions(id,location_id,token_hash,code_id,expires_at) VALUES ($1,$2,$3,$4,NOW()+INTERVAL \'2 hours\')',[sessionId,locationId,createHash('sha256').update(raw).digest('hex'),codeId]);
+ const loc2=crypto.randomUUID(),code2=crypto.randomUUID(),sess2=crypto.randomUUID(),raw2='guest-token-two';
+ const{CAFE_DEFAULT_GAMES,PAPER_PROVIDED_GAMES}=await import('../src/business/cafePicks');const brand2={...blankBrand('Harbour Café'),logoId,paper:true,games:[...CAFE_DEFAULT_GAMES,...PAPER_PROVIDED_GAMES]};
+ await pool.query("INSERT INTO venue_locations(id,business_id,slug,name,status,draft,published,rotation_anchor) VALUES ($1,$2,'harbour-menu','Harbour Menu','active',$3,$3,NOW())",[loc2,businessId,JSON.stringify(brand2)]);
+ await pool.query("INSERT INTO venue_daily_codes(id,location_id,starts_at,expires_at,verifier,ciphertext) VALUES ($1,$2,NOW()-INTERVAL '1 hour',NOW()+INTERVAL '23 hours','x','x')",[code2,loc2]);
+ await pool.query('INSERT INTO venue_guest_sessions(id,location_id,token_hash,code_id,expires_at) VALUES ($1,$2,$3,$4,NOW()+INTERVAL \'2 hours\')',[sess2,loc2,createHash('sha256').update(raw2).digest('hex'),code2]);
  browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/opt/pw-browsers/chromium',headless:true,args:['--no-sandbox']});const errors:string[]=[];
  const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2});await context.addCookies([{name:'pc-venue-'+locationId,value:raw,url:origin+'/api/venue/harbour-home',httpOnly:true,sameSite:'Strict'}]);
  const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));await page.goto(origin+'/venue/harbour-home');
@@ -26,8 +31,16 @@ try{
  await group.getByRole('button',{name:'Conversation'}).click();assert.equal(await cards(),2,'category filters the grid');
  await group.getByRole('button',{name:'Quick play'}).click();assert.equal(await cards(),1);
  await group.getByRole('button',{name:'All games'}).click();assert.equal(await cards(),5);
+ await group.getByRole('button',{name:'All games'}).click();
+ assert.deepEqual(await page.locator('.venue-section h2').allInnerTexts(),['Pass the phone','Grab a pen'],'sections: spoken games and pen games');
+ assert.equal(await page.locator('#vs-pen').locator('xpath=..').locator('.game-card').count(),2,'speed and invent sit under Grab a pen');
  await page.screenshot({path:output+'/venue-home-mobile.png',fullPage:true});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'venue home fits mobile width');
  await page.getByRole('button',{name:'العربية',exact:true}).click();await page.getByRole('status').filter({hasText:'ليلة العائلة كل خميس'}).waitFor();await page.getByRole('group',{name:'تصنيفات الألعاب'}).getByRole('button',{name:'سوالف'}).click();assert.equal(await cards(),2);await page.screenshot({path:output+'/venue-home-arabic.png',fullPage:true});
  await page.getByRole('button',{name:'Play now'}).or(page.getByRole('button',{name:'العب الحين'})).click();
+ {const ctx2=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});await ctx2.addCookies([{name:'pc-venue-'+loc2,value:raw2,url:origin+'/api/venue/harbour-menu',httpOnly:true,sameSite:'Strict'}]);const p2=await ctx2.newPage();p2.on('pageerror',e=>errors.push(e.message));await p2.goto(origin+'/venue/harbour-menu');
+  await p2.locator('#vs-phones').waitFor();assert.deepEqual(await p2.locator('.venue-section h2').allInnerTexts(),['Everyone on their phones','Pass the phone','Grab a pen']);
+  assert.equal(await p2.locator('.game-card').count(),8+2,'eight phone and spoken games plus the two paper games');assert.equal(await p2.locator('section[aria-labelledby=vs-phones] .game-card').count(),1);assert.ok(await p2.getByRole('heading',{name:'Table Vote'}).first().isVisible());
+  const more=p2.getByRole('button',{name:/More games \(5\)/});await more.click();assert.equal(await p2.locator('section[aria-labelledby=vs-more] .game-card').count(),5,'the five other default games wait under More games');assert.equal(await p2.getByRole('heading',{name:'Take a Side'}).count(),0,'Take a Side is not offered');
+  await p2.screenshot({path:output+'/venue-cafe-menu.png',fullPage:true});assert.equal(await p2.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false)}
  assert.deepEqual(errors,[]);console.log('PASS: venue homepage promo, featured game, tenant categories, Arabic labels and mobile fit. Screenshots: '+output);
 }finally{await browser?.close();if(server)await new Promise<void>(r=>server!.close(()=>r()));await pool.end();await master.query('DROP SCHEMA '+schema+' CASCADE');await master.end()}
