@@ -53,3 +53,12 @@ test('café mode Would You Rather uses the Friends pool for Medium only, and the
  }finally{setCafeMode(false)}
  for(const key of draw(()=>generate('rather',{...defaults,difficulty:'Medium'},[]).key!))assert.ok(!friendsKeys.has(key),key);
 });
+import{cafeLevel,CAFE_LEVEL_LABELS}from'./business/cafeMode';
+test('café mode shows Warm-up / Social / Deeper (تسخين / سوالف / أعمق) and leaves the level keys alone',()=>{
+ assert.equal(cafeLevel('Medium'),null);
+ setCafeMode(true);try{
+  assert.deepEqual(['Easy','Medium','Hard'].map(cafeLevel),['Warm-up','Social','Deeper']);
+  setLocale('ar-SA');try{assert.deepEqual(['Easy','Medium','Hard'].map(cafeLevel),['تسخين','سوالف','أعمق'])}finally{setLocale('en')}
+  assert.deepEqual(Object.keys(CAFE_LEVEL_LABELS),['Easy','Medium','Hard']);
+ }finally{setCafeMode(false)}
+});

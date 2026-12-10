@@ -35,6 +35,9 @@ try{
  assert.deepEqual(await page.locator('.venue-section h2').allInnerTexts(),['Pass the phone','Grab a pen'],'sections: spoken games and pen games');
  assert.equal(await page.locator('#vs-pen').locator('xpath=..').locator('.game-card').count(),2,'speed and invent sit under Grab a pen');
  await page.screenshot({path:output+'/venue-home-mobile.png',fullPage:true});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'venue home fits mobile width');
+ await page.locator('.venue-section').first().getByRole('button',{name:'Options'}).first().click();
+ {const level=page.locator('select').filter({has:page.locator('option[value=Easy]')}).first();await level.waitFor();assert.deepEqual(await level.locator('option').allInnerTexts(),['Warm-up','Social','Deeper'],'café level labels in setup');assert.deepEqual(await level.locator('option').evaluateAll(o=>o.map(x=>(x as HTMLOptionElement).value)),['Easy','Medium','Hard'],'level keys unchanged')}
+ await page.goto(origin+'/venue/harbour-home');await page.getByRole('status').filter({hasText:'Family night every Thursday'}).waitFor();
  await page.getByRole('button',{name:'العربية',exact:true}).click();await page.getByRole('status').filter({hasText:'ليلة العائلة كل خميس'}).waitFor();await page.getByRole('group',{name:'تصنيفات الألعاب'}).getByRole('button',{name:'سوالف'}).click();assert.equal(await cards(),2);await page.screenshot({path:output+'/venue-home-arabic.png',fullPage:true});
  await page.getByRole('button',{name:'Play now'}).or(page.getByRole('button',{name:'العب الحين'})).click();
  {const ctx2=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});await ctx2.addCookies([{name:'pc-venue-'+loc2,value:raw2,url:origin+'/api/venue/harbour-menu',httpOnly:true,sameSite:'Strict'}]);const p2=await ctx2.newPage();p2.on('pageerror',e=>errors.push(e.message));await p2.goto(origin+'/venue/harbour-menu');
