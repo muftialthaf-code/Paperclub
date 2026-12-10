@@ -4,7 +4,7 @@ export type NoPropsConfig={players:string[],teams:boolean,difficulty:string,scor
 export const familyMix=(c:NoPropsConfig)=>!!c.family&&c.difficulty!=='Hard';
 export const isAdultTurn=(c:NoPropsConfig,player:number)=>familyMix(c)&&!!c.adults?.[player];
 export const levelFor=(c:NoPropsConfig,player:number)=>isAdultTurn(c,player)?'Hard':c.difficulty;
-export type NoPropsState={runId:string,game:string,config:NoPropsConfig,round:number,turn:number,player:number,prompt:SpokenPrompt,history:string[],sequence:SpokenPrompt[],questionIndex:number,phase:'ready'|'prep'|'readyToSpeak'|'speaking'|'review'|'finished',milliseconds:number,deadline:number|null,scores:number[],responded:boolean,revealed:boolean,decision?:'success'|'miss',side?:'A'|'B',example:boolean,level?:string};
+export type NoPropsState={runId:string,game:string,config:NoPropsConfig,round:number,turn:number,player:number,prompt:SpokenPrompt,history:string[],sequence:SpokenPrompt[],questionIndex:number,phase:'ready'|'prep'|'readyToSpeak'|'speaking'|'review'|'finished',milliseconds:number,deadline:number|null,scores:number[],responded:boolean,revealed:boolean,decision?:'success'|'miss',side?:'A'|'B',example:boolean,level?:string,defend?:{agree:number,disagree:number}};
 export function noPropsDefaults(game:string,difficulty='Medium'):NoPropsConfig{
  const easy=difficulty==='Easy',hard=difficulty==='Hard';
  return {players:['Player 1','Player 2'],teams:false,difficulty,scoring:['np-countdown','np-association','np-rapid','np-opposite'].includes(game),timed:!['np-side','np-scenario','np-truths','np-yesno','np-likely','np-hottakes'].includes(game),prep:game==='np-convince'?15:0,speech:game==='np-rapid'?(easy?60:hard?30:45):game==='np-yesno'?(easy?30:hard?60:45):60,response:game==='np-countdown'?(easy?7:hard?5:10):easy?5:hard?2:3,questions:10,hardWords:5,audienceQuestions:true,randomSpeaker:false};
@@ -48,3 +48,8 @@ export function associationTurn(s:NoPropsState,success:boolean,now=Date.now()):N
  const scored=!success&&s.config.scoring?noPropsPoint(s,s.player,-1):s;
  return {...scored,player:(s.player+1)%s.config.players.length,turn:s.turn+1,phase:'speaking',milliseconds:s.config.response*1000,deadline:now+s.config.response*1000,responded:false,decision:undefined};
 }
+
+/** Hot Takes "Defend it": one player argues for the take, another against it, optionally against the clock (Take a Side's mechanic). */
+export function startDefend(s:NoPropsState,agree:number,disagree:number):NoPropsState{return{...s,defend:{agree,disagree},player:agree,side:'A',phase:'ready',deadline:null,milliseconds:s.config.speech*1000,turn:s.turn+1}}
+export function switchDefender(s:NoPropsState):NoPropsState{if(!s.defend)return s;const toDisagree=s.side!=='B';return{...s,player:toDisagree?s.defend.disagree:s.defend.agree,side:toDisagree?'B':'A',phase:'ready',deadline:null,milliseconds:s.config.speech*1000,turn:s.turn+1}}
+export function stopDefend(s:NoPropsState):NoPropsState{return{...s,defend:undefined,side:undefined,deadline:null,phase:'ready',milliseconds:s.config.speech*1000}}

@@ -19,3 +19,10 @@ test('the café page groups games into three sections, shows about eight, and ke
  assert.deepEqual(cafeOrder([{id:'np-topics'},{id:'five'},{id:'vote'}]).map(g=>g.id),['vote','five','np-topics']);
 });
 test('only earlier untouched default lists count as untouched',()=>{for(const l of LEGACY_DEFAULT_GAMES)assert.ok(isUntouchedDefault([...l].reverse()));assert.ok(!isUntouchedDefault(['vote','np-topics']))});
+import{startDefend,switchDefender,stopDefend,createNoPropsGame,noPropsDefaults}from'./noPropsEngine';
+test('Hot Takes "Defend it" uses Take a Side’s mechanic: an agree speaker, a disagree speaker and an optional timer',()=>{
+ const c={...noPropsDefaults('np-hottakes','Medium'),players:['Amal','Sami','Noor'],timed:true};let s=createNoPropsGame('np-hottakes',c);
+ s=startDefend(s,0,2);assert.equal(s.player,0);assert.equal(s.side,'A');assert.equal(s.phase,'ready');assert.equal(s.milliseconds,c.speech*1000);
+ s=switchDefender(s);assert.equal(s.player,2);assert.equal(s.side,'B');s=switchDefender(s);assert.equal(s.player,0);assert.equal(s.side,'A');
+ s=stopDefend(s);assert.equal(s.defend,undefined);assert.equal(s.side,undefined);
+});
