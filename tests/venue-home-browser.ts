@@ -44,6 +44,14 @@ try{
   await p2.locator('#vs-phones').waitFor();assert.deepEqual(await p2.locator('.venue-section h2').allInnerTexts(),['Everyone on their phones','Pass the phone','Grab a pen']);
   assert.equal(await p2.locator('.game-card').count(),8+2,'eight phone and spoken games plus the two paper games');assert.equal(await p2.locator('section[aria-labelledby=vs-phones] .game-card').count(),1);assert.ok(await p2.getByRole('heading',{name:'Table Vote'}).first().isVisible());
   const more=p2.getByRole('button',{name:/More games \(5\)/});await more.click();assert.equal(await p2.locator('section[aria-labelledby=vs-more] .game-card').count(),5,'the five other default games wait under More games');assert.equal(await p2.getByRole('heading',{name:'Take a Side'}).count(),0,'Take a Side is not offered');
+  await p2.locator('.game-card').filter({hasText:'5-Second'}).first().getByRole('button',{name:/Open|Play|5-Second/}).last().click();
+  await p2.getByRole('button',{name:/Everyone ready/}).click();
+  assert.equal(await p2.getByRole('timer',{name:'Time left'}).count(),0,'no big timer until the timer starts');
+  await p2.getByRole('button',{name:'Start timer'}).click();
+  {const big=p2.getByRole('timer',{name:'Time left'});await big.waitFor();const digits=big.locator('.big-timer-digits');assert.match(await digits.innerText(),/^\d+$/,'big countdown shows seconds');
+   const size=await digits.evaluate(el=>parseFloat(getComputedStyle(el).fontSize));assert.ok(size>=110,'digits are table-sized: '+size);
+   const box=(await big.boundingBox())!;assert.ok(box.width>=389&&box.height>=843,'full screen: '+JSON.stringify(box));
+   await p2.screenshot({path:output+'/big-timer.png'});await big.getByRole('button',{name:'Hide the big timer'}).click();assert.equal(await p2.getByRole('timer',{name:'Time left'}).count(),0,'the big timer can be hidden')}
   await p2.screenshot({path:output+'/venue-cafe-menu.png',fullPage:true});assert.equal(await p2.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false)}
  assert.deepEqual(errors,[]);console.log('PASS: venue homepage promo, featured game, tenant categories, Arabic labels and mobile fit. Screenshots: '+output);
 }finally{await browser?.close();if(server)await new Promise<void>(r=>server!.close(()=>r()));await pool.end();await master.query('DROP SCHEMA '+schema+' CASCADE');await master.end()}

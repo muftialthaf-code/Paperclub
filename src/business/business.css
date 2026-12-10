@@ -98,3 +98,13 @@ details.business-card[open]>summary{margin-bottom:6px}
 @keyframes tvpop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
 @media (prefers-reduced-motion:reduce){.table-vote-names li{animation:none}}
 .venue-section{margin-top:28px}.venue-section h2{margin:0 0 12px}.venue-more{margin-top:24px;text-align:center}
+/* Big shared timer for café tables. Fills the screen; digits scale with the viewport. */
+.big-timer{position:fixed;inset:0;z-index:80;display:grid;place-content:center;justify-items:center;gap:1.5rem;background:var(--ink,#1a1a2e);color:#fff;text-align:center;padding:1rem}
+.big-timer-digits{font-size:clamp(7rem,48vw,26rem);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.big-timer.ended .big-timer-digits{font-size:clamp(4rem,22vw,16rem)}
+.big-timer.warn{background:#9b1c1c}
+.big-timer.warn .big-timer-digits{animation:big-timer-pulse 1s ease-in-out infinite}
+@keyframes big-timer-pulse{50%{transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.big-timer.warn .big-timer-digits{animation:none}}
+/* The Options button sits in a card footer whose generic button rule makes round icon buttons; keep it a readable pill. */
+.card-foot button.venue-options{display:inline-flex;align-items:center;justify-content:center;width:auto;height:auto;aspect-ratio:auto;min-width:0;min-height:44px;padding:4px 14px;border-radius:999px;white-space:nowrap;flex:none}

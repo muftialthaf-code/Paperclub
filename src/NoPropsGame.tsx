@@ -1,5 +1,5 @@
 import {isArabic} from './i18n/locale';
-import{cafeLevel}from'./business/cafeMode';
+import{cafeLevel,isCafeMode}from'./business/cafeMode';import BigTimer,{BIG_TIMER_GAMES}from'./business/BigTimer';
 import {tx} from './i18n/translate';
 import React, { useState, useEffect } from 'react';
 import { Play, Pause, RotateCcw, ArrowLeft, ArrowRight, Flag, Shuffle, Plus, Minus, Eye } from 'lucide-react';
@@ -27,7 +27,7 @@ export default function NoPropsGame({ state: s, onChange, onLeave, onSetup, onRe
     const review = s.phase === 'review';
     const hasTimer = s.game !== 'np-truths' && (s.config.timed || s.config.prep > 0 && ['ready', 'prep'].includes(s.phase));
     useEffect(() => { if (s.deadline && remaining === 0) {
-        playTimerBuzzer(`spoken:${s.runId}:${s.round}:${s.turn}:${s.phase}:${s.deadline}`, soundEnabled);
+        playTimerBuzzer(`spoken:${s.runId}:${s.round}:${s.turn}:${s.phase}:${s.deadline}`, soundEnabled, isCafeMode() && BIG_TIMER_GAMES.includes(s.game));
         onChange(expireNoPropsTimer(s));
     } }, [s.deadline, remaining, s.phase]);
     function start() { if (soundEnabled)
@@ -51,6 +51,7 @@ export default function NoPropsGame({ state: s, onChange, onLeave, onSetup, onRe
  {tx(s.game === 'np-opposite' && <><p className="hint">{tx("Give a funny, believable wrong answer quickly. The obvious correct answer, a long hesitation or a repeat can cost a point or your turn.")}</p><button className="secondary" onClick={() => onChange({ ...s, responded: true })}>{tx("Player has responded")}</button><button className="text-button" disabled={!s.responded} onClick={() => onChange({ ...s, revealed: !s.revealed })}><Eye size={16}/>{tx(s.revealed ? 'Hide expected answer' : 'Reveal expected answer')}</button>{tx(s.revealed && s.responded && <p className="answer">{tx("Expected correct answer: ")}{tx(s.prompt.answer)}{tx(". A wrong response is the goal!")}</p>)}</>)}
  {tx(s.game === 'np-yesno' && <p className="small">{tx("Suggested question ")}{tx(s.questionIndex + 1)}{tx(". Ask this question, your own question or a follow-up. The host judges whether a forbidden word was actually spoken.")}</p>)}
  </>)}
+ {isCafeMode()&&hasTimer&&BIG_TIMER_GAMES.includes(s.game)&&<BigTimer active={!!s.deadline} seconds={seconds}/>}
  {tx(hasTimer && <div className="timer"><div><span className="eyebrow">{tx(s.phase === 'prep' ? 'PREPARATION' : s.phase === 'readyToSpeak' ? 'READY TO SPEAK' : s.config.prep > 0 && s.phase === 'ready' ? 'PREPARATION' : 'RESPONSE / SPEAKING TIME')}</span><span className="np-clock" role="timer">{tx(String(Math.floor(seconds / 60)).padStart(2, '0'))}{tx(":")}{tx(String(seconds % 60).padStart(2, '0'))}</span></div><button className="round-button" disabled={review} aria-label={tx(s.deadline ? 'Pause timer' : s.phase === 'readyToSpeak' ? 'Start speaking' : s.phase === 'ready' && s.config.prep > 0 ? 'Start preparation' : s.milliseconds < noPropsDuration(s, s.phase === 'prep' ? 'prep' : 'speaking') ? 'Resume timer' : 'Start timer')} onClick={() => s.deadline ? onChange(pauseNoPropsTimer(s)) : start()}>{tx(s.deadline ? <Pause size={20}/> : <Play size={20}/>)}</button><button className="secondary" aria-label={tx("Reset timer")} onClick={() => onChange(resetNoPropsTimer(s))}><RotateCcw size={17}/></button><TimerSoundToggle enabled={soundEnabled} onChange={onSoundChange}/></div>)}
  {tx(s.phase === 'readyToSpeak' && !s.config.timed && <button className="primary wide" onClick={() => onChange({ ...s, phase: 'speaking', milliseconds: 0, deadline: null })}>{tx("Begin speaking \u00B7 untimed")}</button>)}{tx(s.phase === 'readyToSpeak' && <p role="status" className="feedback">{tx("Preparation is over. ")}{tx(s.config.timed ? 'The host starts the speaking timer when the speaker is ready.' : 'Continue with an untimed response when the speaker is ready.')}</p>)}{tx(review && s.game !== 'np-truths' && <p role="status" className="feedback">{tx("Round paused for the host. ")}{tx(s.game === 'np-convince' && s.config.audienceQuestions ? 'Invite friendly audience questions, then vote if you wish.' : s.game === 'np-scenario' ? 'Discuss the plan and invite follow-up questions.' : 'Discuss the response and decide the outcome together.')}{tx(" No next challenge is selected automatically.")}</p>)}
  <div className="np-actions">
