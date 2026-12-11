@@ -4,7 +4,7 @@
  * Fair-play rules for this case:
  *  - Saud is always in the cast and is always the culprit.
  *  - Public clues alone point at "inside the building" and "someone who knows the back corridor".
- *  - At least one of Rayan, Khalid or Maha is always in the cast, so a player always holds a fact that breaks Saud's story.
+ *  - At least one of Rayan, Khalid or Maha is always in the cast (two at 3 players), so a player always holds a fact that breaks Saud's story.
  *  - Every other player's secret is innocent but makes them look guilty.
  */
 export type CharacterId = 'saud' | 'rayan' | 'noura' | 'khalid' | 'maha' | 'hessa';

@@ -1,13 +1,13 @@
 import{CULPRIT,WITNESSES,characterIds,characters,cluesForRound,type CharacterId}from'./case';
 export type Rng=()=>number;
-export const MIN_PLAYERS=4,MAX_PLAYERS=6;
+export const MIN_PLAYERS=3,MAX_PLAYERS=6;
 export function shuffle<T>(items:T[],rng:Rng=Math.random):T[]{const a=items.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-/** Chooses the cast for n players: the culprit, at least one witness, then random others. Returns one character per player, shuffled. */
+/** Chooses the cast for n players: the culprit, at least one witness (two witnesses at 3 players, so both detectives hold a fact that breaks the culprit's story), then random others. Returns one character per player, shuffled. */
 export function dealCast(n:number,rng:Rng=Math.random):CharacterId[]{
- if(n<MIN_PLAYERS||n>MAX_PLAYERS)throw new Error('The Last Order needs 4 to 6 players');
- const witness=shuffle(WITNESSES,rng)[0];
- const rest=shuffle(characterIds.filter(c=>c!==CULPRIT&&c!==witness),rng);
- return shuffle([CULPRIT,witness,...rest.slice(0,n-2)],rng);
+ if(n<MIN_PLAYERS||n>MAX_PLAYERS)throw new Error('The Last Order needs 3 to 6 players');
+ const witnesses=shuffle(WITNESSES,rng).slice(0,n===3?2:1);
+ const rest=shuffle(characterIds.filter(c=>c!==CULPRIT&&!witnesses.includes(c)),rng);
+ return shuffle([CULPRIT,...witnesses,...rest.slice(0,n-1-witnesses.length)],rng);
 }
 export type Step={
  id:string;round:0|1|2|3;kind:'read'|'timer'|'turns'|'whisper'|'where'|'who'|'reveal';title:string;text:string;
