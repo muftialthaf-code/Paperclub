@@ -1,7 +1,7 @@
 import {createHash,createHmac,randomBytes,timingSafeEqual,createCipheriv,createDecipheriv} from 'node:crypto';
 import type {VenueBrand} from '../../../src/business/types';
 import {games} from '../../../src/engine';
-import {CAFE_PICKS} from '../../../src/business/cafePicks';
+import {CAFE_DEFAULT_GAMES} from '../../../src/business/cafePicks';
 export class BusinessError extends Error {constructor(public status:number,public code:string){super(code)}}
 export const fail=(status:number,code:string):never=>{throw new BusinessError(status,code)};
 export const hash=(s:string)=>createHash('sha256').update(s).digest('hex');
@@ -10,7 +10,7 @@ export const identifier=(v:unknown)=>typeof v==='string'&&/^[a-zA-Z0-9_-]{1,100}
 export function text(v:unknown,max=80){if(typeof v!=='string')return fail(400,'invalid_field');const s=v.normalize('NFC').trim();if(!s||s.length>max||/[\u0000-\u001f\u007f]/.test(s))return fail(400,'invalid_field');return s}
 export const email=(v:unknown)=>{const s=text(v,254).toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s))return fail(400,'invalid_email');return s};
 export const iso=(value:Date|string)=>new Date(value).toISOString();
-export const blankBrand=(name:string):VenueBrand=>({displayName:name,welcomeEn:'Make room for a little play.',welcomeAr:'حيّاكم، خلّونا نلعب مع بعض.',primary:'#24365b',background:'#faf9f6',logoId:null,games:[...CAFE_PICKS,'lastorder']});
+export const blankBrand=(name:string):VenueBrand=>({displayName:name,welcomeEn:'Make room for a little play.',welcomeAr:'حيّاكم، خلّونا نلعب مع بعض.',primary:'#24365b',background:'#faf9f6',logoId:null,games:[...CAFE_DEFAULT_GAMES,'lastorder'],paper:false});
 function luminance(hex:string){const rgb=hex.slice(1).match(/../g)!.map(n=>parseInt(n,16)/255).map(n=>n<=.04045?n/12.92:((n+.055)/1.055)**2.4);return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]}
 
 function rgbToHsl(r:number,g:number,b:number){r/=255;g/=255;b/=255;const max=Math.max(r,g,b),min=Math.min(r,g,b),l=(max+min)/2;let h=0,sat=0;if(max!==min){const d=max-min;sat=l>.5?d/(2-max-min):d/(max+min);h=max===r?((g-b)/d+(g<b?6:0)):max===g?(b-r)/d+2:(r-g)/d+4;h*=60}return[h,sat,l]}
@@ -46,7 +46,7 @@ function layout(v:any,gameIds:string[]){
  let promo=null as null|{en:string,ar:string};if(v.promo&&(v.promo.en||v.promo.ar)){promo={en:text(v.promo.en,120),ar:text(v.promo.ar,120)}}
  return{featured,categories,promo};
 }
-export function brand(v:any):VenueBrand{if(!v||typeof v!=='object')return fail(400,'invalid_brand');const color=(s:unknown)=>typeof s==='string'&&/^#[0-9a-f]{6}$/i.test(s)?s:fail(400,'invalid_colour');const primary=color(v.primary),background=color(v.background);if(luminance(background)<.7)fail(400,'colour_contrast');if((Math.max(luminance(primary),luminance(background))+.05)/(Math.min(luminance(primary),luminance(background))+.05)<4.5||1.05/(luminance(primary)+.05)<4.5)return fail(400,'colour_contrast');if(!Array.isArray(v.games)||v.games.length<1||v.games.length>24||new Set(v.games).size!==v.games.length||v.games.some((id:unknown)=>!games.some(g=>g.id===id)))return fail(400,'invalid_games');return{displayName:text(v.displayName),welcomeEn:text(v.welcomeEn,300),welcomeAr:text(v.welcomeAr,300),primary,background,logoId:v.logoId?identifier(v.logoId):null,games:v.games,...layout(v,v.games),menu:menuOf(v.menu)}}
+export function brand(v:any):VenueBrand{if(!v||typeof v!=='object')return fail(400,'invalid_brand');const color=(s:unknown)=>typeof s==='string'&&/^#[0-9a-f]{6}$/i.test(s)?s:fail(400,'invalid_colour');const primary=color(v.primary),background=color(v.background);if(luminance(background)<.7)fail(400,'colour_contrast');if((Math.max(luminance(primary),luminance(background))+.05)/(Math.min(luminance(primary),luminance(background))+.05)<4.5||1.05/(luminance(primary)+.05)<4.5)return fail(400,'colour_contrast');if(!Array.isArray(v.games)||v.games.length<1||v.games.length>24||new Set(v.games).size!==v.games.length||v.games.some((id:unknown)=>!games.some(g=>g.id===id)))return fail(400,'invalid_games');return{paper:v.paper===true,displayName:text(v.displayName),welcomeEn:text(v.welcomeEn,300),welcomeAr:text(v.welcomeAr,300),primary,background,logoId:v.logoId?identifier(v.logoId):null,games:v.games,...layout(v,v.games),menu:menuOf(v.menu)}}
 /** Organisation defaults are a complete brand without a branch name. */
 export function defaultsBrand(v:any):Omit<VenueBrand,'displayName'>{const {displayName:_,...rest}=brand({...v,displayName:'Organisation'});return rest}
 /** Resolve what guests see: a branch's own published brand with any inherited fields replaced by the organisation's published defaults. */

@@ -27,7 +27,7 @@ test('consolidated branch report: per-branch and total counts, scope limits and 
   for(const id of[L1,L2,LB])await status('publish',req('/locations/'+id+'/publish','POST',{revision:0},owner),200);
   const guestAt=async(slug:string,locationId:string,cookie:string)=>{const code=(await json(await req('/locations/'+locationId+'/code','GET',undefined,cookie))).code;const e=await app.request(c.origin+'/api/venue/'+slug+'/entry',{method:'POST',headers:{origin:c.origin,'content-type':'application/json','x-railway-client-ip':'192.0.2.'+(++ip)},body:JSON.stringify({code})});assert.equal(e.status,200);return jar(e)};
   const g1=await guestAt('rep-one',L1,A),g1b=await guestAt('rep-one',L1,A),g2=await guestAt('rep-two',L2,A),gB=await guestAt('rep-b',LB,B);
-  const run=async(slug:string,guest:string,gameId:string,done:boolean)=>{const id=crypto.randomUUID();await status('run',raw('/api/venue/'+slug+'/runs','POST',{id,gameId},guest),201);if(done)await status('complete',raw('/api/venue/'+slug+'/runs/'+id+'/complete','POST',{},guest),200)};
+  const run=async(slug:string,guest:string,gameId:string,done:boolean)=>{const id=crypto.randomUUID();await status('run',raw('/api/venue/'+slug+'/runs','POST',{id,gameId},guest),201);if(done)await status('complete',raw('/api/venue/'+slug+'/runs/'+id+'/complete','POST',{},guest),200);return id};
   await run('rep-one',g1,'np-topics',true);await run('rep-one',g1b,'np-topics',false);await run('rep-one',g1,'np-yesno',true);await run('rep-two',g2,'np-topics',true);await run('rep-b',gB,'np-topics',true);
   const qr=await json(await req('/locations/'+L1+'/qr','POST',{kind:'table',label:'T1'},A));for(let i=0;i<3;i++)assert.equal((await app.request(c.origin+'/q/'+qr.token,{redirect:'manual',headers:{'x-railway-client-ip':'192.0.2.'+(++ip)}})).status,302);
   const report=await json(await status('chain report',req('/businesses/'+bizA.id+'/report?days=30','GET',undefined,A),200));
@@ -41,6 +41,16 @@ test('consolidated branch report: per-branch and total counts, scope limits and 
   await status('scoped manager cannot read chain-wide counts',req('/businesses/'+bizA.id+'/report','GET',undefined,smgr),403);
   await status('other business is refused',req('/businesses/'+bizA.id+'/report','GET',undefined,B),404);await status('anonymous is refused',req('/businesses/'+bizA.id+'/report','GET'),401);
   await status('invalid period',req('/businesses/'+bizA.id+'/report?days=5','GET',undefined,A),400);
+  // Pilot measurement: rounds played and games abandoned before the end of round one.
+  const aged=await run('rep-two',g2,'np-yesno',false),fresh=await run('rep-two',g2,'np-topics',false),played=await run('rep-two',g2,'np-topics',false);
+  await status('rounds reported',raw('/api/venue/rep-two/runs/'+played+'/rounds','POST',{rounds:3},g2),200);await status('rounds never go down',raw('/api/venue/rep-two/runs/'+played+'/rounds','POST',{rounds:1},g2),200);
+  await status('invalid rounds refused',raw('/api/venue/rep-two/runs/'+played+'/rounds','POST',{rounds:0},g2),400);await status('a guest of another venue cannot touch the run',raw('/api/venue/rep-one/runs/'+played+'/rounds','POST',{rounds:9},g1),404);
+  await pool.query("UPDATE venue_game_runs SET started_at=NOW()-INTERVAL '40 minutes' WHERE id=ANY($1::text[])",[[aged,played]]);
+  const measured=await json(await req('/businesses/'+bizA.id+'/report?days=30','GET',undefined,A));const two2=measured.locations.find((r:any)=>r.id===L2),one2=measured.locations.find((r:any)=>r.id===L1);
+  assert.deepEqual([two2.starts,two2.rounds,two2.abandoned],[4,4,1],'completed run counts one round, reported rounds stick at the highest, only the aged unfinished run is abandoned (the fresh run is still in play)');
+  assert.deepEqual([one2.rounds,one2.abandoned],[2,0]);assert.deepEqual([measured.totals.rounds,measured.totals.abandoned],[6,1]);
+  assert.deepEqual(measured.games.map((g:any)=>[g.gameId,g.rounds,g.abandoned]),[['np-topics',5,0],['np-yesno',1,1]]);assert.match(measured.definitions,/abandoned/);assert.ok(fresh);
+  const perLocation=await json(await req('/locations/'+L2+'/report?days=30','GET',undefined,A));assert.deepEqual(perLocation.games.map((g:any)=>[g.gameId,g.rounds,g.abandoned]),[['np-topics',4,0],['np-yesno',0,1]]);
   const bReport=await json(await req('/businesses/'+bizB.id+'/report','GET',undefined,B));assert.deepEqual([bReport.totals.sessions,bReport.totals.starts],[1,1]);
  }finally{await pool.end();await master.query('DROP SCHEMA '+schema+' CASCADE');await master.end()}
 });

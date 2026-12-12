@@ -283,14 +283,14 @@
     {
       "id": "np-yesno",
       "english": {
-        "Easy": 1172,
-        "Medium": 814,
-        "Hard": 657
+        "Easy": 1280,
+        "Medium": 921,
+        "Hard": 762
       },
       "arabic": {
-        "Easy": 1120,
-        "Medium": 851,
-        "Hard": 732
+        "Easy": 1228,
+        "Medium": 959,
+        "Hard": 837
       }
     },
     {
@@ -309,14 +309,14 @@
     {
       "id": "np-opposite",
       "english": {
-        "Easy": 432,
-        "Medium": 382,
-        "Hard": 415
+        "Easy": 602,
+        "Medium": 536,
+        "Hard": 578
       },
       "arabic": {
-        "Easy": 737,
-        "Medium": 639,
-        "Hard": 695
+        "Easy": 913,
+        "Medium": 791,
+        "Hard": 850
       }
     },
     {
@@ -348,14 +348,14 @@
     {
       "id": "vote",
       "english": {
-        "Easy": "No bank of its own: reuses the Would You Rather, Most Likely To and Hot Takes banks and the venue menu",
-        "Medium": "No bank of its own: reuses the Would You Rather, Most Likely To and Hot Takes banks and the venue menu",
-        "Hard": "No bank of its own: reuses the Would You Rather, Most Likely To and Hot Takes banks and the venue menu"
+        "Easy": "Table Vote has no bank of its own: it reuses the Would You Rather (Friends pool at Social), Most Likely To and Hot Takes banks, and Menu Vote uses the venue’s own menu items",
+        "Medium": "Table Vote has no bank of its own: it reuses the Would You Rather (Friends pool at Social), Most Likely To and Hot Takes banks, and Menu Vote uses the venue’s own menu items",
+        "Hard": "Table Vote has no bank of its own: it reuses the Would You Rather (Friends pool at Social), Most Likely To and Hot Takes banks, and Menu Vote uses the venue’s own menu items"
       },
       "arabic": {
-        "Easy": "No bank of its own: reuses the Would You Rather, Most Likely To and Hot Takes banks and the venue menu",
-        "Medium": "No bank of its own: reuses the Would You Rather, Most Likely To and Hot Takes banks and the venue menu",
-        "Hard": "No bank of its own: reuses the Would You Rather, Most Likely To and Hot Takes banks and the venue menu"
+        "Easy": "Table Vote has no bank of its own: it reuses the Would You Rather (Friends pool at Social), Most Likely To and Hot Takes banks, and Menu Vote uses the venue’s own menu items",
+        "Medium": "Table Vote has no bank of its own: it reuses the Would You Rather (Friends pool at Social), Most Likely To and Hot Takes banks, and Menu Vote uses the venue’s own menu items",
+        "Hard": "Table Vote has no bank of its own: it reuses the Would You Rather (Friends pool at Social), Most Likely To and Hot Takes banks, and Menu Vote uses the venue’s own menu items"
       }
     },
     {
@@ -371,5 +371,40 @@
         "Hard": "English only for now (10 stories, English)"
       }
     }
-  ]
+  ],
+  "cafe": {
+    "friendsWouldYouRather": {
+      "english": 162,
+      "arabic": 162
+    },
+    "oppositeAnswers": {
+      "Easy": {
+        "english": 170,
+        "arabic": 176
+      },
+      "Medium": {
+        "english": 154,
+        "arabic": 152
+      },
+      "Hard": {
+        "english": 163,
+        "arabic": 155
+      }
+    },
+    "dontSayYesOrNoTraps": {
+      "Easy": {
+        "english": 108,
+        "arabic": 108
+      },
+      "Medium": {
+        "english": 107,
+        "arabic": 108
+      },
+      "Hard": {
+        "english": 105,
+        "arabic": 105
+      }
+    },
+    "twoTruthsHardLabels": 40
+  }
 }

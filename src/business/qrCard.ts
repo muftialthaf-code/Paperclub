@@ -201,3 +201,10 @@ export async function printCard(svg: string, size: CardSize) {
   frame.contentWindow!.focus(); frame.contentWindow!.print();
   setTimeout(() => frame.remove(), 60000);
 }
+
+/** The module grid of a QR code (true = dark), generated with the same library and error correction as the printed card. */
+export function qrMatrix(url: string): { size: number; dark: boolean[][] } {
+  const q = QRCode.create(url, { errorCorrectionLevel: 'Q' }), size = q.modules.size;
+  const dark = Array.from({ length: size }, (_, y) => Array.from({ length: size }, (_, x) => !!q.modules.get(x, y)));
+  return { size, dark };
+}
