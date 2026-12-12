@@ -1,6 +1,6 @@
 import React,{useEffect,useState}from'react';import{games}from'../engine';import{tx}from'../i18n/translate';
 import type{BrandDefaults}from'./types';import{b,request,message}from'./api';import LayoutEditor,{pruneLayout}from'./LayoutEditor';
-const blank=():BrandDefaults=>({primary:'#24365b',background:'#faf9f6',welcomeEn:'Make room for a little play.',welcomeAr:'حيّاكم، خلّونا نلعب مع بعض.',logoId:null,games:[...games.filter(g=>g.collection==='none').map(g=>g.id),'lastorder'],featured:null,categories:[],promo:null});
+const blank=():BrandDefaults=>({primary:'#24365b',background:'#faf9f6',welcomeEn:'Make room for a little play.',welcomeAr:'حيّاكم، خلّونا نلعب مع بعض.',logoId:null,games:[...games.filter(g=>g.collection==='none').map(g=>g.id),'lastorder','lostspring'],featured:null,categories:[],promo:null});
 type Loaded={draft:BrandDefaults|null,published:BrandDefaults|null,revision:number,reviewRequested:boolean,editable:boolean};
 /** Organisation defaults: one reviewed set of branding, games and homepage layout that branches can inherit field by field. */
 export default function DefaultsPanel({businessId,platform,onChanged}:{businessId:string,platform:boolean,onChanged?:()=>void}){

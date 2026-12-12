@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "tsc -b && vite build && node scripts/build-server.mjs",
-    "test": "tsx --test src/*.test.ts src/lastOrder/*.test.ts",
+    "test": "tsx --test src/*.test.ts src/lastOrder/*.test.ts src/expedition/*.test.ts",
     "db:generate": "drizzle-kit generate",
     "test:accounts": "tsx --test server/*.test.ts",
     "build:railway": "tsc -b && tsc -p tsconfig.railway.json && vite build && node scripts/build-railway.mjs",

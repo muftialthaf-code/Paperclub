@@ -41,6 +41,7 @@ Family-friendly cafés, shisha-free daytime cafés, restaurants with long waits,
 - Impact on spend or dwell time is not yet measured. Do not quote numbers. Offer a pilot and share the report data.
 - Table Vote lets every guest play on their own phone. Menu items appear in some games (trivia, Would You Rather, 5 Second Challenge, drawing and spoken prompts), not all 26.
 - The Long Table: a 40-minute mystery for 3 to 6 friends, 10 different stories, English only for now, not yet tested in a real café.
+- The Long Table also has The Lost Spring: a team game for 3 to 6 friends, about 35 minutes, where the whole table shares water, food and hope to cross the desert together. English only for now, not yet tested in a real café.
 
 ## What guests see at the table (café mode)
 Guests who open a café's page get a short, three-part game menu instead of the full library:

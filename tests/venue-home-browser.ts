@@ -34,13 +34,20 @@ try{
  await group.getByRole('button',{name:'All games'}).click();
  assert.deepEqual(await page.locator('.venue-section h2').allInnerTexts(),['Pass the phone','Grab a pen'],'sections: spoken games and pen games');
  assert.equal(await page.locator('#vs-long').count(),0,'The Long Table section is hidden while the café has the game off');
+ assert.equal(await page.getByText('The Lost Spring').count(),0,'The Lost Spring is hidden while the café has it off');
  // Switching The Last Order on shows its own section (never under Grab a pen), and the game opens full screen for a guest.
  await pool.query("UPDATE venue_locations SET published=jsonb_set(published::jsonb,'{games}',(published::jsonb->'games')||'\"lastorder\"') WHERE slug='harbour-home'");
  await page.evaluate(()=>localStorage.setItem('pc-language','en'));await page.goto(origin+'/venue/harbour-home');
  await page.locator('#vs-long').waitFor();assert.deepEqual(await page.locator('.venue-section h2').allInnerTexts(),['Pass the phone','Grab a pen','The Long Table']);
  assert.equal(await page.locator('#vs-pen').locator('xpath=..').locator('.game-card').count(),2,'The Last Order is not listed under Grab a pen');
- await page.locator('#vs-long').locator('xpath=..').locator('.game-card h3 button').click();await page.getByTestId('lastorder').waitFor();
+ await page.locator('#vs-long').locator('xpath=..').locator('.game-card h3 button',{hasText:'The Last Order'}).click();await page.getByTestId('lastorder').waitFor();
  await page.getByTestId('lastorder').getByRole('button',{name:/Leave/}).click();await page.locator('#vs-long').waitFor();assert.equal(await page.getByTestId('lastorder').count(),0);
+ assert.equal(await page.locator('#vs-long').locator('xpath=..').locator('.game-card').count(),1,'only The Last Order is on, so The Lost Spring stays hidden');
+ // The Lost Spring is switched on the same way.
+ await pool.query("UPDATE venue_locations SET published=jsonb_set(published::jsonb,'{games}',(published::jsonb->'games')||'\"lostspring\"') WHERE slug='harbour-home'");
+ await page.goto(origin+'/venue/harbour-home');await page.locator('#vs-long').waitFor();assert.equal(await page.locator('#vs-long').locator('xpath=..').locator('.game-card').count(),2,'both Long Table games show once switched on');
+ await page.locator('#vs-long').locator('xpath=..').locator('.game-card h3 button',{hasText:'The Lost Spring'}).click();await page.getByTestId('lostspring').waitFor();
+ await page.getByTestId('lostspring').getByRole('button',{name:/Leave/}).click();await page.locator('#vs-long').waitFor();assert.equal(await page.getByTestId('lostspring').count(),0);
  await page.goto(origin+'/venue/harbour-home');await page.getByRole('status').filter({hasText:'Family night every Thursday'}).waitFor();
  assert.equal(await page.locator('#vs-pen').locator('xpath=..').locator('.game-card').count(),2,'speed and invent sit under Grab a pen');
  await page.screenshot({path:output+'/venue-home-mobile.png',fullPage:true});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'venue home fits mobile width');

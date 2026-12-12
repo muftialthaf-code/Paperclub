@@ -731,6 +731,9 @@ export const uiPairs:Record<string,string>={"A":"أ","B":"ب",
   "One phone · No levels": "جوال واحد · بدون مستويات",
   "The Last Order": "آخر طلب",
   "A café owner has disappeared. One of you did it. Talk, question and find out who.": "صاحب مقهى اختفى. واحد منكم سواها. تسولفون وتسألون وتعرفون مين.",
-  "A new story every time": "قصة جديدة كل مرة"
+  "A new story every time": "قصة جديدة كل مرة",
+  "The Lost Spring": "العين المفقودة",
+  "Cross the desert as one team. Share out water and food, take risks together and find the hidden spring.": "اقطعوا الصحراء كفريق وحد. وزّعوا الماي والأكل، وخاطروا مع بعض، ودوّروا على العين الخفية.",
+  "Cross the desert as one team.": "اقطعوا الصحراء كفريق وحد."
 }
 ;
