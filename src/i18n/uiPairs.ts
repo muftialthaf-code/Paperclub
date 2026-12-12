@@ -713,6 +713,15 @@ export const uiPairs:Record<string,string>={"A":"أ","B":"ب",
   "No party": "بدون جمعة",
   "again, fresh prompts": "مرة ثانية بأفكار جديدة",
   "paperclub ✳": "paperclub ✳",
-  "off": "مطفي"
+  "off": "مطفي",
+  "The Long Table": "الطاولة الطويلة",
+  "game · Explore": "لعبة · استكشفوا",
+  "New": "جديد",
+  "Longer games for friends. One phone. About 30 to 45 minutes.": "ألعاب أطول للأصحاب. جوال واحد. من ٣٠ إلى ٤٥ دقيقة تقريبًا.",
+  "English only for now": "متوفرة بالإنجليزية فقط حالياً",
+  "One phone · No levels": "جوال واحد · بدون مستويات",
+  "The Last Order": "آخر طلب",
+  "A café owner has disappeared. One of you did it. Talk, question and find out who.": "صاحب مقهى اختفى. واحد منكم سواها. تسولفون وتسألون وتعرفون مين.",
+  "A new story every time": "قصة جديدة كل مرة"
 }
 ;
