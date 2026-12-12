@@ -1,4 +1,5 @@
 import {tx} from './i18n/translate';
+import{cafeLevel}from'./business/cafeMode';
 import React, { useEffect, useState } from 'react';
 import { ArrowLeft, RotateCcw } from 'lucide-react';
 import { createSpeedRound, toggleSpeedCard, type SpeedRound } from './drawingDeck';
@@ -22,7 +23,7 @@ export default function SpeedDrawing({ state, onChange, onLeave, onRecord }: Pro
     <header className="speed-heading">
       <div><h1 id="speed-title">{tx("Speed Drawing")}</h1><p>{tx("Reveal a card. Draw on paper. Guess together.")}</p></div>
       <button className="speed-leave" aria-label={tx("Back to rules and settings")} onClick={onLeave}><ArrowLeft size={20}/></button>
-      <div className="speed-status" aria-live="polite" aria-atomic="true"><strong>{tx("Round ")}{tx(game.round)}</strong><label className="speed-level"><span className="sr-only">{tx("Difficulty")}</span><select aria-label={tx("Speed Drawing difficulty")} value={game.difficulty || 'Medium'} onChange={e => onChange(createSpeedRound(game, e.target.value))}><option dir="auto" value="Easy">{tx("Easy \u00B7 Kids")}</option><option dir="auto" value="Medium">{tx("Medium \u00B7 Kids")}</option><option dir="auto" value="Hard">{tx("Hard \u00B7 Adults")}</option></select></label><span>{tx(revealed)}{tx("/16 revealed")}</span></div>
+      <div className="speed-status" aria-live="polite" aria-atomic="true"><strong>{tx("Round ")}{tx(game.round)}</strong><label className="speed-level"><span className="sr-only">{tx("Difficulty")}</span><select aria-label={tx("Speed Drawing difficulty")} value={game.difficulty || 'Medium'} onChange={e => onChange(createSpeedRound(game, e.target.value))}><option dir="auto" value="Easy">{cafeLevel("Easy")??tx("Easy \u00B7 Kids")}</option><option dir="auto" value="Medium">{cafeLevel("Medium")??tx("Medium \u00B7 Kids")}</option><option dir="auto" value="Hard">{cafeLevel("Hard")??tx("Hard \u00B7 Adults")}</option></select></label><span>{tx(revealed)}{tx("/16 revealed")}</span></div>
     </header>
     <div className="mystery-grid" aria-label={tx("16 mystery drawing cards")}>
       {tx(game.items.map((word, index) => <button key={index} type="button" className={`mystery-card${game.revealed[index] ? ' is-revealed' : ''}`} aria-pressed={game.revealed[index]} aria-label={tx(`Card ${index + 1}${game.revealed[index] ? `: ${word}. Tap to hide` : '. Tap to reveal'}`)} onClick={() => onChange(toggleSpeedCard(game, index))}>{tx(game.revealed[index]

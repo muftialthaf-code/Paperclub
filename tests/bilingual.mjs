@@ -2,13 +2,14 @@ import{JSDOM}from'jsdom';import{build}from'esbuild';import assert from'node:asse
 const bundle=await build({stdin:{contents:"import './src/main.tsx';import{t,missingTranslations}from'./src/i18n/translate';import{games}from'./src/engine';window.qa={t,missingTranslations,games};",resolveDir:process.cwd()},bundle:true,format:'iife',write:false,loader:{'.css':'empty'},define:{'process.env.NODE_ENV':'"production"'}});
 const dom=new JSDOM('<div id="root"></div>',{url:'https://paperclub.test',runScripts:'dangerously',pretendToBeVisual:true});const w=dom.window,d=w.document;w.scrollTo=()=>{};w.eval(bundle.outputFiles[0].text);const wait=()=>new Promise(r=>setTimeout(r,20));await wait();const t=s=>w.qa.t(s);const stateKey=()=>w.localStorage.getItem('pc-language')==='ar-SA'?'pc-session-ar-SA':'pc-session';
 async function click(name,exact=false){const b=[...d.querySelectorAll('button')].find(b=>exact?b.textContent.trim()===t(name):b.textContent.includes(t(name)));assert(b,`Missing ${name} / ${t(name)}`);b.click();await wait()}
+async function searchFor(v){const i=d.querySelector('.search input');if(!i)return;const set=Object.getOwnPropertyDescriptor(w.HTMLInputElement.prototype,'value').set;set.call(i,v);i.dispatchEvent(new w.Event('input',{bubbles:true}));await wait()}
 async function aria(name){const b=d.querySelector(`[aria-label="${t(name)}"]`);assert(b,name);b.click();await wait()}
 async function select(name,value){const l=[...d.querySelectorAll('label')].find(l=>l.textContent.startsWith(t(name)));assert(l,`Missing label ${name}`);const s=l.querySelector('select');assert(s);s.value=value;s.dispatchEvent(new w.Event('change',{bubbles:true}));await wait()}
 await click('العربية',true);assert.equal(d.documentElement.dir,'rtl');assert.equal(d.documentElement.lang,'ar-SA');assert.equal(d.querySelectorAll('.language-toggle').length,1);assert(d.body.textContent.includes('الرئيسية'));await click('How to Play',true);await click('Favourites',true);await click('Game Library',true);
 for(const testLocale of ['ar-SA','en']){if(testLocale==='en'){await click('English',true);await click('Game Library',true)}
 for(const game of w.qa.games.filter(g=>g.id!=='vote'&&g.id!=='lastorder')){
  for(const level of ['Easy','Medium','Hard']){
-  await click(game.name,true);
+  await searchFor(game.id==='np-side'?t(game.name):'');await click(game.name,true);
   if(game.id!=='speed'){await select('Difficulty',level);await click(game.collection==='none'||game.id==='scatter'?'Start Game':'Everyone ready? Let’s play')}
   else{const s=d.querySelector('[aria-label="'+t('Speed Drawing difficulty')+'"]');s.value=level;s.dispatchEvent(new w.Event('change',{bubbles:true}));await wait()}
   assert(d.querySelector('.game-mode'),game.id);const state=JSON.parse(w.localStorage.getItem(stateKey()));assert.equal(state.game,game.id);
