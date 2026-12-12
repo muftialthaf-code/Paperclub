@@ -18,9 +18,9 @@ try{
   if(width===1280)assert.ok(Math.abs(boxes[0].x-boxes[2].x)>100,'three cards sit side by side on desktop');
   await page.locator('.game-collections').screenshot({path:output+'/cards-'+width+'.png'})}
  await page.setViewportSize({width:390,height:844});await page.goto(origin+'/');
- const longCard=page.locator('.collection-card').filter({hasText:'The Long Table'});assert.ok(await longCard.getByText('New',{exact:true}).isVisible(),'New badge');assert.match(await longCard.innerText(),/Longer games for friends. One phone. About 30 to 45 minutes./);assert.match(await longCard.innerText(),/1 game · Explore/);
+ const longCard=page.locator('.collection-card').filter({hasText:'The Long Table'});assert.ok(await longCard.getByText('New',{exact:true}).isVisible(),'New badge');assert.match(await longCard.innerText(),/Longer games for friends. One phone. About 30 to 45 minutes./);assert.match(await longCard.innerText(),/2 games · Explore/);
  // Library shows only the long game.
- await longCard.click();await page.getByRole('heading',{name:'The Last Order'}).first().waitFor();assert.equal(await page.locator('.game-grid .game-card').count(),1,'one long game');assert.match(await page.locator('.game-grid .game-card').innerText(),/40 min/);await fits('library');await page.screenshot({path:output+'/library-long.png'});
+ await longCard.click();await page.getByRole('heading',{name:'The Last Order'}).first().waitFor();assert.equal(await page.locator('.game-grid .game-card').count(),2,'two long games');assert.match(await page.locator('.game-grid .game-card').filter({hasText:'The Last Order'}).innerText(),/40 min/);await fits('library');await page.screenshot({path:output+'/library-long.png'});
  // Open it, play 4 players to the end screen.
  const lo=page.getByTestId('lastorder');
  const playThrough=async()=>{await page.getByRole('button',{name:'4',exact:true}).click();await page.getByRole('button',{name:/Give out the secret cards/}).click();

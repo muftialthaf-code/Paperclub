@@ -370,6 +370,19 @@
         "Medium": "English only for now (10 stories, English)",
         "Hard": "English only for now (10 stories, English)"
       }
+    },
+    {
+      "id": "lostspring",
+      "english": {
+        "Easy": "16 events (14 drawn at random, plus the start and the end), 16 campfire questions, 6 roles (the game has no levels)",
+        "Medium": "16 events (14 drawn at random, plus the start and the end), 16 campfire questions, 6 roles (the game has no levels)",
+        "Hard": "16 events (14 drawn at random, plus the start and the end), 16 campfire questions, 6 roles (the game has no levels)"
+      },
+      "arabic": {
+        "Easy": "English only for now (16 events, English)",
+        "Medium": "English only for now (16 events, English)",
+        "Hard": "English only for now (16 events, English)"
+      }
     }
   ],
   "cafe": {

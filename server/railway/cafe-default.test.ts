@@ -3,7 +3,7 @@ import{createAuth}from'./auth';import{migrate,migrateAuth}from'./migrate';import
 import{blankBrand}from'./business/core';import{CAFE_DEFAULT_GAMES,LEGACY_DEFAULT_GAMES}from'../../src/business/cafePicks';
 const url=process.env.TEST_DATABASE_URL;
 test('café defaults: new venues start on the café list; only venues still on an earlier untouched default are moved',{skip:!url},async()=>{
- assert.deepEqual(blankBrand('Café').games,[...CAFE_DEFAULT_GAMES,'lastorder']);assert.equal(blankBrand('Café').paper,false);assert.equal(CAFE_DEFAULT_GAMES[0],'vote');assert.ok(!CAFE_DEFAULT_GAMES.includes('np-side'));
+ assert.deepEqual(blankBrand('Café').games,[...CAFE_DEFAULT_GAMES,'lastorder','lostspring']);assert.equal(blankBrand('Café').paper,false);assert.equal(CAFE_DEFAULT_GAMES[0],'vote');assert.ok(!CAFE_DEFAULT_GAMES.includes('np-side'));
  const master=new Pool({connectionString:url}),schema='cafe_'+crypto.randomUUID().replaceAll('-','');await master.query('CREATE SCHEMA '+schema);const pool=new Pool({connectionString:url,options:'-c search_path='+schema,max:4});
  try{
   const c:RailwayConfig={origin:'http://paperclub.test',secret:'a-long-local-only-business-test-secret',databaseUrl:url!,smtpPort:465,production:false,emailFrom:'t@example.test',resendKey:'x'};
