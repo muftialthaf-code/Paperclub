@@ -14,6 +14,7 @@ import NoPropsGame from './NoPropsGame';
 import NoPropsSetup from './NoPropsSetup';
 import TableVote from './business/TableVote';
 import LastOrder from './lastOrder/LastOrder';
+import Expedition from './expedition/Expedition';
 import { noPropsDefaults, pauseNoPropsTimer, createNoPropsGame, type NoPropsState, type NoPropsConfig } from './noPropsEngine';
 import GameCollections, { type Collection } from './GameCollections';
 import { ExtraGamePrompt, FavouriteQuestions, type FavouriteQuestion } from './ExtraGamePrompt';
@@ -240,6 +241,6 @@ function backToRules() { if (window.history.state?.paperclubView === 'play')
 }
 const venueSlug=location.pathname.match(/^\/venue\/([a-z0-9-]+)\/?$/)?.[1];
 const businessRoute=location.pathname==='/business'||location.pathname.startsWith('/business/')||location.pathname==='/admin';
-createRoot(document.getElementById('root')!).render(<LanguageProvider><AccountProvider anonymous={!!venueSlug}><ClubProvider ephemeral={!!venueSlug}>{location.pathname==='/last-order'?<LastOrder/>:venueSlug?<VenueExperience slug={venueSlug} renderGames={runtime=><div className="venue-games"><App venue={runtime}/></div>}/>:location.pathname==='/business/help'?<BusinessHelp/>:businessRoute?<BusinessApp/>:<App/>}</ClubProvider></AccountProvider></LanguageProvider>);
+createRoot(document.getElementById('root')!).render(<LanguageProvider><AccountProvider anonymous={!!venueSlug}><ClubProvider ephemeral={!!venueSlug}>{location.pathname==='/last-order'?<LastOrder/>:location.pathname==='/lost-spring'?<Expedition/>:venueSlug?<VenueExperience slug={venueSlug} renderGames={runtime=><div className="venue-games"><App venue={runtime}/></div>}/>:location.pathname==='/business/help'?<BusinessHelp/>:businessRoute?<BusinessApp/>:<App/>}</ClubProvider></AccountProvider></LanguageProvider>);
 if ('serviceWorker' in navigator)
     window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => { }));

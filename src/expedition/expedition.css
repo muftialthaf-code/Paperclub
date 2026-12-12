@@ -1,0 +1,21 @@
+.ex-supplies{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-family:Arial,sans-serif}
+.ex-sup{background:#1d212a;border:1px solid #2f3544;border-radius:12px;padding:8px 10px;display:grid;gap:5px}
+.ex-sup b{font-size:12px;color:#8d8a80;letter-spacing:.06em;text-transform:uppercase;display:flex;justify-content:space-between}
+.ex-sup b i{font-style:normal;color:#e8e2d5;font-size:15px}
+.ex-bar{height:8px;border-radius:6px;background:#2a2f3b;overflow:hidden}.ex-bar div{height:100%;background:#c9a35e;transition:width .5s}
+.ex-sup.low .ex-bar div{background:#d5604b}.ex-sup.low b i{color:#f08a76}
+.ex-roles{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.ex-roles li{background:#1d212a;border:1px solid #2f3544;border-radius:12px;padding:10px 14px;display:grid;gap:2px}
+.ex-roles li b{font-size:19px}.ex-roles li em{font-style:normal;color:#e3b15f;font-family:Arial,sans-serif;font-size:13px}.ex-roles li small{font-family:Arial,sans-serif;color:#8d8a80;font-size:13px}
+.ex-roles li.used{opacity:.45}
+.ex-tag{font-family:Arial,sans-serif;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:20px;border:1px solid #3a4152;color:#b9b4a6;width:max-content}
+.ex-tag.safe{color:#8fc59a;border-color:#3d6648}.ex-tag.risky{color:#e3b15f;border-color:#7a6232}
+.ex-skill{display:flex;gap:10px;align-items:center;background:#1d212a;border:1px dashed #7a6232;border-radius:12px;padding:10px 14px;font-family:Arial,sans-serif;font-size:14px}
+.ex-skill input{width:22px;height:22px;accent-color:#c9a35e}
+.ex-deltas{display:flex;gap:8px;flex-wrap:wrap}
+.ex-chip{font-family:Arial,sans-serif;font-size:15px;padding:5px 12px;border-radius:20px;background:#1d212a;border:1px solid #2f3544}
+.ex-chip.up{color:#8fc59a;border-color:#3d6648}.ex-chip.down{color:#f08a76;border-color:#7a3a2f}
+.ex-result{border-radius:14px;padding:16px;background:#1d212a;border:2px solid #2f3544;display:grid;gap:10px}
+.ex-result.good{border-color:#3d6648}.ex-result.bad{border-color:#7a3a2f}
+.ex-result h2{margin:0}
+.ex-fire{text-align:center;display:grid;gap:14px}.ex-fire .lo-prompt{font-size:24px}
