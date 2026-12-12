@@ -1,112 +1,130 @@
 /**
- * The Last Order, case 1: "The Cold Shoulder".
- * One phone is the Game Master. Players talk; the phone reads, times and reveals.
- * Fair-play rules for this case:
- *  - Saud is always in the cast and is always the culprit.
- *  - Public clues alone point at "inside the building" and "someone who knows the back corridor".
- *  - At least one of Rayan, Khalid or Maha is always in the cast (two at 3 players), so a player always holds a fact that breaks Saud's story.
- *  - Every other player's secret is innocent but makes them look guilty.
+ * The Last Order, case 1: "The Missing Owner" at the Corner Café.
+ * Same café, same six people, same night. Each game uses one of ten variants (see variants.ts):
+ * a different person did it, for a different reason, and hid Nasser in a different place.
+ *
+ * Writing rules for every word in this file and in variants.ts:
+ *  - Simple English. Short sentences. No slang and no jargon.
+ *  - Say "power box", "phone light", "lock", "parking lot", "cash desk", "packet", "bill".
  */
 export type CharacterId = 'saud' | 'rayan' | 'noura' | 'khalid' | 'maha' | 'hessa';
 export type Character = {
   id: CharacterId;
   name: string;
   role: string;
-  /** Shown to everyone on the cast list. */
+  /** Shown to everyone on the who-is-who list. */
   blurb: string;
-  /** What this character says they were doing from 10:00 to 10:15. Read aloud in the introductions. */
+  /** What this person says they did from 10:00 to 10:15. It is true unless they are the one who did it. */
   story: string;
-  /** Private: something this character saw or heard that matters. */
-  know: string;
-  /** Private: the secret this character is hiding. Revealed at the end. */
-  hiding: string;
-  /** Private: what this player is trying to do. */
+  /** A small secret. Not about the crime, but it makes this person look bad. Shown at the end. */
+  secret: string;
+  /** A small fact this person knows when the variant gives them nothing special. True in every variant. */
+  base: string;
+  /** What this player tries to do when they are not the one who did it. */
   goal: string;
-  /** Shown to the table when this character is not played. */
+  /** Shown when this character is not played. */
   absent: string;
 };
 export const CASE_TITLE = 'The Last Order';
-export const CASE_NAME = 'Case 1 · The Cold Shoulder';
-export const CASE_SETTING = 'The Corner Café · Thursday, 10:40 pm';
+export const CASE_NAME = 'Case 1 · The Missing Owner';
 
 export const characters: Record<CharacterId, Character> = {
   saud: {
-    id: 'saud', name: 'Saud', role: 'The supplier', blurb: 'Delivers the beans and milk. Came to get an invoice signed.',
-    story: 'I sat at table two answering emails, waiting for Nasser to sign my invoice. I never left my seat, except for the toilets at the front.',
-    know: 'YOU DID IT. You secretly supply the rival café, Brew Haus. They promised you a contract if you got them the Corner Café’s karak recipe, and at 9:30 Nasser told you he was dropping you as his supplier. At 10:12 you slipped into the back corridor and told Khalid you were “looking for the toilets”. At 10:15 you cut the breaker. When Nasser came to check, you shoved him into the walk-in cold room and dropped the latch. You took the notebook from his open safe and dropped a Brew Haus sachet by the breaker.',
-    hiding: 'You are the culprit. You cut the power, shut Nasser in the cold room and took the recipe notebook for Brew Haus.',
-    goal: 'Stay unnamed. Steer suspicion to others, but do not lie about things the whole table can see. Your story is: you never left table two.',
-    absent: ''
+    id: 'saud', name: 'Saud', role: 'The supplier', blurb: 'Brings the coffee and milk. Came to get a bill signed.',
+    story: 'I sat at table two and read my emails. I waited for Nasser to sign my bill.',
+    secret: 'You also sell coffee to Brew Haus, the café down the road. You never told Nasser.',
+    base: 'Nasser looked very tired tonight. He kept looking at his watch.',
+    goal: 'Help find who did it. Try to keep your Brew Haus secret.',
+    absent: 'Saud, the supplier, is not here tonight.'
   },
   rayan: {
-    id: 'rayan', name: 'Rayan', role: 'The barista', blurb: 'Made the last round of drinks. Knows every regular’s order.',
-    story: 'I was on the coffee machine all night. Twelve orders in a row.',
-    know: 'During the blackout you saw a phone torch moving in the back corridor, heading away from the office towards the seating area. You did not see who held it.',
-    hiding: 'At 10:25 you slipped out of the back door for five minutes. You were on a job interview call with Brew Haus, the rival café.',
-    goal: 'Help find the culprit, but keep the interview secret unless it is the only way to clear your name.',
-    absent: 'Rayan the barista finished his shift at 10:00 and left before the doors were locked.'
+    id: 'rayan', name: 'Rayan', role: 'The barista', blurb: 'Makes the drinks. Knows what every regular likes.',
+    story: 'I was at the coffee machine all night. I made twelve drinks in a row.',
+    secret: 'At 10:25 you went out of the back door for five minutes. You were on a phone call for a job at Brew Haus, the café down the road.',
+    base: 'At 9:45 you saw Nasser put the recipe notebook in the safe.',
+    goal: 'Help find who did it. Keep your job call secret, unless you have to tell it.',
+    absent: 'Rayan, the barista, is not here tonight.'
   },
   noura: {
-    id: 'noura', name: 'Noura', role: 'The pastry chef', blurb: 'Bakes the cheesecakes. Hardly ever leaves the kitchen.',
-    story: 'I was in the kitchen boxing up tomorrow’s pastries.',
-    know: 'At about 10:30 you heard a slow, dull knocking from the kitchen side. You assumed it was the cold room compressor. When you walked past, you noticed the cold room’s outside latch was dropped, and it is never left down.',
-    hiding: 'Last month you photographed the recipe notebook’s karak page for your sister’s wedding. The photo is still on your phone.',
-    goal: 'Do not let the table search anyone’s phone. Reveal the photo only if you are cornered.',
-    absent: 'Noura the pastry chef was off tonight; her kitchen is closed.'
+    id: 'noura', name: 'Noura', role: 'The pastry chef', blurb: 'Bakes the cheesecakes. Almost never leaves the kitchen.',
+    story: 'I was in the kitchen. I was packing pastries for tomorrow.',
+    secret: 'Last month you took a photo of one page of the recipe notebook for your sister’s wedding cake. The photo is still on your phone.',
+    base: 'The safe code is the day the café opened. It is on the plaque by the front door. Anyone can read it.',
+    goal: 'Help find who did it. Do not let anyone look at your phone.',
+    absent: 'Noura, the pastry chef, is not here tonight.'
   },
   khalid: {
-    id: 'khalid', name: 'Khalid', role: 'The delivery driver', blurb: 'Here to collect a delivery order. Knows the back door well.',
-    story: 'I arrived at 10:10 through the back door to collect a delivery order.',
-    know: 'At 10:12, in the back corridor, you passed Saud heading towards the office. He said, “Just looking for the toilets.” The toilets are at the front of the café.',
-    hiding: 'You really did come in at 10:10, but you had been asleep in your van behind the café since 9:30, and you still clocked that time as deliveries.',
-    goal: 'Avoid questions about where you were before 10:10. Say what you saw in the corridor only when it helps.',
-    absent: 'Khalid the driver was not on shift tonight; another driver covers.'
+    id: 'khalid', name: 'Khalid', role: 'The delivery driver', blurb: 'Came to pick up a delivery order. Knows the back door well.',
+    story: 'I came in through the back door at 10:10 to get my delivery order. Then I waited at the front.',
+    secret: 'You were asleep in your van from 9:30 to 10:10. You still wrote that time down as work.',
+    base: 'When you came in at 10:10, you saw Nasser’s car in the parking lot.',
+    goal: 'Help find who did it. Do not say where you were before 10:10.',
+    absent: 'Khalid, the driver, is not here tonight.'
   },
   maha: {
-    id: 'maha', name: 'Maha', role: 'The regular at table four', blurb: 'Here every Thursday. Always orders the cheesecake.',
-    story: 'I was at table four, typing notes about my cheesecake.',
-    know: 'Table two is in your line of sight. At 10:10 Saud’s chair was empty and his laptop closed, and he was not back when the lights went out. Earlier, at 9:30, you overheard Nasser tell him he was dropping him as supplier. Saud said, “You’ll regret that.”',
-    hiding: 'You are “Cardamom Queen”, the food blogger whose harsh reviews of this café Nasser hates. You also carry Brew Haus sample sachets from a tasting last week.',
-    goal: 'Do not be outed as the blogger. Share what you saw about table two when the time is right.',
-    absent: 'Maha, the regular at table four, is not here tonight.'
+    id: 'maha', name: 'Maha', role: 'The regular at table four', blurb: 'Comes every Thursday. Always orders the cheesecake.',
+    story: 'I was at table four. I was typing notes about my cheesecake.',
+    secret: 'You are “Cardamom Queen”, a food blogger. Nasser hates your reviews. You also have Brew Haus coffee packets in your bag from a tasting.',
+    base: 'At 10:00 you saw Nasser carry a tray of karak to his office.',
+    goal: 'Help find who did it. Do not tell anyone you are the blogger.',
+    absent: 'Maha, the regular, is not here tonight.'
   },
   hessa: {
-    id: 'hessa', name: 'Hessa', role: 'The cashier', blurb: 'Runs the till and the opening hours. Nasser’s right hand.',
-    story: 'I was at the till, closing up the day’s sales.',
-    know: 'At 10:14 Nasser stopped by the till and said, “The lights are flickering. I’ll check the breaker in the back corridor, then take the tray in.” That is the last time you saw him.',
-    hiding: 'You left the till unattended from about 10:05 to 10:15 to take a long call from your mother.',
-    goal: 'Do not admit you left the till. Tell the table what Nasser said when you think it will not cost you.',
-    absent: 'Hessa the cashier is off tonight; the till is locked.'
+    id: 'hessa', name: 'Hessa', role: 'The cashier', blurb: 'Works at the cash desk. Nasser’s right hand.',
+    story: 'I was at the cash desk. I was closing the sales for the day.',
+    secret: 'You were not really closing the sales. You were looking at job ads on your phone.',
+    base: 'At 10:00 Nasser told you he would stay late to count the money. He seemed happy.',
+    goal: 'Help find who did it. Do not say that you were looking at job ads.',
+    absent: 'Hessa, the cashier, is not here tonight.'
   }
 };
 export const characterIds = Object.keys(characters) as CharacterId[];
-/** The culprit is always present. At least one of these is always present too, so someone can break Saud’s story. */
-export const CULPRIT: CharacterId = 'saud';
-export const WITNESSES: CharacterId[] = ['rayan', 'khalid', 'maha'];
+export const CULPRIT_GOAL = 'Do not get caught. Blame someone else, but do not lie about the clues that everyone can see.';
 
 export type Clue = { id: string; round: 1 | 2 | 3; text: string };
-export const clues: Clue[] = [
-  { id: 'coat', round: 1, text: 'Nasser’s coat is still on its hook and his car is still in the car park.' },
-  { id: 'doors', round: 1, text: 'Both doors were locked at 10:30. Nobody has left the building since.' },
-  { id: 'safe', round: 1, text: 'The office safe is open and was not forced. The recipe notebook is gone.' },
-  { id: 'tray', round: 1, text: 'A tray of karak sits on the desk, stone cold, untouched.' },
-  { id: 'lights', round: 2, text: 'The lights went out from 10:15 to 10:17. The breaker in the back corridor was switched off by hand, and back on again.' },
-  { id: 'coldlog', round: 2, text: 'The cold-room door log shows it opened at 10:16 and closed at 10:17. It has not opened since.' },
-  { id: 'latch', round: 2, text: 'The walk-in cold room has a heavy latch on the outside, and no handle on the inside.' },
-  { id: 'sachet', round: 3, text: 'A torn sachet marked “BH BLEND” lies on the floor of the back corridor, next to the breaker.' },
-  { id: 'backdoor', round: 3, text: 'The back-door log shows it opened at 10:10 (coming in) and at 10:25 (going out).' },
-  { id: 'police', round: 3, text: 'The police are on their way. The back of the café is taped off until they arrive. You get one tip-off: where to look, and who to arrest.' }
+/** Clues that are the same in every variant. */
+export const commonClues: Clue[] = [
+  { id: 'coat', round: 1, text: 'Nasser’s coat is still on its hook. His car is still in the parking lot.' },
+  { id: 'doors', round: 1, text: 'Both doors were locked at 10:30. Nobody has left since then.' },
+  { id: 'safe', round: 1, text: 'The safe in the office is open. Nobody broke it. The recipe notebook is gone.' },
+  { id: 'tray', round: 1, text: 'A tray of karak is on the desk. It is cold. Nobody drank it.' },
+  { id: 'lights', round: 2, text: 'The lights went out from 10:15 to 10:17. Someone turned off the power box in the back corridor by hand.' },
+  { id: 'said', round: 2, text: 'At 10:14 Nasser said he would go and check the lights in the back corridor. A worker heard him.' },
+  { id: 'backdoor', round: 3, text: 'The back door opened at 10:10 (someone came in) and at 10:25 (someone went out).' },
+  { id: 'police', round: 3, text: 'The police are coming. They will check one place and arrest one person. You must choose where to look and who to arrest.' }
 ];
-export const cluesForRound = (round: number) => clues.filter(c => c.round === round);
 
-export const BRIEFING = 'It is 10:40 on a Thursday night at the Corner Café. Last orders were called at ten. The doors are locked. But the owner, Nasser, has vanished. His coat hangs on its hook. His car is still outside. His phone is ringing behind the till. In the back office the safe stands open, and the café’s famous recipe notebook is gone. Everyone in this room was here tonight. One of you knows exactly what happened.';
+export type PlaceId = 'cold' | 'store' | 'roof' | 'toilet' | 'pantry' | 'van';
+export const PLACES: Record<PlaceId, string> = {
+  cold: 'The cold room', store: 'The storeroom', roof: 'The roof', toilet: 'The staff toilet', pantry: 'The kitchen pantry', van: 'The delivery van'
+};
+export const placeIds = Object.keys(PLACES) as PlaceId[];
+/** For sentences like "Nasser was in the cold room" or "on the roof". */
+export const PLACE_IN: Record<PlaceId, string> = {
+  cold: 'in the cold room', store: 'in the storeroom', roof: 'on the roof', toilet: 'in the staff toilet', pantry: 'in the kitchen pantry', van: 'in the delivery van'
+};
 
-export const WHERE_OPTIONS = ['The office', 'The kitchen', 'The walk-in cold room', 'The roof', 'The car park'];
-export const WHERE_ANSWER = 'The walk-in cold room';
+export const BRIEFING = 'It is 10:40 at night at the Corner Café. The owner, Nasser, has disappeared. His coat is on the hook. His car is in the parking lot. His phone is ringing at the cash desk. The safe in his office is open, and the secret recipe notebook is gone. Everyone here was in the café tonight. One of you knows what happened.';
 
-export const TRUTH = [
-  'Saud has been secretly supplying the rival café, Brew Haus. They promised him an exclusive contract if he brought them the Corner Café’s karak recipe. At 9:30 Nasser told him he was dropping him as supplier.',
-  'At 10:12 Saud slipped into the back corridor, telling Khalid he was “looking for the toilets”. At 10:15 he switched off the breaker. Nasser, who had left the safe open to carry a tray, came to check the lights.',
-  'Saud shoved Nasser into the walk-in cold room and dropped the latch. He took the recipe notebook from the open safe, dropped a Brew Haus sachet without noticing, and hurried back to table two.',
-  'The police opened the cold room at 11:05. Nasser was cold, cross, and completely fine. The karak was not.'
-];
+export type Variant = {
+  id: string;
+  culprit: CharacterId;
+  where: PlaceId;
+  /** Secret card for the one who did it: what they did, step by step. */
+  crime: string;
+  /** Shown at the end for the one who did it. */
+  crimeHiding: string;
+  /** Public clues for round 2 (two) and round 3 (one). */
+  r2: [string, string];
+  r3: string;
+  /** Secret facts that prove the culprit's story is false. At least one of these players is always in the game. */
+  witnesses: [CharacterId, CharacterId, CharacterId];
+  know: Partial<Record<CharacterId, string>>;
+  /** A private note given before round 2 and round 3. */
+  whisper2: { to: CharacterId; text: string };
+  whisper3: { to: CharacterId; text: string };
+  /** Three short paragraphs shown at the end. */
+  truth: [string, string, string];
+  /** One sentence if the table picks the wrong person. */
+  escape: string;
+};

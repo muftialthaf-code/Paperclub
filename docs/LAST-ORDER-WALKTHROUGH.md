@@ -1,55 +1,63 @@
 # The Last Order: a full game, step by step
 
-A sample game for 4 players (Ali, Sara, Omar, Lina). About 30 minutes. One phone sits in the middle of the table. Everything in *italics* is what you say out loud.
+A sample game for 4 players: Ali, Sara, Omar and Lina. It takes about 30 minutes. One phone sits in the middle of the table. The words in *italics* are what the players say out loud.
 
-**Deal (this game):** Ali is Noura (pastry chef), Sara is Hessa (cashier), Omar is Saud (the supplier, and the culprit), Lina is Rayan (barista).
+Every game gets one of **10 different stories**. The one who did it, the reason, and the hiding place are different each time. The phone remembers which stories you played, so a group that comes back gets a new one.
 
-| # | Screen | What happens | Time |
+This walkthrough uses the story where Saud, the supplier, did it. Yours will be different.
+
+## The steps
+
+| # | Screen | What you do | Time |
 |---|---|---|---|
-| 1 | Setup | Pick 4 players, type names, tap **Deal the secrets**. | 1 min |
-| 2 | Deal | The phone says "Pass the phone to Ali". Ali taps **Show me**, reads the card, taps **Hide it. Pass the phone on**. Repeat for each player. Everyone else looks away. | 3 min |
-| 3 | The scene | Someone reads the briefing aloud. Read the four clues. Tap **Begin the introductions**. | 2 min |
-| 4 | Introductions | The phone names the speaker. They say who they are and where they were from 10:00 to 10:15. Tap **Next speaker**. | 3 min |
-| 5 | Open questioning | Tap **Start timer**. Three minutes of questions. | 3 min |
-| 6 | The blackout | Read three new clues. Tap **Continue**. | 1 min |
-| 7 | A private word | The phone names one player (here Sara). Others look away. Sara reads her note, taps **Hide it**. | 1 min |
-| 8 | Compare notes | Tap **Start timer**. Three minutes of talking. | 3 min |
-| 9 | The last clues | Read three new clues. | 1 min |
-| 10 | Final debate | Tap **Start timer**. Three minutes. Argue it out. | 3 min |
-| 11 | Where is Nasser? | Agree on a place, tap it, tap **Lock it in**. | 1 min |
-| 12 | Who did it? | Count "three, two, one", everyone points. Tap the person with the most fingers, tap **Lock it in**. | 1 min |
-| 13 | The truth | Tap through three screens to see the answer and every secret. | 3 min |
+| 1 | Setup | Choose the number of players. Type the names. Tap **Give out the secret cards**. | 1 min |
+| 2 | Secret cards | The phone says "Give the phone to Ali". Ali taps **Show my card**, reads it, and taps **Hide the card**. Then the next player does the same. Everyone else looks away. | 3 min |
+| 3 | The scene | One person reads the story aloud. Then read the four clues. Tap **Start the introductions**. | 2 min |
+| 4 | Say who you are | The phone shows whose turn it is. That player says who they are and where they were from 10:00 to 10:15. Tap **Next player**. | 3 min |
+| 5 | Ask questions | Tap **Start the clock**. Talk for 3 minutes. | 3 min |
+| 6 | The lights go out | Read the new clues aloud. | 1 min |
+| 7 | A private note | The phone names one player. The others look away. That player reads a secret note. They can share it or keep it. | 1 min |
+| 8 | Share what you know | Tap **Start the clock**. Talk for 3 minutes. | 3 min |
+| 9 | The last clues | Read the new clues aloud. There may be another private note. | 2 min |
+| 10 | Talk it out | Tap **Start the clock**. Talk for 3 minutes. | 3 min |
+| 11 | Where is Nasser? | Agree on a place. Tap it. Tap **Lock it in**. | 1 min |
+| 12 | Who did it? | Count "three, two, one". Everyone points. Tap the person with the most fingers. | 1 min |
+| 13 | The truth | Tap through to see the answer and everyone's secret. | 3 min |
 
 ## What it sounds like
 
-**Introductions.**
-- Ali (Noura): *I'm Noura, the pastry chef. I was in the kitchen boxing up pastries.*
-- Sara (Hessa): *Hessa, cashier. I was at the till closing up.*
-- Omar (Saud): *Saud, the supplier. I sat at table two doing emails, waiting for Nasser to sign my invoice.*
-- Lina (Rayan): *Rayan, barista. On the coffee machine all night. Twelve orders.*
+**Say who you are**
+- Ali: *I am Noura, the pastry chef. I was in the kitchen, packing pastries.*
+- Sara: *I am Hessa, the cashier. I was at the cash desk.*
+- Omar: *I am Saud, the supplier. I sat at table two and read my emails.*
+- Lina: *I am Rayan, the barista. I was at the coffee machine all night.*
 
-**Open questioning.**
-- Sara: *Saud, you said you never left your seat. Not once?*
-- Omar: *Only for the toilets, at the front.*
-- Lina: *Rayan here. The back door opened at 10:25. Was that you, Noura?*
-- Ali: *Not me. I was in the kitchen.* (Ali privately knows it was Rayan's secret call. She doesn't say.)
+**Ask questions**
+- Sara: *Saud, you never left your seat? Not once?*
+- Omar: *Only to go to the toilet.*
+- Lina: *Someone went out of the back door at 10:25. Was it you, Noura?*
+- Ali: *No. I was in the kitchen.* (Ali is not lying. She just knows the answer is Rayan's secret, and she says nothing.)
 
-**Private word (Sara).** She reads that Nasser told her he was going to check the breaker in the back corridor. She decides to share it: *Nasser told me at 10:14 he was going to the breaker.* Now everyone knows the breaker matters.
+**A private note (Sara)**
+She reads that Saud and Nasser had an angry talk about a bill at 9:30. She decides to say it: *I saw Nasser and Saud arguing at 9:30.* Now everyone looks at Omar.
 
-**Compare notes.**
-- Ali: *I heard knocking from the kitchen side at about 10:30. And the cold room latch was down.*
-- Lina: *The cold room log says someone opened it at 10:16. I'd look in there.*
-- Lina: *I saw a phone torch in the back corridor during the blackout, heading towards the seating area.*
-- Sara: *Saud, you said you never left your seat.* Omar: *I got my phone out, maybe it was mine?* Everyone laughs.
+**Share what you know**
+- Ali: *At 10:30 I heard a knock from the kitchen side. And the cold room was locked.*
+- Lina: *In the dark I saw a phone light in the back corridor.*
+- Sara: *Saud, you said you never left your seat.*
+- Omar: *Maybe the light was my phone?* Everyone laughs.
 
-**Final debate.** The table suspects Saud. Omar tries: *It's Rayan. He went out the back door at 10:25.* Lina has to decide whether to admit her interview call. She does: *Fine, I was on a job interview. But I was at the machine at 10:15.* That clears her and the pressure moves back to Omar.
+**Talk it out**
+The table thinks it is Saud. Omar tries: *It is Rayan! He went out of the back door.* Lina tells her secret: *OK, I was on a job call. But I was at the machine at 10:15.* Now everyone looks at Omar again.
 
-**Decision.** *Cold room.* Then "three, two, one" and three people point at Omar (Saud). Sara taps Saud, taps **Lock it in**.
+**Decide**
+*The cold room.* Then "three, two, one", and three people point at Omar. Sara taps Saud and taps **Lock it in**.
 
-**The truth.** "You found him." "You got the right person." The phone shows what happened, then each secret. Omar groans. Ali's wedding-cake photo and Sara's phone call from her mother get a laugh.
+**The truth**
+The phone shows where Nasser was, who did it, and what happened. Then it shows everyone's secret. Omar says "I almost got away with it!"
 
-## Rules of thumb
+## Tips
 - You can lie about your secret. You cannot lie about the clues.
-- If you are the culprit: say little, give short answers, point at someone else once.
-- Pause any time for food with the **Pause** button.
-- If the table goes quiet, ask someone a direct question. That is the whole game.
+- If you are the one who did it: keep your answers short. Point at someone else, but only once.
+- Use the **Pause** button when the food comes.
+- If the table goes quiet, ask someone a question. That is the whole game.
