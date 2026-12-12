@@ -23,6 +23,8 @@ This deployment uses Node 24, PostgreSQL, verified email/password with Gmail SMT
 - `src/SpeedDrawing.tsx`: simple mystery-card grid. Tap to reveal/hide; no setup, timer, memory phase or scoring.
 - `src/main.tsx`: shared setup, parent game guide, timers, scores, persistence and game-specific interactions.
 - `src/style.css`: responsive paper-and-ink design system.
+- **The Long Table** (third collection, `collection: 'long'` in `src/engine.ts`, card in `src/GameCollections.tsx`): long group games of 30 to 45 minutes on one phone. Random picks (Quick Play, Surprise us) never choose them (`quickPlayGames`). It starts with one game:
+  - `src/lastOrder/`: **The Last Order**, a mystery for 3 to 6 friends with 10 story variants (`variants.ts`, `case.ts`), its logic (`engine.ts`), its own dark styles (`lastorder.css`, all selectors start with `.lo`) and tests. `src/main.tsx` opens it full screen from its card (like Table Vote) and also serves it at `/last-order`. It keeps its own saved game in `localStorage` (`pc-lastorder`), so it has no setup screen, session, rules page or Clubhouse result. English only for now: in Arabic mode the card is shown but disabled. See `docs/LAST-ORDER-WALKTHROUGH.md`.
 - `public/sw.js`: same-origin offline cache after first load.
 
 Session, names, preferences, favourites and recents persist only in localStorage on the current device. Nicknames work well. Clearing browser data clears saves. Service workers require HTTPS or localhost. Installation and offline operation need verification on target mobile browsers.
