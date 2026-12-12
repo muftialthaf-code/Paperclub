@@ -322,27 +322,53 @@
     {
       "id": "np-likely",
       "english": {
-        "Easy": 40,
-        "Medium": 40,
-        "Hard": 38
+        "Easy": 100,
+        "Medium": 100,
+        "Hard": 100
       },
       "arabic": {
-        "Easy": 40,
-        "Medium": 40,
-        "Hard": 38
+        "Easy": 100,
+        "Medium": 100,
+        "Hard": 100
       }
     },
     {
       "id": "np-hottakes",
       "english": {
-        "Easy": 35,
-        "Medium": 35,
-        "Hard": 31
+        "Easy": 100,
+        "Medium": 100,
+        "Hard": 100
       },
       "arabic": {
-        "Easy": 35,
-        "Medium": 35,
-        "Hard": 31
+        "Easy": 100,
+        "Medium": 100,
+        "Hard": 100
+      }
+    },
+    {
+      "id": "vote",
+      "english": {
+        "Easy": "No bank of its own: reuses the Would You Rather, Most Likely To and Hot Takes banks and the venue menu",
+        "Medium": "No bank of its own: reuses the Would You Rather, Most Likely To and Hot Takes banks and the venue menu",
+        "Hard": "No bank of its own: reuses the Would You Rather, Most Likely To and Hot Takes banks and the venue menu"
+      },
+      "arabic": {
+        "Easy": "No bank of its own: reuses the Would You Rather, Most Likely To and Hot Takes banks and the venue menu",
+        "Medium": "No bank of its own: reuses the Would You Rather, Most Likely To and Hot Takes banks and the venue menu",
+        "Hard": "No bank of its own: reuses the Would You Rather, Most Likely To and Hot Takes banks and the venue menu"
+      }
+    },
+    {
+      "id": "lastorder",
+      "english": {
+        "Easy": "10 stories (the game has no levels)",
+        "Medium": "10 stories (the game has no levels)",
+        "Hard": "10 stories (the game has no levels)"
+      },
+      "arabic": {
+        "Easy": "English only for now (10 stories, English)",
+        "Medium": "English only for now (10 stories, English)",
+        "Hard": "English only for now (10 stories, English)"
       }
     }
   ]

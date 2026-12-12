@@ -1,0 +1,63 @@
+# The Last Order: a full game, step by step
+
+A sample game for 4 players: Ali, Sara, Omar and Lina. It takes about 30 minutes. One phone sits in the middle of the table. The words in *italics* are what the players say out loud.
+
+Every game gets one of **10 different stories**. The one who did it, the reason, and the hiding place are different each time. The phone remembers which stories you played, so a group that comes back gets a new one.
+
+This walkthrough uses the story where Saud, the supplier, did it. Yours will be different.
+
+## The steps
+
+| # | Screen | What you do | Time |
+|---|---|---|---|
+| 1 | Setup | Choose the number of players. Type the names. Tap **Give out the secret cards**. | 1 min |
+| 2 | Secret cards | The phone says "Give the phone to Ali". Ali taps **Show my card**, reads it, and taps **Hide the card**. Then the next player does the same. Everyone else looks away. | 3 min |
+| 3 | The scene | One person reads the story aloud. Then read the four clues. Tap **Start the introductions**. | 2 min |
+| 4 | Say who you are | The phone shows whose turn it is. That player says who they are and where they were from 10:00 to 10:15. Tap **Next player**. | 3 min |
+| 5 | Ask questions | Tap **Start the clock**. Talk for 3 minutes. | 3 min |
+| 6 | The lights go out | Read the new clues aloud. | 1 min |
+| 7 | A private note | The phone names one player. The others look away. That player reads a secret note. They can share it or keep it. | 1 min |
+| 8 | Share what you know | Tap **Start the clock**. Talk for 3 minutes. | 3 min |
+| 9 | The last clues | Read the new clues aloud. There may be another private note. | 2 min |
+| 10 | Talk it out | Tap **Start the clock**. Talk for 3 minutes. | 3 min |
+| 11 | Where is Nasser? | Agree on a place. Tap it. Tap **Lock it in**. | 1 min |
+| 12 | Who did it? | Count "three, two, one". Everyone points. Tap the person with the most fingers. | 1 min |
+| 13 | The truth | Tap through to see the answer and everyone's secret. | 3 min |
+
+## What it sounds like
+
+**Say who you are**
+- Ali: *I am Noura, the pastry chef. I was in the kitchen, packing pastries.*
+- Sara: *I am Hessa, the cashier. I was at the cash desk.*
+- Omar: *I am Saud, the supplier. I sat at table two and read my emails.*
+- Lina: *I am Rayan, the barista. I was at the coffee machine all night.*
+
+**Ask questions**
+- Sara: *Saud, you never left your seat? Not once?*
+- Omar: *Only to go to the toilet.*
+- Lina: *Someone went out of the back door at 10:25. Was it you, Noura?*
+- Ali: *No. I was in the kitchen.* (Ali is not lying. She just knows the answer is Rayan's secret, and she says nothing.)
+
+**A private note (Sara)**
+She reads that Saud and Nasser had an angry talk about a bill at 9:30. She decides to say it: *I saw Nasser and Saud arguing at 9:30.* Now everyone looks at Omar.
+
+**Share what you know**
+- Ali: *At 10:30 I heard a knock from the kitchen side. And the cold room was locked.*
+- Lina: *In the dark I saw a phone light in the back corridor.*
+- Sara: *Saud, you said you never left your seat.*
+- Omar: *Maybe the light was my phone?* Everyone laughs.
+
+**Talk it out**
+The table thinks it is Saud. Omar tries: *It is Rayan! He went out of the back door.* Lina tells her secret: *OK, I was on a job call. But I was at the machine at 10:15.* Now everyone looks at Omar again.
+
+**Decide**
+*The cold room.* Then "three, two, one", and three people point at Omar. Sara taps Saud and taps **Lock it in**.
+
+**The truth**
+The phone shows where Nasser was, who did it, and what happened. Then it shows everyone's secret. Omar says "I almost got away with it!"
+
+## Tips
+- You can lie about your secret. You cannot lie about the clues.
+- If you are the one who did it: keep your answers short. Point at someone else, but only once.
+- Use the **Pause** button when the food comes.
+- If the table goes quiet, ask someone a question. That is the whole game.

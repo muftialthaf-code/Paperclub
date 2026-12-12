@@ -26,8 +26,13 @@ try{
  await group.getByRole('button',{name:'Conversation'}).click();assert.equal(await cards(),2,'category filters the grid');
  await group.getByRole('button',{name:'Quick play'}).click();assert.equal(await cards(),1);
  await group.getByRole('button',{name:'All games'}).click();assert.equal(await cards(),5);
+ assert.equal(await page.locator('.collection-card').filter({hasText:'The Long Table'}).count(),0,'The Long Table is hidden while the café has the game off');
  await page.screenshot({path:output+'/venue-home-mobile.png',fullPage:true});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'venue home fits mobile width');
  await page.getByRole('button',{name:'العربية',exact:true}).click();await page.getByRole('status').filter({hasText:'ليلة العائلة كل خميس'}).waitFor();await page.getByRole('group',{name:'تصنيفات الألعاب'}).getByRole('button',{name:'سوالف'}).click();assert.equal(await cards(),2);await page.screenshot({path:output+'/venue-home-arabic.png',fullPage:true});
  await page.getByRole('button',{name:'Play now'}).or(page.getByRole('button',{name:'العب الحين'})).click();
+ // Switching The Last Order on shows the Long Table card, and the game opens full screen for a guest.
+ await pool.query("UPDATE venue_locations SET published=jsonb_set(published::jsonb,'{games}',(published::jsonb->'games')||'\"lastorder\"')");
+ await page.evaluate(()=>localStorage.setItem('pc-language','en'));await page.goto(origin+'/venue/harbour-home');
+ {const long=page.locator('.collection-card').filter({hasText:'The Long Table'});await long.waitFor();await long.click();await page.getByRole('heading',{name:'The Last Order'}).first().waitFor();await page.locator('.game-card h3 button',{hasText:'The Last Order'}).click();await page.getByTestId('lastorder').waitFor();await page.getByTestId('lastorder').getByRole('button',{name:/Leave/}).click();await page.getByRole('heading',{name:'The Last Order'}).first().waitFor();assert.equal(await page.getByTestId('lastorder').count(),0)}
  assert.deepEqual(errors,[]);console.log('PASS: venue homepage promo, featured game, tenant categories, Arabic labels and mobile fit. Screenshots: '+output);
 }finally{await browser?.close();if(server)await new Promise<void>(r=>server!.close(()=>r()));await pool.end();await master.query('DROP SCHEMA '+schema+' CASCADE');await master.end()}
