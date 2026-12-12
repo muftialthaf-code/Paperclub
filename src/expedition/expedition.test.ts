@@ -83,3 +83,8 @@ test('all game text is simple English',()=>{
  const hard=/\b(breaker|latch|torch|sachet|unattended|cornered|compressor|invoice|culprit|whereabouts|accomplice|alibi|suspicious|reluctantly|dilemma|expedition|provisions|caravan|nomad|oasis)\b/i;
  for(const t of text){assert(!hard.test(t),'hard word in: '+t);assert(!/[—–]/.test(t),'dash in: '+t);for(const s of t.split(/[.!?]\s/))assert(s.trim().split(/\s+/).length<=26,'sentence too long: '+s)}
 });
+test('every event after the start has one safe option and two risky options that use different role skills',()=>{
+ for(const e of all.filter(x=>x.id!=='start')){const risky=e.options.filter(o=>o.chance<1),safeOnes=e.options.filter(o=>o.chance>=1);
+  assert.equal(safeOnes.length,1,e.id+' needs exactly one safe option');assert.equal(risky.length,2,e.id+' needs two risky options');
+  assert.notEqual(risky[0].skill,risky[1].skill,e.id+' risky options should use different skills')}
+});

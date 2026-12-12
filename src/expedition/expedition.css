@@ -19,3 +19,9 @@
 .ex-result.good{border-color:#3d6648}.ex-result.bad{border-color:#7a3a2f}
 .ex-result h2{margin:0}
 .ex-fire{text-align:center;display:grid;gap:14px}.ex-fire .lo-prompt{font-size:24px}
+
+.ex-low{font-family:Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#f08a76}
+.ex-sup.low{border-color:#d5604b;border-style:dashed}.ex-sup.low .ex-bar div{background:repeating-linear-gradient(45deg,#d5604b 0 6px,#8a3a2c 6px 12px)}
+.ex-skill{min-height:56px;cursor:pointer}.ex-skill input{flex:none;width:28px;height:28px}.ex-skill span{min-width:0;overflow-wrap:anywhere}
+.lo[data-testid="lostspring"] .lo-opts button{overflow-wrap:anywhere;min-width:0}
+.lo[data-testid="lostspring"] .lo-count{flex-wrap:wrap}
