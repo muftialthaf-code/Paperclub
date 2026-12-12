@@ -33,7 +33,7 @@ export const characters: Record<CharacterId, Character> = {
   saud: {
     id: 'saud', name: 'Saud', role: 'The supplier', blurb: 'Delivers the beans and milk. Came to get an invoice signed.',
     story: 'I sat at table two answering emails, waiting for Nasser to sign my invoice. I never left my seat, except for the toilets at the front.',
-    know: 'YOU DID IT. Secretly you also supply Brew Haus, the rival café. They promised you an exclusive contract if you brought them the Corner Café’s famous karak recipe. At 9:30 Nasser told you he was dropping you as his supplier. At 10:12 you slipped into the back corridor (you told Khalid you were looking for the toilets). At 10:15 you switched off the breaker. When Nasser came to check, you shoved him into the walk-in cold room and dropped the outside latch. You took the notebook from his open safe. You dropped a torn Brew Haus sample sachet by the breaker without noticing, and hurried back to table two.',
+    know: 'YOU DID IT. You secretly supply the rival café, Brew Haus. They promised you a contract if you got them the Corner Café’s karak recipe, and at 9:30 Nasser told you he was dropping you as his supplier. At 10:12 you slipped into the back corridor and told Khalid you were “looking for the toilets”. At 10:15 you cut the breaker. When Nasser came to check, you shoved him into the walk-in cold room and dropped the latch. You took the notebook from his open safe and dropped a Brew Haus sachet by the breaker.',
     hiding: 'You are the culprit. You cut the power, shut Nasser in the cold room and took the recipe notebook for Brew Haus.',
     goal: 'Stay unnamed. Steer suspicion to others, but do not lie about things the whole table can see. Your story is: you never left table two.',
     absent: ''
