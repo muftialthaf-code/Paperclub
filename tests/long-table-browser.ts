@@ -25,7 +25,7 @@ try{
  const lo=page.getByTestId('lastorder');
  const MEN=['Saud','Rayan','Khalid'];
  /** Says Man, Woman, Man, Woman... for the first n players. Nothing can start until every player has a choice. */
- const chooseGenders=async(n:number)=>{await page.getByRole('button',{name:String(n),exact:true}).click();const start=page.getByRole('button',{name:/Give out the secret cards/});
+ const chooseGenders=async(n:number)=>{await page.getByRole('button',{name:/One shared phone/}).click();await page.getByRole('button',{name:String(n),exact:true}).click();const start=page.getByRole('button',{name:/Give out the secret cards/});
   for(let i=0;i<n;i++)await page.getByRole('group',{name:'Character for Player '+(i+1)}).getByRole('button',{name:i%2?'Woman':'Man',exact:true}).click();assert.ok(await start.isEnabled(),'can start once everyone has chosen');return start};
  /** Gives out the cards: each player sees a character of the gender they chose. */
  const dealChecked=async(n:number)=>{for(let i=0;i<n;i++){await page.getByRole('button',{name:/Show my card/}).click();const who=(await page.locator('.lo-card h2').innerText()).replace('You are ','');assert.equal(MEN.includes(who),i%2===0,'player '+(i+1)+' got '+who+' but chose '+(i%2?'Woman':'Man'));await page.getByRole('button',{name:/Hide the card/}).click()}};
