@@ -124,6 +124,24 @@ Each location chooses, per group, whether to **follow** the defaults (colours, l
 
 Guests see the optional promotional banner, the featured game and the venue's category chips on the library page; the existing search and filters remain. Categories only list games the venue has enabled.
 
+## Staff tap tag (today's code without a laptop)
+
+Cafés often have no laptop at the counter. Each location can have **one staff tap tag**: an NFC sticker (or a printed QR) kept **behind the counter**. Tapping it opens `/t/<token>`, a page that shows **today's six-digit code in large type** with the café's name and when it changes. Staff read it out to guests, who type it in as usual. The tables keep their normal QR codes, which are unchanged.
+
+* **No login.** Whoever holds the tag, or has its link, can read the code. This is deliberate: the café keeps the tag where guests cannot reach it. If the tag is photographed or shared, the code can leak. The risk is that people outside the café could play and inflate the numbers. No names or scores are stored.
+* **Always today's code.** The page shows the current code, the same as the dashboard. It follows the 24-hour rotation, and replacing the code from the dashboard shows the new one at once. The page is never cached and is marked `noindex`.
+* **Only a random token in the link.** The link never holds the code. It is `<origin>/t/<22 random characters>`. Tokens are not written to the audit trail.
+* **Dashboard (Codes & QR).** Managers and owners can create the tag, **disable** or **enable** it, and **replace** it. Replacing stops the old link for good, so a lost or leaked tag is fixed by writing the new link to a new sticker. Staff can see the link and how many times it was opened today and in the last 7 days.
+* **Limits.** One live tag per location. Repeated opens from one phone are rate limited. An unpublished location, a suspended business or a disabled tag shows a neutral "not active" page with no code.
+* **Audit.** `staff_tag.created`, `staff_tag.replaced` and `staff_tag.updated`.
+
+### Writing the NFC sticker
+
+1. In the dashboard, open **Codes & QR**, then **Staff tap tag**, and create the tag. Tap **Copy link**.
+2. On a phone, open a free NFC app (for example NFC Tools) and write the link to a blank **NTAG213/215** sticker as a **URL / website** record.
+3. Test it: hold a phone to the sticker. The code page should open. Then **lock** the sticker so it cannot be rewritten.
+4. Stick it behind the counter. iPhones from the XS onward read it automatically. On Android, NFC must be switched on. A printed QR of the same link is a fallback.
+
 ## Permanent QR identity (one per venue)
 
 Every location gets **one** venue QR automatically when it is created (existing locations get theirs the first time a team member opens Codes & QR). The code is a random 128-bit token resolved at `/q/<token>`: it redirects to the venue page and never contains the slug, so branding, links or domains can change without reprinting. It can be disabled, re-enabled or replaced; a replaced code stops working permanently. Scans are counted per day (aggregate only). Guests still need the daily code to play. The original `/venue/<slug>` link keeps working for anything already printed. Inactive businesses, unpublished or suspended locations and disabled codes show a neutral "not active" page that names no tenant. A location must be **approved and published** before its QR opens. Table-level QR codes are no longer offered in the dashboard; the API still accepts and resolves them so nothing already printed breaks. Organisation-level QR codes that list several branches were not built (a public branch picker would expose the branch list).
