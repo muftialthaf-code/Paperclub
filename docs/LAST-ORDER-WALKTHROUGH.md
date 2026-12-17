@@ -6,7 +6,18 @@ Every game gets one of **10 different stories**. The one who did it, the reason,
 
 This walkthrough uses the story where Saud, the supplier, did it. Yours will be different.
 
-## The steps
+## Two ways to play
+
+At setup the group chooses how to play. **Everyone on their own phone** is the default. **One shared phone** is the old way, where one phone is passed around (the steps below).
+
+On own phones, one phone stays in the middle and runs the game. Nothing secret is ever shown on it.
+
+* **Secret cards.** The middle phone shows a QR code for each player in turn. The player scans it with their own camera and their secret card opens on their phone, behind a **Show my secret card** button. The card hides itself when the screen is left. If a phone cannot scan, the middle phone can copy the link or show the card on itself (**Show the card on this phone instead**).
+* **Clues.** Part 1 clues arrive with the card. At the start of part 2 and part 3 the middle phone shows one shared code. Everyone scans it and the new clues appear on their phones. The player who gets a private note for that part also sees it, behind a button. Nobody else does. There is no "give the phone to" step.
+* **How it works.** A code holds only the story, the character and the part. All the words are inside the app. Nothing goes to a server, and nothing is stored except on each phone (key `pc-lastorder-phone`). The page is `/last-order`, with the code after the `#`. Each phone remembers its card and the latest part, and never goes back to an earlier part.
+* The timers, the choice of where Nasser is, who did it, and the final reveal stay on the middle phone.
+
+## The steps (one shared phone)
 
 | # | Screen | What you do | Time |
 |---|---|---|---|

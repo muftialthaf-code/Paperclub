@@ -30,3 +30,5 @@ details{background:#1d212a;border-radius:12px;padding:12px 14px}summary{cursor:p
 
 .lo-player{display:grid;gap:6px}.lo-gender{display:flex;gap:6px}.lo-gender button{flex:1;min-height:44px;border-radius:10px;background:#1d212a;border:2px solid #2f3544;color:#f3efe6;font:inherit;font-family:Arial,sans-serif;font-size:14px}.lo-gender .on{border-color:#c9a35e;color:#e3b15f}
 .lo-note{font-family:Arial,sans-serif;font-size:14px;color:#e3b15f;border:1px dashed #7a6232;border-radius:12px;padding:10px 14px;margin:0}
+.lo-qr{display:grid;place-items:center;margin:8px 0}.lo-qr img{background:#fff;border-radius:12px;padding:6px;max-width:min(78vw,300px);height:auto}.lo-qr-wait{min-height:200px;display:grid;place-items:center;color:#8d8a80;font-family:Arial,sans-serif}
+.lo-mode{display:grid;gap:8px}.lo-mode button{min-height:56px;text-align:start;padding:10px 14px;border-radius:12px;background:#1d212a;border:2px solid #2f3544;color:#f3efe6;font:inherit;display:grid;gap:2px}.lo-mode button small{font-family:Arial,sans-serif;font-size:13px;color:#8d8a80}.lo-mode .on{border-color:#c9a35e}
