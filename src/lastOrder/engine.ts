@@ -21,6 +21,29 @@ export function dealCast(v:Variant,n:number,rng:Rng=Math.random):CharacterId[]{
 export function dealGame(n:number,played:string[],rng:Rng=Math.random):{variantId:string,cast:CharacterId[]}{
  const v=pickVariant(played,rng);return{variantId:v.id,cast:dealCast(v,n,rng)};
 }
+/** The six characters are three men and three women. Each player says which they want to play. */
+export type Pref='m'|'f'|'any';
+export const GENDER:Record<CharacterId,'m'|'f'>={saud:'m',rayan:'m',khalid:'m',noura:'f',maha:'f',hessa:'f'};
+/** Every way to give each player a different character, with the culprit and enough witnesses in the cast. Keeps only those with the fewest players on a character of the other gender. */
+export function assignCast(v:Variant,prefs:Pref[],rng:Rng=Math.random):{cast:CharacterId[],mismatches:number}{
+ const n=prefs.length;if(n<MIN_PLAYERS||n>MAX_PLAYERS)throw new Error('The Last Order needs 3 to 6 players');
+ const ids=Object.keys(characters) as CharacterId[],need=n===3?2:1;let best:CharacterId[][]=[],bestMis=99;
+ const rec=(i:number,cur:CharacterId[],mis:number)=>{
+  if(mis>bestMis)return;
+  if(i===n){if(!cur.includes(v.culprit)||cur.filter(c=>v.witnesses.includes(c)).length<need)return;if(mis<bestMis){bestMis=mis;best=[]}best.push(cur.slice());return}
+  for(const c of ids){if(cur.includes(c))continue;cur.push(c);rec(i+1,cur,mis+(prefs[i]!=='any'&&GENDER[c]!==prefs[i]?1:0));cur.pop()}
+ };
+ rec(0,[],0);
+ return{cast:best[Math.floor(rng()*best.length)],mismatches:bestMis};
+}
+/** Smallest number of players who must play a character of the other gender, whatever the story. */
+export const unavoidableMismatches=(prefs:Pref[])=>Math.max(0,prefs.filter(p=>p==='m').length-3)+Math.max(0,prefs.filter(p=>p==='f').length-3);
+/** Picks a story and a cast so that every player gets a character of the gender they chose, whenever that is possible. Stories not yet played come first. */
+export function dealGameFor(prefs:Pref[],played:string[],rng:Rng=Math.random):{variantId:string,cast:CharacterId[],mismatches:number}{
+ const options=variants.map(v=>({v,...assignCast(v,prefs,rng)}));const low=Math.min(...options.map(o=>o.mismatches));
+ const ok=options.filter(o=>o.mismatches===low);const fresh=ok.filter(o=>!played.includes(o.v.id));const pool=fresh.length?fresh:ok;
+ const pick=pool[Math.floor(rng()*pool.length)];return{variantId:pick.v.id,cast:pick.cast,mismatches:pick.mismatches};
+}
 export type Card={name:string,role:string,know:string,hiding?:string,goal:string,story:string};
 /** What one player sees on their secret card. */
 export function cardFor(v:Variant,id:CharacterId):Card{

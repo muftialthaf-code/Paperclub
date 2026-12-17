@@ -23,16 +23,23 @@ try{
  await longCard.click();await page.getByRole('heading',{name:'The Last Order'}).first().waitFor();assert.equal(await page.locator('.game-grid .game-card').count(),2,'two long games');assert.match(await page.locator('.game-grid .game-card').filter({hasText:'The Last Order'}).innerText(),/40 min/);await fits('library');await page.screenshot({path:output+'/library-long.png'});
  // Open it, play 4 players to the end screen.
  const lo=page.getByTestId('lastorder');
- const playThrough=async()=>{await page.getByRole('button',{name:'4',exact:true}).click();await page.getByRole('button',{name:/Give out the secret cards/}).click();
+ const MEN=['Saud','Rayan','Khalid'];
+ /** Says Man, Woman, Man, Woman... for the first n players. Nothing can start until every player has a choice. */
+ const chooseGenders=async(n:number)=>{await page.getByRole('button',{name:String(n),exact:true}).click();const start=page.getByRole('button',{name:/Give out the secret cards/});
+  for(let i=0;i<n;i++)await page.getByRole('group',{name:'Character for Player '+(i+1)}).getByRole('button',{name:i%2?'Woman':'Man',exact:true}).click();assert.ok(await start.isEnabled(),'can start once everyone has chosen');return start};
+ /** Gives out the cards: each player sees a character of the gender they chose. */
+ const dealChecked=async(n:number)=>{for(let i=0;i<n;i++){await page.getByRole('button',{name:/Show my card/}).click();const who=(await page.locator('.lo-card h2').innerText()).replace('You are ','');assert.equal(MEN.includes(who),i%2===0,'player '+(i+1)+' got '+who+' but chose '+(i%2?'Woman':'Man'));await page.getByRole('button',{name:/Hide the card/}).click()}};
+ const playThrough=async()=>{const start=await chooseGenders(4);await start.click();await dealChecked(4);
+
   for(let i=0;i<200;i++){if(await page.getByRole('button',{name:'Play again'}).count())return;const big=page.locator('.lo-btn.big:not([disabled])').first();
    if(!await big.count()){const pickBtn=page.locator('.lo-main button[aria-pressed]').first();await pickBtn.click();continue}
    await big.click()}
   throw Error('the game did not reach its end screen')};
- await page.locator('.game-card h3 button',{hasText:'The Last Order'}).click();await lo.waitFor();assert.equal(page.url(),origin+'/','no route change');await fits('game setup');await page.screenshot({path:output+'/lastorder-setup.png'});
+ await page.locator('.game-card h3 button',{hasText:'The Last Order'}).click();await lo.waitFor();assert.equal(page.url(),origin+'/','no route change');await fits('game setup');{await page.setViewportSize({width:360,height:740});await page.getByRole('button',{name:'6',exact:true}).click();assert.ok(await page.getByRole('button',{name:/Give out the secret cards/}).isDisabled(),'cannot start before everyone chooses');for(let i=0;i<6;i++)await page.getByRole('group',{name:'Character for Player '+(i+1)}).getByRole('button',{name:'Man',exact:true}).click();assert.ok(await page.getByRole('status').filter({hasText:'some players must play the other gender'}).isVisible(),'warns when one gender is over three');await fits('setup with six players at 360');await page.screenshot({path:output+'/lastorder-gender-360.png',fullPage:true});await page.getByRole('group',{name:'Character for Player 4'}).getByRole('button',{name:'Either'}).click();await page.getByRole('group',{name:'Character for Player 5'}).getByRole('button',{name:'Either'}).click();await page.getByRole('group',{name:'Character for Player 6'}).getByRole('button',{name:'Either'}).click();assert.equal(await page.getByRole('status').filter({hasText:'other gender'}).count(),0,'no warning once Either is picked');await page.setViewportSize({width:390,height:844})}await page.screenshot({path:output+'/lastorder-setup.png'});
  await playThrough();assert.ok(await page.getByText('Everyone’s secret').isVisible(),'the end screen shows the truth and the secrets');await fits('end screen');
  await page.getByRole('button',{name:'Play again'}).click();assert.ok(await page.getByRole('button',{name:/Give out the secret cards/}).isVisible(),'Play again returns to setup');
  // Leave mid-game keeps the saved game; resume continues it.
- await page.getByRole('button',{name:'4',exact:true}).click();await page.getByRole('button',{name:/Give out the secret cards/}).click();await page.getByRole('button',{name:/Show my card/}).click();await page.getByRole('button',{name:/Hide|Give the phone|Next/}).first().click();
+ await(await chooseGenders(4)).click();await page.getByRole('button',{name:/Show my card/}).click();await page.getByRole('button',{name:/Hide|Give the phone|Next/}).first().click();
  const saved=await page.evaluate(()=>localStorage.getItem('pc-lastorder'));assert.ok(saved,'a game is saved');
  await page.getByRole('button',{name:/Leave/}).click();await page.getByRole('heading',{name:'The Last Order'}).first().waitFor();assert.equal(await lo.count(),0,'back in the library');assert.equal(await page.evaluate(()=>localStorage.getItem('pc-lastorder')),saved,'Leave keeps the saved game');
  assert.equal(await page.getByText('Resume').count()+await page.locator('.resume-banner').count(),0,'no resume banner or session for this game');

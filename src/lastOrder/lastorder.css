@@ -27,3 +27,6 @@ details{background:#1d212a;border-radius:12px;padding:12px 14px}summary{cursor:p
 .lo-overlay{position:fixed;inset:0;background:#0b0d12e8;z-index:50;overflow:auto;padding:20px;display:flex;justify-content:center;align-items:flex-start}.lo-overlay.pause{align-items:center}.lo-sheet{width:100%;max-width:600px;background:#14171e;border:1px solid #2a2f3a;border-radius:16px;padding:20px;display:grid;gap:12px}
 @media(max-width:420px){.lo-names{grid-template-columns:1fr}.lo-main{padding-inline:16px}}
 @media(prefers-reduced-motion:reduce){.lo-progress div{transition:none}}
+
+.lo-player{display:grid;gap:6px}.lo-gender{display:flex;gap:6px}.lo-gender button{flex:1;min-height:44px;border-radius:10px;background:#1d212a;border:2px solid #2f3544;color:#f3efe6;font:inherit;font-family:Arial,sans-serif;font-size:14px}.lo-gender .on{border-color:#c9a35e;color:#e3b15f}
+.lo-note{font-family:Arial,sans-serif;font-size:14px;color:#e3b15f;border:1px dashed #7a6232;border-radius:12px;padding:10px 14px;margin:0}

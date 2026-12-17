@@ -1,7 +1,7 @@
 import test from'node:test';import assert from'node:assert/strict';
 import{BRIEFING,PLACES,characters,commonClues,type CharacterId}from'./case';
 import{variants}from'./variants';
-import{buildSteps,cardFor,cluesFor,dealCast,dealGame,fmt,pickVariant,revealFor,verdict}from'./engine';
+import{buildSteps,cardFor,cluesFor,dealCast,dealGame,dealGameFor,assignCast,unavoidableMismatches,GENDER,type Pref,fmt,pickVariant,revealFor,verdict}from'./engine';
 const ids=Object.keys(characters) as CharacterId[];
 test('there are ten variants with unique ids and unique culprit and place pairs',()=>{
  assert.equal(variants.length,10);assert.equal(new Set(variants.map(v=>v.id)).size,10);
@@ -61,4 +61,32 @@ test('all game text is simple English',()=>{
   assert(!hard.test(t),'hard word in: '+t);assert(!/[—–]/.test(t),'dash in: '+t);
   for(const s of t.split(/[.!?]\s/)){assert(s.trim().split(/\s+/).length<=32,'sentence too long: '+s)}
  }
+});
+
+const combos=(n:number):Pref[][]=>n===0?[[]]:combos(n-1).flatMap(c=>(['m','f','any'] as Pref[]).map(p=>[...c,p]));
+test('the six characters are three men and three women',()=>{assert.equal(Object.values(GENDER).filter(g=>g==='m').length,3);assert.equal(Object.values(GENDER).filter(g=>g==='f').length,3)});
+test('every player gets a character of the gender they chose whenever the group allows it, in every story',()=>{
+ for(const n of[3,4,5,6])for(const prefs of combos(n)){
+  const low=unavoidableMismatches(prefs);
+  for(const v of variants){const a=assignCast(v,prefs);assert.equal(a.cast.length,n);assert.equal(new Set(a.cast).size,n);assert(a.cast.includes(v.culprit),'culprit is in the game');
+   assert(a.cast.filter(c=>v.witnesses.includes(c)).length>=(n===3?2:1),'enough witnesses');
+   const wrong=a.cast.filter((c,i)=>prefs[i]!=='any'&&GENDER[c]!==prefs[i]).length;assert.equal(wrong,a.mismatches);
+  }
+  const g=dealGameFor(prefs,[]);assert.equal(g.mismatches,low,'the deal uses the best story for '+prefs.join(','));
+ }
+});
+test('with a mixed group of three men and three women nobody plays the other gender',()=>{
+ const prefs:Pref[]=['m','f','m','f','m','f'];for(const v of variants)for(let i=0;i<20;i++)assert.equal(assignCast(v,prefs).mismatches,0);
+ for(let i=0;i<100;i++){const g=dealGameFor(['f','f','m','any'],[]);assert.equal(g.mismatches,0);assert.equal(GENDER[g.cast[0]],'f');assert.equal(GENDER[g.cast[1]],'f');assert.equal(GENDER[g.cast[2]],'m')}
+});
+test('a woman can still be the one who did it, and so can a man, in a mixed group',()=>{
+ const seen=new Set<string>();for(let i=0;i<400;i++){const g=dealGameFor(['m','f','m','f'],[]);seen.add(GENDER[variants.find(v=>v.id===g.variantId)!.culprit])}assert.deepEqual([...seen].sort(),['f','m']);
+});
+test('when one gender has more than three players, only the extra players get the other gender, and Either players are used first',()=>{
+ assert.equal(unavoidableMismatches(['m','m','m','m','f']),1);assert.equal(unavoidableMismatches(['m','m','m','m','m','m']),3);assert.equal(unavoidableMismatches(['m','m','f']),0);
+ for(let i=0;i<50;i++){const g=dealGameFor(['m','m','m','m','f','f'],[]);assert.equal(g.mismatches,1);const g2=dealGameFor(['m','m','m','m','any','f'],[]);assert.equal(g2.mismatches,1)}
+ for(let i=0;i<50;i++){const g=dealGameFor(['m','m','m','any','f','f'],[]);assert.equal(g.mismatches,0)}
+});
+test('stories not played yet come first, among the stories that fit the group',()=>{
+ const played=variants.slice(0,9).map(v=>v.id);let fresh=0;for(let i=0;i<60;i++){if(dealGameFor(['m','f','m','f'],played).variantId===variants[9].id)fresh++}assert.equal(fresh,60);
 });
