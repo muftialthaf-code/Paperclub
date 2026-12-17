@@ -10,7 +10,7 @@ This walkthrough uses the story where Saud, the supplier, did it. Yours will be 
 
 | # | Screen | What you do | Time |
 |---|---|---|---|
-| 1 | Setup | Choose the number of players. Type the names. Tap **Give out the secret cards**. | 1 min |
+| 1 | Setup | Choose the number of players. Type the names. For each player choose Man, Woman or Either: the secret character is the same gender (there are three men and three women, so with four or more of one gender the extra players get the other, unless they pick Either). Tap **Give out the secret cards**. | 1 min |
 | 2 | Secret cards | The phone says "Give the phone to Ali". Ali taps **Show my card**, reads it, and taps **Hide the card**. Then the next player does the same. Everyone else looks away. | 3 min |
 | 3 | The scene | One person reads the story aloud. Then read the four clues. Tap **Start the introductions**. | 2 min |
 | 4 | Say who you are | The phone shows whose turn it is. That player says who they are and where they were from 10:00 to 10:15. Tap **Next player**. | 3 min |
