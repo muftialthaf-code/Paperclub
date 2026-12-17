@@ -1,15 +1,15 @@
 # Paperclub for Cafés: Sales Brief
 
 ## What it is
-Paperclub is a family games website that a café brands as its own. Guests scan one QR code, enter the café's six-digit code of the day, and play. There is nothing to download, no accounts to create and no hardware to buy.
+Paperclub is a games website for friends and groups that a café brands as its own. Guests scan one QR code, enter the café's six-digit code of the day, and play. There is nothing to download, no accounts to create and no hardware to buy.
 
 ## The pitch in one line
-Give every table something to do besides their phones, so families and groups stay longer, order more and come back, and your café becomes the place that has the games.
+Give every table something to do besides their phones, so friends and groups stay longer, order more and come back, and your café becomes the place that has the games.
 
 ## What guests get
-- 24 screen-light party and family games: trivia, Would You Rather, Don't Say Yes or No, 5 Second Challenge, drawing games and more.
+- 24 screen-light party and table games: trivia, Would You Rather, Don't Say Yes or No, 5 Second Challenge, drawing games and more.
 - Fully bilingual, English and Saudi Najdi Arabic, with a proper right-to-left layout.
-- Difficulty adapts to who is playing (kids, mixed family, adults), so one table of mixed ages stays engaged.
+- Difficulty adapts to who is playing (kids, mixed ages, adults), so one table of mixed ages stays engaged.
 - Works on any phone browser. Tens of thousands of prompts, so games rarely repeat.
 
 ## What the café gets
@@ -31,7 +31,7 @@ Give every table something to do besides their phones, so families and groups st
 Family-friendly cafés, shisha-free daytime cafés, restaurants with long waits, kids' venues, and chains that want one consistent experience across branches.
 
 ## Suggested conversation openers
-1. "How do you keep a family table happy for the 20 minutes before food arrives?"
+1. "How do you keep a table of friends happy for the 20 minutes before food arrives?"
 2. "What would it be worth if guests stayed one drink longer?"
 3. Demo: scan, enter the code, and play one round with their own menu inside it. Two minutes is enough.
 

@@ -1,7 +1,7 @@
 {
  "name": "Paperclub — Games for every table",
  "short_name": "Paperclub",
- "description": "Screen-free games for friends, families and cafés, in English and Saudi Arabic.",
+ "description": "Screen-free games for friends and cafés, in English and Saudi Arabic.",
  "start_url": "/",
  "display": "standalone",
  "background_color": "#0b1020",

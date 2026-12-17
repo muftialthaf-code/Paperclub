@@ -1,5 +1,5 @@
 # Paperclub
-A parent-operated, screen-free family game platform. React 19, TypeScript, Vite and Tailwind. Public games plus optional parent login and private, server-backed family accounts. No child logins or external AI.
+A host-operated, screen-free game platform for friends, groups and cafés. React 19, TypeScript, Vite and Tailwind. Public games plus optional parent login and private, server-backed family accounts. No child logins or external AI.
 
 ## Business platform
 Business/vendor access is at `/business`; the protected platform-owner console is `/admin`; guest venue links are `/venue/slug`. Read [docs/BUSINESS.md](docs/BUSINESS.md) for daily codes, staff permissions, approval, guest expiry, reporting and owner setup. Billing is deferred.
@@ -47,7 +47,7 @@ Older saved paper grids and escape adventures keep their original board/puzzles.
 
 `node tests/scattergories.mjs` checks the complete setup/play/comparison/next-round flow, timer controls and expiry, sound, manual ending, both scoring modes, teams and persisted resume.
 
-## Family clubhouse (original device-only release)
+## Clubhouse (original device-only release)
 The Clubhouse navigation opens parent-managed family and guest profiles, parties, confirmed results, per-game personal records, separate child/adult and guest leaderboards, monthly standings, parent awards and downloadable SVG certificates. No login or backend is required.
 
 - `src/clubModel.ts`: versioned profile/result/party/award data, validated backups, safe profile merge/removal, club-point calculations and escaped certificate generation.
