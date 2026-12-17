@@ -30,6 +30,16 @@ White text on `--grad-brand` and `--grad-hot` is 4.7:1 or better at every stop. 
 
 Type: heavy sans (weight 800, tight tracking) for headings and the wordmark, the same sans for body, Tajawal for Arabic with no letter-spacing. Buttons: `.primary` (brand gradient), `.secondary` (white, outlined), `.text-button`. Pills and chips are fully rounded; cards are 22–28px radius with soft shadows.
 
+### Brand identity
+
+- **Name:** Paperclub (lowercase `paperclub` in the wordmark). Tagline: "Make room for play." / "خلّونا نلعب مع بعض."
+- **Logo mark:** a white paperclip with a yellow spark on the brand gradient squircle. One drawing in `src/brand.ts` (`markSvg`, `CLIP_PATH`, `sparkPath`), used by `src/BrandMark.tsx` (`BrandMark`, `BrandName`), the app icons, the certificate and the printed QR card footer. Do not redraw it elsewhere; import it.
+- **Wordmark:** heavy sans (weight 800, tracking about -0.055em), lowercase, always next to the mark. In Arabic pages the wordmark stays left-to-right Latin.
+- **Where it appears:** site header, footer, game header, vendor dashboard header, game-finish screens and the Clubhouse certificate. White-label venue pages show only the venue's own name (no Paperclub mark in the header); "Powered by Paperclub" stays in the footer.
+- **Files in `public/`** (regenerate all with `NODE_PATH=$(npm root -g) npx tsx scripts/brand-assets.ts`; the share image needs Playwright and Chromium): `icon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` (artwork inside the 80% safe zone) and `og-image.png` (1200 × 630 share card).
+- **Share tags:** `index.html` carries `og:*` and `twitter:card` tags. `og:image` is currently the relative path `/og-image.png`; link previews on WhatsApp, X and Facebook need an absolute URL, so set it to `https://<your domain>/og-image.png` once the public domain is fixed.
+- **Colour use:** the mark and `--grad-brand` are the brand's signature; `--grad-hot` is for the single main call to action; the night blue (`--night`) anchors headers and the install icon background.
+
 ### Game tiles (replace the old cartoon art)
 
 `src/GameTile.tsx`. Each game gets a gradient (8 tones, picked from its id), one of four abstract shape patterns and one large glass-badge icon from `GameGlyph.tsx`. To add a game, add a line to the icon map in `GameGlyph.tsx`; the gradient and pattern follow automatically. `HeroTiles` builds the home hero from three real games. Tiles are decorative (`aria-hidden`); the card's title and buttons carry the meaning.
