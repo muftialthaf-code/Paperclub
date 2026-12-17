@@ -1,4 +1,5 @@
 import QRCode from 'qrcode';
+import { BRAND, CLIP_PATH, sparkPath } from '../brand';
 
 /**
  * Printable bilingual venue card (A5 table card, A4 poster).
@@ -77,7 +78,7 @@ function qrPath(url: string, x0: number, y0: number, panel: number) {
   return { d, modules: N, qrMm: N * m };
 }
 const sparkle = (cx: number, cy: number, r: number, fill: string) => `<path d="M${n(cx)} ${n(cy - r)}Q${n(cx)} ${n(cy)} ${n(cx + r)} ${n(cy)}Q${n(cx)} ${n(cy)} ${n(cx)} ${n(cy + r)}Q${n(cx)} ${n(cy)} ${n(cx - r)} ${n(cy)}Q${n(cx)} ${n(cy)} ${n(cx)} ${n(cy - r)}Z" fill="${fill}"/>`;
-const asterisk = (cx: number, cy: number, r: number, stroke: string) => [0, 60, 120].map(a => { const t = a * Math.PI / 180, dx = Math.cos(t) * r, dy = Math.sin(t) * r; return `<path d="M${n(cx - dx)} ${n(cy - dy)}L${n(cx + dx)} ${n(cy + dy)}" stroke="${stroke}" stroke-width=".55" stroke-linecap="round"/>`; }).join('');
+const miniMark = (cx: number, cy: number, size: number) => `<g transform="translate(${n(cx - size / 2)} ${n(cy - size / 2)}) scale(${n(size / 48)})"><defs><linearGradient id="pcgm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${BRAND.indigo}"/><stop offset=".55" stop-color="${BRAND.violet}"/><stop offset="1" stop-color="${BRAND.magenta}"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#pcgm)"/><path d="${CLIP_PATH}" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="${sparkPath(36.5, 11.5, 4.4)}" fill="${BRAND.spark}"/></g>`;
 
 export function buildCardSvg(input: CardInput, size: CardSize): string {
   const S = CARD_SIZES[size], vbH = n(W * S.mmH / S.mmW), dy = n((vbH - DESIGN_H) / 2);
@@ -138,7 +139,7 @@ export function buildCardSvg(input: CardInput, size: CardSize): string {
 
   // Footer.
   const fw = measure(CARD_COPY.footer, SANS, 400) * 3.3;
-  parts.push(text(W / 2 + 2.8, 200.6, 3.3, CARD_COPY.footer, { family: SANS, box: [SAFE, 197, W - SAFE, 202] }), asterisk(W / 2 - fw / 2 - 0.2, 199.5, 1.5, accent));
+  parts.push(text(W / 2 + 2.8, 200.6, 3.3, CARD_COPY.footer, { family: SANS, box: [SAFE, 197, W - SAFE, 202] }), miniMark(W / 2 - fw / 2 - 0.2, 199.2, 3.8));
 
   const fonts = input.fonts ? `<style>@font-face{font-family:Tajawal;font-weight:400;src:url(data:font/ttf;base64,${input.fonts.regular}) format('truetype')}@font-face{font-family:Tajawal;font-weight:700;src:url(data:font/ttf;base64,${input.fonts.bold}) format('truetype')}</style>` : '';
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${S.mmW}mm" height="${S.mmH}mm" viewBox="0 0 ${W} ${vbH}" role="img" aria-label="${esc(name)}" data-size="${size}"><defs>${fonts}</defs><rect width="${W}" height="${vbH}" fill="${PAPER}"/><g transform="translate(0 ${dy})"><rect x="4" y="4" width="140" height="202" rx="6" fill="${bg}" stroke="${ink}" stroke-opacity=".22" stroke-width=".35"/>${parts.join('')}</g></svg>`;

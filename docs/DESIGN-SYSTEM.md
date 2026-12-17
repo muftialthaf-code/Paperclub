@@ -4,22 +4,49 @@ The single reference for visual design, layout and UX. Update it whenever a toke
 
 ## Character
 
-Warm, calm, paper-and-pen. A family should feel invited, never rushed. Big readable type, generous spacing, soft colour accents, one clear action per screen. Adult content (Hard) is the same visual language, never a different "serious" skin. Everything works one-handed on a phone around a table.
+Modern, bright and playful. A cool white canvas, a night-blue header and hero, vivid gradients and bold sans type. Big readable type, generous spacing, rounded cards, one clear action per screen. It must feel like a night out with friends and an afternoon with the family alike: the same visual language for every audience and level (Hard is never a different "serious" skin). Everything works one-handed on a phone around a table.
 
-## Tokens (`src/style.css`, `:root`)
+The earlier warm "paper-and-pen" look (ivory background, serif headings, hand-drawn cartoon game art) has been replaced by this theme. Do not reintroduce beige backgrounds, serif headlines or cartoon illustrations.
+
+## Tokens (`src/style.css`, the "Modern theme" block at the end of the file)
 
 | Token | Value | Use |
 |---|---|---|
-| `--paper` | `#faf9f6` | page background |
-| `--surface` | `#ffffff` | cards, inputs |
-| `--ink` | `#24365b` | text, primary buttons |
-| `--muted` | `#626d82` | secondary text (paragraphs) |
-| `--line` | `#dfe3ec` | borders, dividers |
-| `--coral` | `#bc4d3a` | brand accent, selected, hearts |
-| `--teal` | `#146b68` | focus rings, positive accents |
-| `--mint` `--lavender` `--peach` `--butter` | `#e0f2ee` `#ece7fb` `#ffe3d8` `#fff0c7` | soft category and banner fills |
+| `--paper` | `#f4f5fb` | page canvas (cool white) |
+| `--surface` | `#ffffff` | cards, inputs, dialogs |
+| `--ink` | `#0e1530` | text |
+| `--muted` | `#566079` | secondary text (at least 4.5:1 on white and the canvas) |
+| `--line` | `#e2e5f0` | borders, dividers |
+| `--night` / `--night-2` / `--night-line` / `--on-night` | `#0b1020` / `#151b3a` / `#232a52` / `#c8cde4` | header, hero band, tab bar, footer-style surfaces and the text on them |
+| `--indigo` `--violet` `--magenta` `--rose` | `#4f46e5` `#7c3aed` `#c026d3` `#e11d48` | brand accents and gradients |
+| `--grad-brand` | indigo → violet → magenta | primary buttons, active tabs, banners, numerals |
+| `--grad-hot` | rose → magenta | the one hot call to action per screen (hero, quick play, "Let's play") |
+| `--coral` | `#c63520` | small accents on light surfaces (selected states, the wordmark asterisk) |
+| `--teal` | `#0f766e` | positive accents |
+| `--mint` `--lavender` `--peach` `--butter` | `#dcf7f1` `#ebe8ff` `#ffe6df` `#fff1c2` | soft fills |
+| `--font-display` | system UI sans stack | headings, wordmark and body (Tajawal for Arabic) |
 
-Type: Georgia (serif) for headings and the wordmark, Arial for body, Tajawal for Arabic (`src/fonts`). Buttons: `.primary` (ink fill), `.secondary` (white, outlined), `.text-button`. Pills and chips are rounded. Cards use `--line` borders with minimal shadow.
+White text on `--grad-brand` and `--grad-hot` is 4.7:1 or better at every stop. Never put white text on a gradient stop lighter than that.
+
+Type: heavy sans (weight 800, tight tracking) for headings and the wordmark, the same sans for body, Tajawal for Arabic with no letter-spacing. Buttons: `.primary` (brand gradient), `.secondary` (white, outlined), `.text-button`. Pills and chips are fully rounded; cards are 22–28px radius with soft shadows.
+
+### Brand identity
+
+- **Name:** Paperclub (lowercase `paperclub` in the wordmark). Tagline: "Make room for play." / "خلّونا نلعب مع بعض."
+- **Logo mark:** a white paperclip with a yellow spark on the brand gradient squircle. One drawing in `src/brand.ts` (`markSvg`, `CLIP_PATH`, `sparkPath`), used by `src/BrandMark.tsx` (`BrandMark`, `BrandName`), the app icons, the certificate and the printed QR card footer. Do not redraw it elsewhere; import it.
+- **Wordmark:** heavy sans (weight 800, tracking about -0.055em), lowercase, always next to the mark. In Arabic pages the wordmark stays left-to-right Latin.
+- **Where it appears:** site header, footer, game header, vendor dashboard header, game-finish screens and the Clubhouse certificate. White-label venue pages show only the venue's own name (no Paperclub mark in the header); "Powered by Paperclub" stays in the footer.
+- **Files in `public/`** (regenerate all with `NODE_PATH=$(npm root -g) npx tsx scripts/brand-assets.ts`; the share image needs Playwright and Chromium): `icon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` (artwork inside the 80% safe zone) and `og-image.png` (1200 × 630 share card).
+- **Share tags:** `index.html` carries `og:*` and `twitter:card` tags. `og:image` is currently the relative path `/og-image.png`; link previews on WhatsApp, X and Facebook need an absolute URL, so set it to `https://<your domain>/og-image.png` once the public domain is fixed.
+- **Colour use:** the mark and `--grad-brand` are the brand's signature; `--grad-hot` is for the single main call to action; the night blue (`--night`) anchors headers and the install icon background.
+
+### Game tiles (replace the old cartoon art)
+
+`src/GameTile.tsx`. Each game gets a gradient (8 tones, picked from its id), one of four abstract shape patterns and one large glass-badge icon from `GameGlyph.tsx`. To add a game, add a line to the icon map in `GameGlyph.tsx`; the gradient and pattern follow automatically. `HeroTiles` builds the home hero from three real games. Tiles are decorative (`aria-hidden`); the card's title and buttons carry the meaning.
+
+### Venue (white-label) pages
+
+Venue pages keep a light header and use `--venue-primary` and `--venue-background` for tiles, buttons, tabs and accents instead of the Paperclub gradients. Never hard-code a venue's colours.
 
 ### Type scale and targets (added in the design polish)
 
