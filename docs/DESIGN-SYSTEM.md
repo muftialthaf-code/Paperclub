@@ -42,7 +42,15 @@ Type: heavy sans (weight 800, tight tracking) for headings and the wordmark, the
 
 ### Game tiles (replace the old cartoon art)
 
-`src/GameTile.tsx`. Each game gets a gradient (8 tones, picked from its id), one of four abstract shape patterns and one large glass-badge icon from `GameGlyph.tsx`. To add a game, add a line to the icon map in `GameGlyph.tsx`; the gradient and pattern follow automatically. `HeroTiles` builds the home hero from three real games. Tiles are decorative (`aria-hidden`); the card's title and buttons carry the meaning.
+`src/GameTile.tsx`. Each game gets a gradient (8 tones, picked from its id), one of four abstract shape patterns and one large glass-badge icon from `GameGlyph.tsx`. To add a game, add a line to the icon map in `GameGlyph.tsx`; the gradient and pattern follow automatically. Tiles are decorative (`aria-hidden`); the card's title and buttons carry the meaning.
+
+### Home hero and player profile (adapted from free MotionSites designs)
+
+Visual direction taken from two free MotionSites designs, **Verra** (community and events hero) and **Latteloop** (dark glass profile screen). We implemented our own code from their style descriptions, recoloured to the Paperclub palette; no code or media was copied.
+
+- **Hero** (`src/HeroRing.tsx`, `src/HeroHeadline.tsx`, `.hero-verra` in `style.css`): a glowing ring of curled fins drawn live on a canvas, cropped by the top of the hero, with "Make room for" in its open centre and one giant gradient word below that types itself through four words. One design unit `--u` (phones: width / 600, larger screens: `min(1px, width / 1052)`) sizes both the CSS and the canvas, so the two stay aligned. The headline words are chosen by language inside `HeroHeadline.tsx` (Arabic words carry their own "ل" so the phrase reads naturally). The ring is decorative (`aria-hidden`); a visually hidden word keeps the heading complete for screen readers.
+- **Motion rules:** reduced motion shows one still ring frame and a static word. The ring pauses when the tab or hero is off screen, uses fewer fins on phones, and switches itself to a lite mode (fewer fins, 1x resolution) if the first frames run slowly. It does nothing where canvas or the observers are missing.
+- **Player profile** (`.profile-hero` in `style.css`, markup in `Clubhouse.tsx`): a dark glass hero whose glow takes the profile's own colour, a large avatar, an awards pill that jumps to the trophy cabinet, three stat cards and a favourite-game card with its game tile. All numbers come from the real profile data.
 
 ### Venue (white-label) pages
 

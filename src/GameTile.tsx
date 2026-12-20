@@ -1,7 +1,4 @@
-import { Users, Clock } from 'lucide-react';
 import { glyphFor } from './GameGlyph';
-import { games as allGames } from './engine';
-import { tx } from './i18n/translate';
 
 /**
  * Modern game artwork: a vivid gradient, abstract shapes and one large glass-badge icon.
@@ -23,13 +20,4 @@ function Shapes({ variant }: { variant: number }) {
 export function GameTile({ id, hero = false }: { id: string; hero?: boolean }) {
   const h = hash(id), Icon = glyphFor(id);
   return <span className={'game-tile tone-' + (h % 8) + (hero ? ' hero' : '')} aria-hidden="true"><Shapes variant={(h >> 3) % 4}/><span className="tile-badge"><Icon size={hero ? 52 : 40} strokeWidth={1.7}/></span></span>;
-}
-
-/** The home-page hero: three real games as bold tiles with a few useful facts, instead of a paper drawing. */
-export function HeroTiles() {
-  const picks = ['np-truths', 'speed', 'five', 'np-hottakes', 'ladder'].map(id => allGames.find(g => g.id === id)).filter(Boolean).slice(0, 3) as typeof allGames;
-  return <div className="hero-visual" aria-hidden="true">
-    <span className="hero-glow"/>
-    {picks.map((g, i) => <div key={g.id} className={'hero-card hero-card-' + i}><div className="hero-card-art"><GameTile id={g.id} hero/></div><div className="hero-card-body"><strong>{tx(g.name)}</strong><span><Users size={14}/>{tx(g.min)}{tx('–')}{tx(g.max)}<Clock size={14}/>{tx(g.time)}{tx(' min')}</span></div></div>)}
-  </div>;
 }
