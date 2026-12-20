@@ -17,7 +17,7 @@ const MENU_SHARE=0.3;
 type Template={id:string,en:string,ar:string};
 const T:Record<string,Template[]>={
  'np-topics':[{id:'t1',en:'What would you tell someone who has never tried {x}?',ar:'وش تقول لشخص ما جرب {x} عمره؟'},{id:'t2',en:'What would you add to {x}, and why?',ar:'وش تضيف على {x}؟ وليش؟'},{id:'t3',en:'Tell us your best memory with {x}.',ar:'احكِ لنا أحلى ذكرى لك مع {x}.'}],
- 'np-convince':[{id:'c1',en:'{x} should be on every family’s table.',ar:'لازم يكون {x} على سفرة كل عيلة.'},{id:'c2',en:'{x} is the best thing on the menu.',ar:'أحلى شي بالمنيو هو {x}.'}],
+ 'np-convince':[{id:'c1',en:'{x} should be on every table.',ar:'لازم يكون {x} على كل سفرة.'},{id:'c2',en:'{x} is the best thing on the menu.',ar:'أحلى شي بالمنيو هو {x}.'}],
  'np-yesno':[{id:'y1',en:'Do you like {x}?',ar:'تحب {x}؟'},{id:'y2',en:'Have you ever tried {x}?',ar:'جربت {x} قبل؟'},{id:'y3',en:'Would you order {x} for breakfast?',ar:'تطلب {x} مع الفطور؟'}],
  'np-association':[{id:'a1',en:'{x}',ar:'{x}'}],
  'np-rapid':[{id:'r1',en:'Name one thing that goes well with {x}.',ar:'اذكر شي يتماشى مع {x}.'}],

@@ -19,7 +19,7 @@ try{
  await page.locator('#np-setup-title').waitFor();await page.getByText('Player names & saved profiles (optional)').click();
  assert.deepEqual(await names(),['Maha','Omar','Noura','Sami']);
  // family mix is already on because the family has adults and children, and nobody is asked who is an adult
- const mix=page.getByLabel('Family mix: adults play Hard on their turns');assert.equal(await mix.isChecked(),true);
+ const mix=page.getByLabel('Mixed ages: adults play Hard on their turns');assert.equal(await mix.isChecked(),true);
  const tags=await page.locator('.family-mix-tag').allTextContents();assert.equal(tags.length,4);assert.match(tags[0],/Adult/);assert.match(tags[1],/Child/);assert.match(tags[2],/Adult/);assert.match(tags[3],/Child/);
  assert.equal(await page.locator('.family-mix input[type=checkbox]').count(),0,'no manual adult/child tick boxes for Clubhouse players');
  await page.screenshot({path:output+'/family-mix-setup.png'});

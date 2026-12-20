@@ -13,4 +13,4 @@ export function t(text:string):string{
 }
 /** Translate display values only. User text without a catalogue entry stays untouched. */
 export function tx<T>(value:T):T{if(typeof value==='string')return t(value) as T;if(Array.isArray(value))return value.map(tx) as T;return value}
-export function awardNote(text:string){return ['For bringing imagination, kindness and brilliant ideas to the table.','Chosen by the family for a wonderfully creative drawing.'].includes(text)?t(text):text}
+export function awardNote(text:string){return ['For bringing imagination, kindness and brilliant ideas to the table.','Chosen by the group for a wonderfully creative drawing.'].includes(text)?t(text):text}
