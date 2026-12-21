@@ -48,10 +48,10 @@ try{
  await page.goBack();await page.getByRole('heading',{name:'The Last Order'}).first().waitFor();assert.equal(await lo.count(),0,'Back closes the game');assert.equal(await page.evaluate(()=>localStorage.getItem('pc-lastorder')),saved);
  // Random quick play never opens it (20 tries).
  for(let i=0;i<20;i++){await page.goto(origin+'/');await page.locator('.game-collections .collection-card').first().waitFor();await page.getByRole('button',{name:/Surprise us/}).first().click();await page.waitForTimeout(60);assert.equal(await lo.count(),0,'Surprise us never opens a long game')}
- // Arabic: card is shown, disabled, labelled, right-to-left.
+ // Arabic: card is shown, open to play, right-to-left.
  await page.goto(origin+'/');await page.getByRole('button',{name:'العربية',exact:true}).click();
- {const card=page.locator('.collection-card').filter({hasText:'الطاولة الطويلة'});await card.waitFor();assert.ok(await card.isDisabled(),'disabled in Arabic');assert.match(await card.innerText(),/متوفرة بالإنجليزية فقط حالياً/);assert.equal(await page.evaluate(()=>document.documentElement.dir),'rtl');await fits('home arabic');
+ {const card=page.locator('.collection-card').filter({hasText:'الطاولة الطويلة'});await card.waitFor();assert.ok(await card.isEnabled(),'enabled in Arabic');assert.doesNotMatch(await card.innerText(),/الإنجليزية|English/);assert.equal(await page.evaluate(()=>document.documentElement.dir),'rtl');await fits('home arabic');
   const first=await page.locator('.collection-card').first().boundingBox(),last=await card.boundingBox();assert.ok(first!.x+first!.width>=last!.x+last!.width-1||first!.y<last!.y,'cards run right to left');await page.locator('.game-collections').screenshot({path:output+'/cards-arabic.png'});
-  await card.click({force:true});assert.equal(await lo.count(),0,'does not open in Arabic')}
+  }
  assert.deepEqual(errors,[]);console.log('PASS: The Long Table card at 360/390/1280 px, English and Arabic; The Last Order setup, 4-player game to the end, Play again, leave and resume, Back, no random pick, game bundled for offline. Screenshots: '+output);
 }finally{await browser?.close();server.close()}

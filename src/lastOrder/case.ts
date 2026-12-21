@@ -28,7 +28,7 @@ export type Character = {
 export const CASE_TITLE = 'The Last Order';
 export const CASE_NAME = 'Case 1 · The Missing Owner';
 
-export const characters: Record<CharacterId, Character> = {
+const enCharacters: Record<CharacterId, Character> = {
   saud: {
     id: 'saud', name: 'Saud', role: 'The supplier', blurb: 'Brings the coffee and milk. Came to get a bill signed.',
     story: 'I sat at table two and read my emails. I waited for Nasser to sign my bill.',
@@ -78,7 +78,7 @@ export const characters: Record<CharacterId, Character> = {
     absent: 'Hessa, the cashier, is not here tonight.'
   }
 };
-export const characterIds = Object.keys(characters) as CharacterId[];
+export const characterIds = Object.keys(enCharacters) as CharacterId[];
 export const CULPRIT_GOAL = 'Do not get caught. Blame someone else, but do not lie about the clues that everyone can see.';
 
 export type Clue = { id: string; round: 1 | 2 | 3; text: string };
@@ -95,12 +95,12 @@ export const commonClues: Clue[] = [
 ];
 
 export type PlaceId = 'cold' | 'store' | 'roof' | 'toilet' | 'pantry' | 'van';
-export const PLACES: Record<PlaceId, string> = {
+const enPlaces: Record<PlaceId, string> = {
   cold: 'The cold room', store: 'The storeroom', roof: 'The roof', toilet: 'The staff toilet', pantry: 'The kitchen pantry', van: 'The delivery van'
 };
-export const placeIds = Object.keys(PLACES) as PlaceId[];
+export const placeIds = Object.keys(enPlaces) as PlaceId[];
 /** For sentences like "Nasser was in the cold room" or "on the roof". */
-export const PLACE_IN: Record<PlaceId, string> = {
+const enPlaceIn: Record<PlaceId, string> = {
   cold: 'in the cold room', store: 'in the storeroom', roof: 'on the roof', toilet: 'in the staff toilet', pantry: 'in the kitchen pantry', van: 'in the delivery van'
 };
 
@@ -128,3 +128,22 @@ export type Variant = {
   /** One sentence if the table picks the wrong person. */
   escape: string;
 };
+
+
+/* ---------- Language ----------
+ * The English above is the source of the facts. The Arabic is written separately for the table (see ar.ts), so every
+ * text is read through these helpers and follows the language that is on. */
+import{localized}from'./localized';
+import{isArabic}from'../i18n/locale';
+import{arCharacters,arPlaces,arPlaceIn,arCommonClues,AR_BRIEFING,AR_CASE_NAME,AR_CASE_TITLE,arCulpritGoal}from'./ar';
+export const characters = localized(enCharacters, Object.fromEntries(characterIds.map(id => [id, { ...enCharacters[id], ...arCharacters[id] }])) as Record<CharacterId, Character>);
+export const PLACES = localized(enPlaces, arPlaces);
+export const PLACE_IN = localized(enPlaceIn, arPlaceIn);
+/** Both languages, so a saved choice still counts after the language is switched. */
+export const PLACES_EN = enPlaces, PLACES_AR = arPlaces;
+export const caseTitle = () => (isArabic() ? AR_CASE_TITLE : CASE_TITLE);
+export const caseName = () => (isArabic() ? AR_CASE_NAME : CASE_NAME);
+export const briefing = () => (isArabic() ? AR_BRIEFING : BRIEFING);
+export const GENDER_OF: Record<CharacterId, 'm' | 'f'> = { saud: 'm', rayan: 'm', khalid: 'm', noura: 'f', maha: 'f', hessa: 'f' };
+export const culpritGoal = (id: CharacterId) => (isArabic() ? arCulpritGoal(GENDER_OF[id] === 'f') : CULPRIT_GOAL);
+export const commonCluesNow = (): Clue[] => (isArabic() ? commonClues.map(c => ({ ...c, text: arCommonClues[c.id] ?? c.text })) : commonClues);

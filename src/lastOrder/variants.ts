@@ -1,4 +1,6 @@
 import type { Variant } from './case';
+import { isArabic } from '../i18n/locale';
+import { arVariants } from './ar';
 /**
  * Ten ways the same night can have gone. Same café, same six people.
  * Each variant has a different person who did it, a different reason and a different hiding place.
@@ -217,3 +219,10 @@ export const variants: Variant[] = [
     escape: 'Khalid throws away the notebook, and nobody finds out.'
   }
 ];
+
+/** The same variant with its words in Arabic when Arabic is on. The structure (who, where, witnesses) is the same in both. */
+export const textOf = (v: Variant): Variant => {
+  if (!isArabic()) return v;
+  const a = arVariants[v.id];
+  return a ? { ...v, crime: a.crime, crimeHiding: a.crimeHiding, r2: a.r2, r3: a.r3, know: a.know, whisper2: { to: v.whisper2.to, text: a.whisper2 }, whisper3: { to: v.whisper3.to, text: a.whisper3 }, truth: a.truth, escape: a.escape } : v;
+};
