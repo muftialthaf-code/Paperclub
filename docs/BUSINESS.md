@@ -177,3 +177,15 @@ Isolation is enforced in the API on every request (membership, role, location sc
 - Per venue and per game the service records starts, rounds played and games left before the end of round one, with no names, scores or other personal data. The browser reports `POST /api/venue/:slug/runs/:id/rounds` with a round count (it never goes down), and completing a game counts at least one round (`venue_game_runs.rounds`, migration `0007_run_rounds.sql`).
 - A game counts as **left early** when it started more than 15 minutes ago (`ABANDON_AFTER_MINUTES` in `server/railway/business/router.ts`), has no rounds recorded and was never completed. Games still in progress are not counted.
 - These appear in the chain report (`src/business/ChainReport.tsx`, with CSV), the venue usage table (`LocationPanel`) and both report endpoints. They are aggregate counts, not people, and are not proof of spend or dwell time. Older runs have 0 rounds, so figures before this release will show as left early only if they were never completed.
+
+## Type of business
+
+Every business account has a type: café or coffee shop, restaurant, salon or barber shop, or other venue with a waiting area. It is chosen when the account is requested or created, and the owner (or Paperclub) can change it in the business details. Existing accounts are cafés (migration `0009_venue_type.sql`).
+
+The type decides:
+
+- **The menu sections** the owner fills in. Cafés and restaurants have Drinks, Food and Desserts. Salons and other venues have Services and Products. Items of the other kind are kept if the type is changed later.
+- **How menu items appear in the games.** Services and products never produce food wording (no breakfast, no ingredients, no "eat only this for a week"; "get only a skin fade for a week" instead).
+- **The games a new location starts with.** Cafés and restaurants start with the café list plus The Last Order and The Lost Spring. Salons start with the quick games only (the long mystery games can be switched on by hand).
+
+Not changed yet: the café-friendly prompt banks used in venue mode are shared by every type, and the "Menu Rating" game is not built.
