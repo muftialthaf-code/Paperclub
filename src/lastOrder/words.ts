@@ -10,3 +10,6 @@ export function cardWords(id:CharacterId|undefined){
  if(!isArabic())return{youAre:'You are ',did:'What you did',know:'What you know',secret:'Your secret',goal:'Your goal',police:'What you tell the police'};
  return{youAre:f?'إنتِ ':'إنت ',did:f?'اللي سوّيتيه':'اللي سوّيته',know:f?'اللي تعرفينه':'اللي تعرفه',secret:'سرّك',goal:'هدفك',police:f?'اللي تقولينه للشرطة':'اللي تقوله للشرطة'};
 }
+
+/** “To <name>” in Arabic: لـ before a name, لل before a name that starts with ال (للاعب 1). */
+export const lam=(name:string)=>name.startsWith('ال')?'لل'+name.slice(2):'لـ'+name;

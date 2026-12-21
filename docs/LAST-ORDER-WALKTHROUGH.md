@@ -74,3 +74,15 @@ The phone shows where Nasser was, who did it, and what happened. Then it shows e
 - If you are the one who did it: keep your answers short. Point at someone else, but only once.
 - Use the **Pause** button when the food comes.
 - If the table goes quiet, ask someone a question. That is the whole game.
+
+## Najdi Arabic
+
+The Last Order is also played in Najdi Saudi Arabic (آخر طلب). It is written as its own script, not translated line by line (src/lastOrder/ar.ts, with the screens in LastOrder.tsx and PlayerPhone.tsx).
+
+- **The cast** has Arabic names and roles. Three characters are men (سعود، ريّان، خالد) and three are women (نورة، مها، حصة).
+- **Gender.** Each secret card is written to the person holding it, so the Arabic changes for a man and a woman ("إنت" or "إنتِ", "اللي تعرفه" or "اللي تعرفينه"). The same goes for the private notes and for the culprit's goal. This is why the gender choice at setup matters in Arabic as well.
+- **Tone.** Everyday Najdi ("الحين", "وش", "سوّاها", "ربع"), short sentences, easy to read out loud. Café items and brands are said the way people say them (كرك, جيز كيك).
+- **Clues and places** are rewritten so that each clue points at the same fact as in English. The answer check accepts the place in either language, so a language switch never makes a correct answer wrong.
+- **Layout.** Right to left. Back arrows point right and next arrows point left. Numbers are Western digits.
+- **Testing.** src/lastOrder/arabic.test.ts (every card, clue and step is Arabic with no English left, genders differ, English is untouched) and tests/long-table-arabic-browser.ts (both games to the end at 360 and 390 px).
+- **Not done yet:** a native Najdi speaker has not read the copy. Please have one read it before it goes in front of guests.

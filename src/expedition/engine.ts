@@ -1,3 +1,4 @@
+import{isArabic}from'../i18n/locale';
 import{CAMPFIRE_AFTER,MAX_SUPPLY,SKILL_CHANCE,START_SUPPLY,STOPS,SUPPLIES,campfirePrompts,endings,events,finalEvent,openingEvent,roleIds,type Delta,type EndingId,type GameEvent,type Option,type Outcome,type RoleId,type Supply}from'./content';
 export type Rng=()=>number;
 export const MIN_PLAYERS=3,MAX_PLAYERS=6;
@@ -41,5 +42,5 @@ export const isCampfireAfter=(stop:number)=>CAMPFIRE_AFTER.includes(stop);
 export function pickCampfire(used:string[]=[],rng:Rng=Math.random):string{
  const pool=campfirePrompts.filter(p=>!used.includes(p));const from=pool.length?pool:campfirePrompts;return from[Math.floor(rng()*from.length)];
 }
-export const chanceWord=(c:number)=>c>=1?'Safe':c>=0.75?'Likely':c>=0.5?'50-50':'Risky';
+export const chanceWord=(c:number)=>isArabic()?(c>=1?'آمن':c>=0.75?'غالباً':c>=0.5?'نص بنص':'مخاطرة'):(c>=1?'Safe':c>=0.75?'Likely':c>=0.5?'50-50':'Risky');
 export{endings};

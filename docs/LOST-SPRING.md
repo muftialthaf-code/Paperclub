@@ -1,6 +1,6 @@
 # The Lost Spring
 
-A team game for 3 to 6 friends, about 30 to 40 minutes, on one phone. It is the second game in The Long Table, next to The Last Order. Everyone is on the same side. There is no paper, no pens and no hidden roles. It is English only for now. In Arabic mode its card is shown but disabled, with the note "English only for now".
+A team game for 3 to 6 friends, about 30 to 40 minutes, on one phone. It is the second game in The Long Table, next to The Last Order. Everyone is on the same side. There is no paper, no pens and no hidden roles. It is also played in Najdi Saudi Arabic (العين المفقودة). The Arabic is a separate script of the same game, not a word-for-word translation: the stops, chances and supply numbers are the same, and the words, jokes and campfire questions are rewritten for a table of Saudi friends (src/expedition/ar.ts). It has not been read by a native Najdi speaker yet.
 
 Files: `src/expedition/content.ts` (all the words and numbers), `engine.ts` (dice, supplies, endings), `Expedition.tsx` and `expedition.css` (the screens), `expedition.test.ts` (tests, including a 3,000-game balance run). The browser test is `tests/lost-spring-browser.ts`. There are no network calls and no AI. All content is local.
 
