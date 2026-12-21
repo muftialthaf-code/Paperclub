@@ -1,0 +1,148 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Paperclub for Cafés</title>
+<style>
+@page{size:A4;margin:0}
+:root{--navy:#1f3a5f;--ink:#1b2437;--muted:#5b6579;--cream:#faf8f3;--terra:#bc4d3a;--gold:#e0a458;--line:#e3ddd0;--violet:#5b3fe0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Arial,sans-serif;color:var(--ink);font-size:9.6pt;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;background:var(--cream);padding:10mm 13mm 9mm;page-break-after:always}
+.page:last-child{page-break-after:auto}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:5mm}
+.brand{display:flex;align-items:center;gap:7px;font-weight:800;font-size:14pt;letter-spacing:-.03em;color:var(--navy)}
+.brand i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,#6a4cf0,#b13ad6);display:block;position:relative}
+.brand i:after{content:"";position:absolute;left:7px;top:4px;width:7px;height:14px;border:2px solid #fff;border-radius:5px}
+.tag{font-size:7.5pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--terra)}
+h1{font-size:26pt;line-height:1.02;letter-spacing:-.035em;color:var(--navy);font-weight:800}
+h1 em{font-style:normal;color:var(--terra)}
+h2{font-size:15pt;letter-spacing:-.02em;color:var(--navy);font-weight:800;margin-bottom:2mm}
+.lead{font-size:11pt;color:var(--muted);margin-top:4mm;max-width:92mm}
+.hero{display:grid;grid-template-columns:1fr 92mm;gap:6mm;align-items:center}
+.phones{position:relative;height:84mm}
+.phone{position:absolute;border:2.2mm solid #111827;border-radius:6mm;overflow:hidden;background:#fff;box-shadow:0 5mm 9mm #1f3a5f33}
+.phone img{display:block;width:100%}
+.p1{left:0;top:9mm;width:26mm;height:54mm;transform:rotate(-5deg)}
+.p2{left:23mm;top:0;width:36mm;height:74mm;z-index:2}
+.p3{left:56mm;top:11mm;width:26mm;height:54mm;transform:rotate(5deg)}
+.cap{position:absolute;bottom:-3mm;left:0;right:0;font-size:7pt;color:var(--muted);text-align:center}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin:5mm 0 4mm}
+.fact{background:#fff;border:1px solid var(--line);border-radius:3mm;padding:2mm 3mm}
+.fact b{display:block;font-size:14pt;color:var(--navy);letter-spacing:-.02em}
+.fact span{font-size:7.6pt;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:3.5mm;margin-top:3mm}
+.step{background:#fff;border:1px solid var(--line);border-radius:3.5mm;padding:3.5mm;position:relative}
+.step .n{width:7mm;height:7mm;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-size:9pt;display:flex;align-items:center;justify-content:center;margin-bottom:2mm}
+.step h3{font-size:10pt;color:var(--navy);margin-bottom:1mm}
+.step p{font-size:8.3pt;color:var(--muted)}
+.step .im{margin-top:2.5mm;height:21mm;border-radius:2mm;overflow:hidden;background:var(--cream);border:1px solid var(--line)}
+.step .im img{width:100%;display:block}
+.example{margin-top:4mm;background:var(--navy);color:#fff;border-radius:5mm;padding:4mm 5mm;display:grid;grid-template-columns:1fr 29mm 29mm 29mm;gap:5mm;align-items:center}
+.example h2{color:#fff}.example p{color:#cdd6e6;font-size:9pt}
+.example .tag{color:var(--gold)}
+.mini{border:1.6mm solid #0b1220;border-radius:4mm;overflow:hidden;height:40mm;background:#fff;position:relative}
+.mini img{width:100%;display:block}
+.foot{position:absolute;left:13mm;right:13mm;bottom:5mm;display:flex;justify-content:space-between;font-size:7.5pt;color:var(--muted);border-top:1px solid var(--line);padding-top:2.5mm}
+/* page 2 */
+.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin:3mm 0 4mm}
+.val{background:#fff;border:1px solid var(--line);border-radius:3.5mm;padding:3mm 3.5mm}
+.val .ic{width:6.5mm;height:6.5mm;border-radius:2.4mm;background:#f0e8da;display:flex;align-items:center;justify-content:center;font-size:12pt;margin-bottom:2mm}
+.val h3{font-size:9.6pt;color:var(--navy);margin-bottom:1mm}
+.val p{font-size:8pt;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-bottom:4mm}
+.box{background:#fff;border:1px solid var(--line);border-radius:4mm;padding:3.5mm;display:grid;grid-template-columns:1fr 34mm;gap:4mm;align-items:center}
+.box p{font-size:8.5pt;color:var(--muted);margin-top:1mm}
+.box img{width:100%;border-radius:2mm;display:block;border:1px solid var(--line)}
+.dark{background:#141720;color:#f1ece2;border:0}
+.dark h2{color:#e9b864}.dark p{color:#c3c0b8}
+.dark .pair{display:flex;gap:1.6mm}
+.dark .pair div{border:1.2mm solid #000;border-radius:2.6mm;overflow:hidden;height:30mm;flex:1}
+.dark .pair img{border:0;border-radius:0;width:100%}
+.menu-ex{background:#fff;border:1px solid var(--line);border-radius:3mm;padding:3mm;margin-top:2.5mm}
+.menu-ex small{font-size:6.8pt;letter-spacing:.12em;font-weight:700;color:var(--muted)}
+.menu-ex .o{border:1.5px solid var(--navy);border-radius:2mm;padding:1.6mm 2.4mm;margin-top:1.4mm;font-size:8.2pt;font-weight:600;color:var(--navy);display:flex;justify-content:space-between}
+.menu-ex .o span{font-weight:500;color:var(--muted)}
+.list{list-style:none;margin-top:1mm}
+.list li{font-size:8.5pt;color:var(--muted);padding-left:4.5mm;position:relative;margin-top:1.2mm}
+.list li:before{content:"";position:absolute;left:0;top:1.5mm;width:2mm;height:2mm;border-radius:50%;background:var(--terra)}
+.list b{color:var(--ink)}
+.pilot{background:linear-gradient(120deg,#fff 0,#fff 55%,#f6ecdd 100%);border:1px solid var(--line);border-radius:5mm;padding:4mm 5mm;display:grid;grid-template-columns:1.25fr 1fr;gap:7mm}
+.cta{background:var(--navy);color:#fff;border-radius:4mm;padding:4.5mm}
+.cta h3{font-size:12pt;margin-bottom:1.5mm}.cta p{font-size:8.2pt;color:#cdd6e6}
+.cta .tag{color:var(--gold)}
+.honest{font-size:8pt;color:var(--muted);margin-top:2mm}
+</style></head><body>
+
+<section class="page">
+ <div class="top"><div class="brand"><i></i>paperclub</div><div class="tag">For cafés &amp; venues</div></div>
+ <div class="hero">
+  <div>
+   <div class="tag" style="margin-bottom:3mm">Games for the table</div>
+   <h1>Give every table something to do <em>besides their phones.</em></h1>
+   <p class="lead">Paperclub is a games website your café makes its own. Guests scan one QR code, enter the code of the day and play together, in English or Najdi Arabic. Nothing to download, no accounts, no hardware to buy.</p>
+  </div>
+  <div class="phones">
+   <div class="phone p1"><img src="entry.png"></div>
+   <div class="phone p2"><img src="menu.png"></div>
+   <div class="phone p3"><img src="result.png"></div>
+   <div class="cap">Real screens, shown with a sample café brand</div>
+  </div>
+ </div>
+ <div class="facts">
+  <div class="fact"><b>24+</b><span>party, family and mystery games</span></div>
+  <div class="fact"><b>EN + عربي</b><span>full right-to-left Arabic layout</span></div>
+  <div class="fact"><b>0</b><span>apps to install or guest accounts to create</span></div>
+  <div class="fact"><b>1 QR</b><span>per café, on your own branded page</span></div>
+ </div>
+ <h2>How it works</h2>
+ <div class="steps">
+  <div class="step"><div class="n">1</div><h3>Scan the table QR</h3><p>A printed card on each table, in your name and bilingual. Guests use the phone camera.</p><div class="im"><img src="card.png" style="margin-top:-6mm"></div></div>
+  <div class="step"><div class="n">2</div><h3>Enter today’s code</h3><p>Staff share a six-digit code that changes every 24 hours. A tap-to-view NFC tag behind the counter shows it, no laptop needed.</p><div class="im"><img src="entry.png" style="margin-top:-24mm"></div></div>
+  <div class="step"><div class="n">3</div><h3>Pick a game</h3><p>A short menu in your branding: games for everyone’s phones, quick spoken games, and paper games if you provide pens.</p><div class="im"><img src="menu.png" style="margin-top:-22mm"></div></div>
+  <div class="step"><div class="n">4</div><h3>Play together</h3><p>The whole table plays, laughs and argues. No timer cuts the evening short. Your menu appears inside the games.</p><div class="im"><img src="vote.png" style="margin-top:-2mm"></div></div>
+ </div>
+ <div class="example">
+  <div><div class="tag">Example · Table Vote</div><h2>Everyone votes on their own phone</h2><p>One guest opens a table, the others join by scanning the host’s screen. After a count-in, answers are revealed with names. Great for Would You Rather, Most Likely To and Hot Takes, and for choosing between two of your own dishes.</p></div>
+  <div class="mini"><img src="lobby.png"></div><div class="mini"><img src="vote.png"></div><div class="mini"><img src="result.png"></div>
+ </div>
+ <div class="foot"><span>Paperclub for Cafés</span><span>1 / 2</span></div>
+</section>
+
+<section class="page">
+ <div class="top"><div class="brand"><i></i>paperclub</div><div class="tag">What it brings your café</div></div>
+ <h1 style="font-size:19pt;margin-top:-1mm">A reason to stay a little longer, <em>and come back.</em></h1>
+ <div class="vals">
+  <div class="val"><div class="ic">⏳</div><h3>Fills the waiting time</h3><p>The twenty minutes before food arrives, and the lull after it, become part of the visit rather than a reason to reach for a phone.</p></div>
+  <div class="val"><div class="ic">☕</div><h3>Your menu, inside the games</h3><p>Your dishes and drinks appear in trivia, Would You Rather and challenge rounds, and soon guests will be able to rate your items anonymously.</p></div>
+  <div class="val"><div class="ic">🎨</div><h3>Your brand, not ours</h3><p>Your logo sits at the top, colours are picked from it, and your name is on every screen. One QR code for the whole café.</p></div>
+  <div class="val"><div class="ic">👨‍👩‍👧</div><h3>Works for mixed tables</h3><p>Levels adapt from warm-up to deeper, so families with kids and groups of adults both stay engaged.</p></div>
+  <div class="val"><div class="ic">🏪</div><h3>Easy to run</h3><p>Switch games on or off, set categories and a daily promo yourself. Chains set it once and let each branch inherit it.</p></div>
+  <div class="val"><div class="ic">📊</div><h3>See what is used</h3><p>Reports per branch show scans, sessions and games played, so you can judge it with your own numbers.</p></div>
+ </div>
+ <div class="two">
+  <div class="box" style="grid-template-columns:1fr 30mm">
+   <div><div class="tag">Coming soon</div><h2>Menu Rating</h2><p>Guests rate your dishes and drinks as a quick, anonymous game. You see which items they love and which need work.</p>
+    <div class="menu-ex"><small>ILLUSTRATION</small><div class="o">Karak tea<span>★★★★★</span></div><div class="o">Date cake<span>★★★★☆</span></div></div></div>
+   <img src="card.png" alt="Printable table card">
+  </div>
+  <div class="box dark" style="grid-template-columns:1fr">
+   <div><div class="tag" style="color:#e9b864">The Long Table</div><h2>A mystery on every phone</h2><p>The Last Order is a 40-minute whodunnit for 3–6 friends. Each player scans a private QR to get a secret card, and clues arrive on everyone’s own phone, so nobody has to hand theirs around. In English and Najdi Arabic.</p></div>
+   <div class="pair"><div><img src="lo-code.png"></div><div><img src="lo-clues.png"></div></div>
+  </div>
+ </div>
+ <div class="two" style="margin-bottom:3mm">
+  <div><h2>Simple and safe</h2><ul class="list">
+   <li><b>No guest accounts or personal data</b> to manage. Play is anonymous.</li>
+   <li><b>Daily code</b> keeps play to people actually in your café and rotates automatically.</li>
+   <li><b>Staff logins with a second factor</b>, with owner, manager and staff roles limited to their branch.</li></ul></div>
+  <div><h2>What you do</h2><ul class="list">
+   <li>Send us your logo, name and optional menu items.</li>
+   <li>Print the table card we provide (A5 or A4).</li>
+   <li>Share the daily code, or keep the NFC tag behind the counter. No hardware, no installation.</li></ul></div>
+ </div>
+ <div class="pilot">
+  <div><div class="tag">Where we are</div><h2>Let’s start with a pilot</h2>
+   <p style="font-size:8.4pt;color:var(--muted)">Paperclub is new, so we would rather prove its value in your café than promise it. In a pilot you see, per game, how many were started, how many rounds were played and how many ended early. These count games, not people; no names or scores are stored.</p>
+   <p class="honest">Pricing is agreed in person. Arabic copy is being reviewed by native speakers. We have not yet measured the effect on spend or time spent, so we make no such claims.</p></div>
+  <div class="cta"><div class="tag">At our meeting</div><h3>A two-minute demo</h3><p>We will scan a code, enter the day’s code and play one round with your own menu inside it, on your phone. Bring a logo and a few favourite dishes and we will show you your café.</p></div>
+ </div>
+ <div class="foot"><span>Paperclub for Cafés</span><span>2 / 2</span></div>
+</section>
+</body></html>
