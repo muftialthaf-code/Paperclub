@@ -1,0 +1,147 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>Paperclub للكافيهات</title><style>@font-face{font-family:Tajawal;src:url('../../../public/fonts/Tajawal-Regular.ttf');font-weight:400}@font-face{font-family:Tajawal;src:url('../../../public/fonts/Tajawal-Medium.ttf');font-weight:500}@font-face{font-family:Tajawal;src:url('../../../public/fonts/Tajawal-Bold.ttf');font-weight:700 900}
+
+@page{size:A4;margin:0}
+:root{--navy:#1f3a5f;--ink:#1b2437;--muted:#5b6579;--cream:#faf8f3;--terra:#bc4d3a;--gold:#e0a458;--line:#e3ddd0;--violet:#5b3fe0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tajawal,Arial,sans-serif;line-height:1.6;color:var(--ink);font-size:10pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;background:var(--cream);padding:10mm 13mm 9mm;page-break-after:always}
+.page:last-child{page-break-after:auto}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:5mm}
+.brand{direction:ltr;display:flex;align-items:center;gap:7px;font-weight:800;font-size:14pt;color:var(--navy)}
+.brand i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,#6a4cf0,#b13ad6);display:block;position:relative}
+.brand i:after{content:"";position:absolute;left:7px;top:4px;width:7px;height:14px;border:2px solid #fff;border-radius:5px}
+.tag{font-size:7.5pt;font-weight:700;color:var(--terra)}
+h1{font-size:25pt;line-height:1.25;color:var(--navy);font-weight:800}
+h1 em{font-style:normal;color:var(--terra)}
+h2{font-size:15pt;color:var(--navy);font-weight:800;margin-bottom:2mm}
+.lead{font-size:11.5pt;color:var(--muted);margin-top:4mm;max-width:92mm}
+.hero{display:grid;grid-template-columns:1fr 92mm;gap:6mm;align-items:center}
+.phones{position:relative;height:84mm}
+.phone{position:absolute;border:2.2mm solid #111827;border-radius:6mm;overflow:hidden;background:#fff;box-shadow:0 5mm 9mm #1f3a5f33}
+.phone img{display:block;width:100%}
+.p1{left:0;top:9mm;width:26mm;height:54mm;transform:rotate(-5deg)}
+.p2{left:23mm;top:0;width:36mm;height:74mm;z-index:2}
+.p3{left:56mm;top:11mm;width:26mm;height:54mm;transform:rotate(5deg)}
+.cap{position:absolute;bottom:-3mm;left:0;right:0;font-size:7pt;color:var(--muted);text-align:center}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin:5mm 0 4mm}
+.fact{background:#fff;border:1px solid var(--line);border-radius:3mm;padding:2mm 3mm}
+.fact b{display:block;font-size:14pt;color:var(--navy);}
+.fact span{font-size:8.4pt;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:3.5mm;margin-top:3mm}
+.step{background:#fff;border:1px solid var(--line);border-radius:3.5mm;padding:3.5mm;position:relative}
+.step .n{width:7mm;height:7mm;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-size:9pt;display:flex;align-items:center;justify-content:center;margin-bottom:2mm}
+.step h3{font-size:10pt;color:var(--navy);margin-bottom:1mm}
+.step p{font-size:8.8pt;color:var(--muted)}
+.step .im{margin-top:2.5mm;height:21mm;border-radius:2mm;overflow:hidden;background:var(--cream);border:1px solid var(--line)}
+.step .im img{width:100%;display:block}
+.example{margin-top:4mm;background:var(--navy);color:#fff;border-radius:5mm;padding:4mm 5mm;display:grid;grid-template-columns:1fr 29mm 29mm 29mm;gap:5mm;align-items:center}
+.example h2{color:#fff}.example p{color:#cdd6e6;font-size:9pt}
+.example .tag{color:var(--gold)}
+.mini{border:1.6mm solid #0b1220;border-radius:4mm;overflow:hidden;height:40mm;background:#fff;position:relative}
+.mini img{width:100%;display:block}
+.foot{position:absolute;left:13mm;right:13mm;bottom:5mm;display:flex;justify-content:space-between;font-size:7.5pt;color:var(--muted);border-top:1px solid var(--line);padding-top:2.5mm}
+/* page 2 */
+.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin:3mm 0 4mm}
+.val{background:#fff;border:1px solid var(--line);border-radius:3.5mm;padding:3mm 3.5mm}
+.val .ic{width:6.5mm;height:6.5mm;border-radius:2.4mm;background:#f0e8da;display:flex;align-items:center;justify-content:center;font-size:12pt;margin-bottom:2mm}
+.val h3{font-size:9.6pt;color:var(--navy);margin-bottom:1mm}
+.val p{font-size:8.6pt;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-bottom:4mm}
+.box{background:#fff;border:1px solid var(--line);border-radius:4mm;padding:3.5mm;display:grid;grid-template-columns:1fr 34mm;gap:4mm;align-items:center}
+.box p{font-size:8.5pt;color:var(--muted);margin-top:1mm}
+.box img{width:100%;border-radius:2mm;display:block;border:1px solid var(--line)}
+.dark{background:#141720;color:#f1ece2;border:0}
+.dark h2{color:#e9b864}.dark p{color:#c3c0b8}
+.dark .pair{display:flex;gap:1.6mm}
+.dark .pair div{border:1.2mm solid #000;border-radius:2.6mm;overflow:hidden;height:30mm;flex:1}
+.dark .pair img{border:0;border-radius:0;width:100%}
+.menu-ex{background:#fff;border:1px solid var(--line);border-radius:3mm;padding:3mm;margin-top:2.5mm}
+.menu-ex small{font-size:6.8pt;font-weight:700;color:var(--muted)}
+.menu-ex .o{border:1.5px solid var(--navy);border-radius:2mm;padding:1.6mm 2.4mm;margin-top:1.4mm;font-size:8.2pt;font-weight:600;color:var(--navy);display:flex;justify-content:space-between}
+.menu-ex .o span{font-weight:500;color:var(--muted)}
+.list{list-style:none;margin-top:1mm}
+.list li{font-size:9pt;color:var(--muted);padding-right:4.5mm;position:relative;margin-top:1.2mm}
+.list li:before{content:"";position:absolute;right:0;top:1.5mm;width:2mm;height:2mm;border-radius:50%;background:var(--terra)}
+.list b{color:var(--ink)}
+.pilot{background:linear-gradient(120deg,#fff 0,#fff 55%,#f6ecdd 100%);border:1px solid var(--line);border-radius:5mm;padding:4mm 5mm;display:grid;grid-template-columns:1.25fr 1fr;gap:7mm}
+.cta{background:var(--navy);color:#fff;border-radius:4mm;padding:4.5mm}
+.cta h3{font-size:12pt;margin-bottom:1.5mm}.cta p{font-size:8.2pt;color:#cdd6e6}
+.cta .tag{color:var(--gold)}
+.honest{font-size:8pt;color:var(--muted);margin-top:2mm}
+</style></head><body>
+<section class="page">
+ <div class="top"><div class="brand"><i></i>paperclub</div><div class="tag">للكافيهات والمطاعم</div></div>
+ <div class="hero">
+  <div>
+   <div class="tag" style="margin-bottom:3mm">ألعاب للطاولة</div>
+   <h1>خلّ كل طاولة عندها شي تسوّيه <em>غير الجوال.</em></h1>
+   <p class="lead">Paperclub موقع ألعاب يصير باسم كافيهك. الضيف يصوّر رمز QR ويدخل رمز اليوم، ويلعبون مع بعض بالعربي أو بالإنجليزي. ما يحتاجون ينزّلون تطبيق، ولا يفتحون حساب، وأنت ما تشتري أي جهاز.</p>
+  </div>
+  <div class="phones">
+   <div class="phone p1"><img src="entry.png"></div>
+   <div class="phone p2"><img src="menu.png"></div>
+   <div class="phone p3"><img src="result.png"></div>
+   <div class="cap">شاشات حقيقية من المنتج، بهوية كافيه تجريبي</div>
+  </div>
+ </div>
+ <div class="facts">
+  <div class="fact"><b><bdi dir="ltr">٢٤+</bdi></b><span>لعبة للعايلة والربع والألغاز</span></div>
+  <div class="fact"><b>عربي + EN</b><span>واجهة عربية كاملة من اليمين لليسار</span></div>
+  <div class="fact"><b>٠</b><span>تطبيقات تنزّلها أو حسابات تفتحها</span></div>
+  <div class="fact"><b>رمز واحد</b><span>لكل كافيه، على صفحة بهويتك</span></div>
+ </div>
+ <h2>كيف يشتغل</h2>
+ <div class="steps">
+  <div class="step"><div class="n">١</div><h3>صوّروا رمز الطاولة</h3><p>بطاقة مطبوعة على كل طاولة، باسم كافيهك وبلغتين. الضيف يصوّرها بكاميرا جواله.</p><div class="im"><img src="../card.png" style="margin-top:-6mm"></div></div>
+  <div class="step"><div class="n">٢</div><h3>أدخلوا رمز اليوم</h3><p>الموظف يعطيهم رمز من ٦ أرقام يتغيّر كل ٢٤ ساعة. وعلامة NFC ورا الكاونتر تعرضه بلمسة وحدة، بدون لابتوب.</p><div class="im"><img src="entry.png" style="margin-top:-24mm"></div></div>
+  <div class="step"><div class="n">٣</div><h3>اختاروا لعبة</h3><p>قائمة قصيرة بهويتك: ألعاب كل واحد على جواله، وألعاب سريعة بالسوالف، وألعاب ورق إذا وفّرتوا الأقلام.</p><div class="im"><img src="menu.png" style="margin-top:-22mm"></div></div>
+  <div class="step"><div class="n">٤</div><h3>العبوا مع بعض</h3><p>الطاولة كلها تلعب وتضحك وتتناقش. ما فيه مؤقت يقطع عليهم قعدتهم، وقائمتك تطلع داخل الألعاب.</p><div class="im"><img src="vote.png" style="margin-top:-2mm"></div></div>
+ </div>
+ <div class="example">
+  <div><div class="tag">مثال · تصويت الطاولة</div><h2>كل واحد يصوّت من جواله</h2><p>واحد منهم يفتح الطاولة، والباقي ينضمون بتصوير الرمز اللي على شاشته. بعد عدّ تنازلي تنكشف الإجابات مع الأسماء. يناسب «تفضل وش» و«مين الأكثر» و«رأي جريء»، وحتى الاختيار بين صنفين من قائمتك.</p></div>
+  <div class="mini"><img src="lobby.png"></div><div class="mini"><img src="vote.png"></div><div class="mini"><img src="result.png"></div>
+ </div>
+ <div class="foot"><span>Paperclub للكافيهات</span><span>صفحة ١ من ٢</span></div>
+</section>
+
+<section class="page">
+ <div class="top"><div class="brand"><i></i>paperclub</div><div class="tag">وش يستفيد كافيهك</div></div>
+ <h1 style="font-size:19pt;margin-top:-1mm">سبب يخلّيهم يقعدون أكثر، <em>ويرجعون لك.</em></h1>
+ <div class="vals">
+  <div class="val"><div class="ic">⏳</div><h3>يعبّي وقت الانتظار</h3><p>الدقايق اللي قبل ما يوصل الأكل وبعده تصير جزء من الزيارة، بدل ما يمدّون إيدهم للجوال.</p></div>
+  <div class="val"><div class="ic">☕</div><h3>قائمتك داخل الألعاب</h3><p>أطباقك ومشروباتك تطلع في أسئلة المسابقات و«وش تختار» والتحديات، وتقدر الطاولة تصوّت بين أصنافك.</p></div>
+  <div class="val"><div class="ic">🎨</div><h3>هويتك أنت</h3><p>شعارك فوق، وألوان الصفحة تُختار تلقائياً من شعارك، واسمك على كل شاشة. ورمز واحد لكل الكافيه.</p></div>
+  <div class="val"><div class="ic">👨‍👩‍👧</div><h3>يناسب كل الطاولات</h3><p>المستويات تتدرّج من تسخين إلى أعمق، فالعوايل اللي معهم عيال والربع الكبار كلهم يستمتعون.</p></div>
+  <div class="val"><div class="ic">🏪</div><h3>سهل التشغيل</h3><p>شغّل الألعاب وأطفها، ورتّب التصنيفات، وحط عرض اليوم بنفسك. والسلاسل تضبطها مرة وحدة وكل فرع يرثها.</p></div>
+  <div class="val"><div class="ic">📊</div><h3>تشوف وش يستخدمون</h3><p>تقارير لكل فرع تبيّن عدد المسحات والجلسات والألعاب، عشان تحكم من أرقامك أنت.</p></div>
+ </div>
+ <div class="two">
+  <div class="box" style="grid-template-columns:1fr 30mm">
+   <div><div class="tag">قائمتك داخل اللعبة</div><h2>تصويت المنيو</h2><p>المضيف يختار صنفين من قائمتك والطاولة تصوّت وش تطلب. والضيف يتعرّف على قائمتك وهو يلعب.</p>
+    <div class="menu-ex"><small>تصويت المنيو · توضيحي</small><div class="o">شاي كرك</div><div class="o">كيكة التمر</div></div></div>
+   <img src="../card.png" alt="بطاقة الطاولة">
+  </div>
+  <div class="box dark" style="grid-template-columns:1fr">
+   <div><div class="tag" style="color:#e9b864">الطاولة الطويلة</div><h2>لغز على جوال كل واحد</h2><p>«آخر طلب» لغز مدته ٤٠ دقيقة، يناسب من ٣ إلى ٦ من الربع. كل لاعب يصوّر رمزه الخاص وتطلع له بطاقته السرية، والأدلة توصل على جوال الكل، فما أحد يحتاج يمرّر جواله. باللغة الإنجليزية حالياً.</p></div>
+   <div class="pair"><div><img src="../lo-code.png"></div><div><img src="../lo-clues.png"></div></div>
+  </div>
+ </div>
+ <div class="two" style="margin-bottom:3mm">
+  <div><h2>آمن وبسيط</h2><ul class="list">
+   <li><b>بدون حسابات ولا بيانات شخصية</b> للضيوف. اللعب مجهول.</li>
+   <li><b>رمز اليوم</b> يحصر اللعب بالناس اللي فعلاً في الكافيه، ويتغيّر تلقائياً.</li>
+   <li><b>دخول الفريق بخطوة تحقق ثانية</b>، وأدوار (مالك ومدير وموظف) محصورة بفرعه.</li></ul></div>
+  <div><h2>وش عليك</h2><ul class="list">
+   <li>ترسل لنا الشعار والاسم وأصناف قائمتك (اختياري).</li>
+   <li>تطبع بطاقة الطاولة اللي نجهزها لك (A5 أو A4).</li>
+   <li>تشارك رمز اليوم، أو تخلي علامة NFC ورا الكاونتر. بدون أجهزة ولا تركيب.</li></ul></div>
+ </div>
+ <div class="pilot" style="grid-template-columns:1.25fr 1fr">
+  <div><div class="tag">وين وصلنا</div><h2>نبدأ بتجربة</h2>
+   <p style="font-size:8.8pt;color:var(--muted)">Paperclub جديد، ونفضّل نثبت قيمته في كافيهك بدل ما نعطيك وعود. في التجربة تشوف لكل لعبة: كم لعبة انفتحت، وكم جولة انلعبت، وكم وحدة تركوها قبل نهاية الجولة الأولى. هذي أعداد ألعاب مو أشخاص، وما نحفظ أسماء ولا نقاط.</p>
+   <p class="honest">الأسعار نتفق عليها وجهاً لوجه. النصوص العربية قيد المراجعة من متحدثين أصليين. وما قسنا بعد أثر الألعاب على المبيعات أو مدة الجلسة، فما نعد بأي أرقام.</p></div>
+  <div class="cta"><div class="tag">في اجتماعنا</div><h3>عرض سريع خلال دقيقتين</h3><p>نصوّر الرمز وندخل رمز اليوم ونلعب جولة وحدة وقائمتك داخلها، على جوالك. جب لنا الشعار وكم صنف مفضّل، ونوريك كافيهك.</p></div>
+ </div>
+ <div class="foot"><span>Paperclub للكافيهات</span><span>صفحة ٢ من ٢</span></div>
+</section>
+</body></html>
