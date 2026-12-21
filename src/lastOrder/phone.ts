@@ -1,6 +1,6 @@
 import{characters,type CharacterId,type Clue}from'./case';
 import{variants}from'./variants';
-import{cardFor,cluesFor,type Card}from'./engine';
+import{cardFor,cluesFor,variantById,whisperLead,type Card}from'./engine';
 /**
  * Own-phone play. The shared phone shows a QR code. Scanning it opens this game on the player's own phone.
  * A code carries only ids (story, character, round). All the words are already inside the app, and nothing goes to a server.
@@ -32,10 +32,10 @@ export const dropCard=(s:PhoneState):PhoneState=>({variant:s.variant,character:n
 export type PhoneView={card:Card|null,notes:{round:2|3,text:string}[],clues:{round:1|2|3,clues:Clue[],fresh:boolean}[]};
 /** Everything one phone may show: the player's own card, their own notes up to this round, and the public clues up to this round. Never anyone else's secrets. */
 export function phoneView(s:PhoneState):PhoneView{
- const v=variants.find(x=>x.id===s.variant);if(!v)throw new Error('Unknown story');
+ const v=variants.some(x=>x.id===s.variant)?variantById(s.variant):null;if(!v)throw new Error('Unknown story');
  const notes:PhoneView['notes']=[];
- if(s.character){if(s.round>=2&&v.whisper2.to===s.character)notes.push({round:2,text:'This note is only for you. You can share it, or keep it secret. '+v.whisper2.text});
-  if(s.round>=3&&v.whisper3.to===s.character)notes.push({round:3,text:'This note is only for you. You can share it, or keep it secret. '+v.whisper3.text})}
+ if(s.character){if(s.round>=2&&v.whisper2.to===s.character)notes.push({round:2,text:whisperLead(s.character)+v.whisper2.text});
+  if(s.round>=3&&v.whisper3.to===s.character)notes.push({round:3,text:whisperLead(s.character)+v.whisper3.text})}
  const clues=([1,2,3] as const).filter(r=>r<=s.round).map(r=>({round:r,clues:cluesFor(v,r),fresh:r===s.round}));
  return{card:s.character?cardFor(v,s.character):null,notes,clues};
 }
