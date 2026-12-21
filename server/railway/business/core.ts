@@ -2,6 +2,8 @@ import {createHash,createHmac,randomBytes,timingSafeEqual,createCipheriv,createD
 import type {VenueBrand} from '../../../src/business/types';
 import {games} from '../../../src/engine';
 import {CAFE_DEFAULT_GAMES} from '../../../src/business/cafePicks';
+import {MENU_KINDS,startsWithLongGames,venueTypeOf,type MenuKind,type VenueType} from '../../../src/business/venueType';
+export {venueTypeOf};
 export class BusinessError extends Error {constructor(public status:number,public code:string){super(code)}}
 export const fail=(status:number,code:string):never=>{throw new BusinessError(status,code)};
 export const hash=(s:string)=>createHash('sha256').update(s).digest('hex');
@@ -10,7 +12,7 @@ export const identifier=(v:unknown)=>typeof v==='string'&&/^[a-zA-Z0-9_-]{1,100}
 export function text(v:unknown,max=80){if(typeof v!=='string')return fail(400,'invalid_field');const s=v.normalize('NFC').trim();if(!s||s.length>max||/[\u0000-\u001f\u007f]/.test(s))return fail(400,'invalid_field');return s}
 export const email=(v:unknown)=>{const s=text(v,254).toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s))return fail(400,'invalid_email');return s};
 export const iso=(value:Date|string)=>new Date(value).toISOString();
-export const blankBrand=(name:string):VenueBrand=>({displayName:name,welcomeEn:'Make room for a little play.',welcomeAr:'حيّاكم، خلّونا نلعب مع بعض.',primary:'#24365b',background:'#faf9f6',logoId:null,games:[...CAFE_DEFAULT_GAMES,'lastorder','lostspring'],paper:false});
+export const blankBrand=(name:string,type:VenueType='cafe'):VenueBrand=>({displayName:name,welcomeEn:'Make room for a little play.',welcomeAr:'حيّاكم، خلّونا نلعب مع بعض.',primary:'#24365b',background:'#faf9f6',logoId:null,games:[...CAFE_DEFAULT_GAMES,...(startsWithLongGames(type)?['lastorder','lostspring']:[])],paper:false});
 function luminance(hex:string){const rgb=hex.slice(1).match(/../g)!.map(n=>parseInt(n,16)/255).map(n=>n<=.04045?n/12.92:((n+.055)/1.055)**2.4);return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]}
 
 function rgbToHsl(r:number,g:number,b:number){r/=255;g/=255;b/=255;const max=Math.max(r,g,b),min=Math.min(r,g,b),l=(max+min)/2;let h=0,sat=0;if(max!==min){const d=max-min;sat=l>.5?d/(2-max-min):d/(max+min);h=max===r?((g-b)/d+(g<b?6:0)):max===g?(b-r)/d+2:(r-g)/d+4;h*=60}return[h,sat,l]}
@@ -33,8 +35,8 @@ export function paletteFromPixels(rgba:ArrayLike<number>):{primary:string,backgr
  for(let i=0;i<40&&!contrastOk(primary,background);i++){lightness=Math.max(.08,lightness-.02);primary=hslToHex(hue,sat,lightness)}
  return contrastOk(primary,background)?{primary,background}:{primary:'#24365b',background:'#faf9f6'};
 }
-export type MenuItem={kind:'drink'|'food'|'dessert',en:string,ar:string};
-function menuOf(v:any):MenuItem[]{if(v===undefined||v===null)return[];if(!Array.isArray(v)||v.length>60)return fail(400,'invalid_menu');const seen=new Set<string>();return v.map((x:any)=>{if(!x||typeof x!=='object'||!['drink','food','dessert'].includes(x.kind))return fail(400,'invalid_menu');const en=typeof x.en==='string'&&x.en.trim()?text(x.en,40):'',ar=typeof x.ar==='string'&&x.ar.trim()?text(x.ar,40):'';if(!en&&!ar)return fail(400,'invalid_menu');return{kind:x.kind,en,ar} as MenuItem}).filter(x=>{const k=x.kind+'|'+x.en.toLowerCase()+'|'+x.ar;if(seen.has(k))return false;seen.add(k);return true})}
+export type MenuItem={kind:MenuKind,en:string,ar:string};
+function menuOf(v:any):MenuItem[]{if(v===undefined||v===null)return[];if(!Array.isArray(v)||v.length>60)return fail(400,'invalid_menu');const seen=new Set<string>();return v.map((x:any)=>{if(!x||typeof x!=='object'||!(MENU_KINDS as readonly string[]).includes(x.kind))return fail(400,'invalid_menu');const en=typeof x.en==='string'&&x.en.trim()?text(x.en,40):'',ar=typeof x.ar==='string'&&x.ar.trim()?text(x.ar,40):'';if(!en&&!ar)return fail(400,'invalid_menu');return{kind:x.kind,en,ar} as MenuItem}).filter(x=>{const k=x.kind+'|'+x.en.toLowerCase()+'|'+x.ar;if(seen.has(k))return false;seen.add(k);return true})}
 export const INHERITABLE=['primary','background','logoId','welcomeEn','welcomeAr','games','featured','categories','promo'] as const;
 export type Inherit=Partial<Record<typeof INHERITABLE[number],boolean>>;
 export function inheritFlags(v:unknown):Inherit{if(v===undefined||v===null)return{};if(typeof v!=='object'||Array.isArray(v))return fail(400,'invalid_inherit');const out:Inherit={};for(const[k,flag]of Object.entries(v as Record<string,unknown>)){if(!(INHERITABLE as readonly string[]).includes(k)||typeof flag!=='boolean')return fail(400,'invalid_inherit');if(flag)(out as any)[k]=true}return out}

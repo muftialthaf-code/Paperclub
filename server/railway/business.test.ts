@@ -29,6 +29,15 @@ test('PostgreSQL business acceptance: real MFA, isolation, approvals, exact code
   await ok(await req('/api/business/businesses/'+bizA,'PATCH',{status:'active',name:'Cafe A Updated',contactEmail:'contact@example.test'},owner));assert.equal((await ok(await req('/api/business/businesses/'+bizA,'GET',undefined,a))).business.contactEmail,'contact@example.test');
   const created=await ok(await req('/api/business/owner/businesses','POST',{name:'Cafe B',email:'bob@example.test'},owner),201),bizB=created.id;
   const invitationToken=new URL(created.invitation.url).hash.slice(1);
+  // Venue type: defaults to café, can be set at creation, drives the starting games and is validated on change.
+  assert.equal((await ok(await req('/api/business/businesses/'+bizA,'GET',undefined,owner))).business.venueType,'cafe');
+  const salon=await ok(await req('/api/business/owner/businesses','POST',{name:'Barber C',email:'cut@example.test',venueType:'salon'},owner),201);
+  assert.equal((await ok(await req('/api/business/businesses/'+salon.id,'GET',undefined,owner))).business.venueType,'salon');
+  const salonLoc=await ok(await req('/api/business/businesses/'+salon.id+'/locations','POST',{name:'Olaya',slug:'barber-c-olaya'},owner),201);
+  const salonGames=(await ok(await req('/api/business/businesses/'+salon.id,'GET',undefined,owner))).locations.find((x:any)=>x.id===salonLoc.id).draft.games as string[];
+  assert.ok(salonGames.length>5&&!salonGames.includes('lastorder')&&!salonGames.includes('lostspring'),'a salon starts without the long games');
+  assert.equal((await req('/api/business/businesses/'+salon.id,'PATCH',{venueType:'spa'},owner)).status,400);
+  await ok(await req('/api/business/businesses/'+salon.id,'PATCH',{venueType:'restaurant'},owner));assert.equal((await ok(await req('/api/business/businesses/'+salon.id,'GET',undefined,owner))).business.venueType,'restaurant');
   assert.equal((await req('/api/business/invitations/accept','POST',{token:invitationToken},a)).status,404);
   await ok(await req('/api/business/invitations/accept','POST',{token:invitationToken},b));
   assert.equal((await req('/api/business/invitations/accept','POST',{token:invitationToken},b)).status,404);
@@ -83,7 +92,7 @@ test('PostgreSQL business acceptance: real MFA, isolation, approvals, exact code
   assert.equal((await req('/api/business/businesses/'+bizA,'PATCH',{status:'active'},owner,{origin:'http://evil.test'})).status,403);
   await pool.query('DELETE FROM business_admin_stepup');assert.equal((await req('/api/auth/two-factor/disable','POST',{password:'business-test-password'},owner)).status,403);
   await ok(await req('/api/business/owner/unlock','POST',{code:enabled.backupCodes[0],recovery:true},owner));assert.equal((await req('/api/business/owner/businesses','GET',undefined,owner)).status,200);
-  await pool.query("INSERT INTO venue_rate_limits(key,window_at,attempts) VALUES ('expired-fixture',NOW()-INTERVAL '2 days',1)");await maintain(pool);assert.equal((await pool.query("SELECT 1 FROM venue_rate_limits WHERE key='expired-fixture'")).rowCount,0);assert.equal((await pool.query('SELECT COUNT(*)::int AS n FROM businesses')).rows[0].n,2);
+  await pool.query("INSERT INTO venue_rate_limits(key,window_at,attempts) VALUES ('expired-fixture',NOW()-INTERVAL '2 days',1)");await maintain(pool);assert.equal((await pool.query("SELECT 1 FROM venue_rate_limits WHERE key='expired-fixture'")).rowCount,0);assert.equal((await pool.query('SELECT COUNT(*)::int AS n FROM businesses')).rows[0].n,3);
 
  }finally{await pool.end();await master.query('DROP SCHEMA '+schema+' CASCADE');await master.end()}
 });

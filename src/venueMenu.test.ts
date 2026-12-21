@@ -32,3 +32,12 @@ test('menu items reach the real prompt generators and the drawing deck',()=>{
  const adult=createSpeedRound(undefined,'Hard');assert.ok(!adult.items.some(w=>menuDrawingWords().includes(w)),'adult scenes stay as written');
  clearVenueMenu();const plain=createSpeedRound(undefined,'Medium');assert.equal(plain.items.length,16);
 });
+test('a salon menu (services and products) never produces food wording',()=>{
+ const salon=[{kind:'service' as const,en:'Skin fade',ar:'سكن فيد'},{kind:'service' as const,en:'Hot towel shave',ar:'حلاقة بالمنشفة'},{kind:'product' as const,en:'Beard oil',ar:'زيت اللحية'}];
+ setVenueMenu(salon);
+ try{for(const locale of['en','ar-SA']as const){setLocale(locale);
+  for(let i=0;i<40;i++){for(const game of['np-topics','np-convince','np-yesno','np-association','np-rapid','np-countdown']){const p=menuSpoken(game,'Medium',[],()=>i/40*0.29);if(p)assert.ok(!/breakfast|every table|الفطور|سفرة/.test(p.text),p.text)}}
+  const pair=menuPair([],()=>0.1)!;assert.ok(pair.a&&pair.b);assert.ok(!/Eat|Drink|تاكل|تشرب/.test(pair.a+pair.b),pair.a);
+  assert.equal(menuChallenge('five','Easy',[],()=>0),null,'no ingredients question for services');
+ }}finally{clearVenueMenu();setLocale('en')}
+});
