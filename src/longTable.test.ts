@@ -20,7 +20,7 @@ test('random quick play never returns a long game, in any collection',()=>{
 });
 test('The Last Order is not a café quick pick',()=>{assert.ok(!CAFE_PICKS.includes('lastorder'))});
 test('the new card and game copy have Arabic strings',()=>{
- setLocale('ar-SA');try{for(const s of['The Long Table','New','English only for now','One phone · No levels','The Last Order','A new story every time','The Lost Spring','Cross the desert as one team.','Cross the desert as one team. Share out water and food, take risks together and find the hidden spring.','Longer games for friends. One phone. About 30 to 45 minutes.'])assert.notEqual(tx(s),s,s)}finally{setLocale('en')}
+ setLocale('ar-SA');try{for(const s of['The Long Table','New','One phone · No levels','The Last Order','A new story every time','The Lost Spring','Cross the desert as one team.','Cross the desert as one team. Share out water and food, take risks together and find the hidden spring.','Longer games for friends. One phone. About 30 to 45 minutes.'])assert.notEqual(tx(s),s,s)}finally{setLocale('en')}
 });
 test('The Lost Spring is registered in the Long Table collection with its agreed details',()=>{
  const g=games.find(x=>x.id==='lostspring')!;assert.ok(g);

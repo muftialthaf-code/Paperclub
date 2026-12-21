@@ -366,9 +366,9 @@
         "Hard": "10 stories (the game has no levels)"
       },
       "arabic": {
-        "Easy": "English only for now (10 stories, English)",
-        "Medium": "English only for now (10 stories, English)",
-        "Hard": "English only for now (10 stories, English)"
+        "Easy": "10 stories, written separately in Najdi Arabic (the game has no levels)",
+        "Medium": "10 stories, written separately in Najdi Arabic (the game has no levels)",
+        "Hard": "10 stories, written separately in Najdi Arabic (the game has no levels)"
       }
     },
     {
@@ -379,9 +379,9 @@
         "Hard": "16 events (14 drawn at random, plus the start and the end), 16 campfire questions, 6 roles (the game has no levels)"
       },
       "arabic": {
-        "Easy": "English only for now (16 events, English)",
-        "Medium": "English only for now (16 events, English)",
-        "Hard": "English only for now (16 events, English)"
+        "Easy": "16 events, 16 campfire questions and 6 roles, written separately in Najdi Arabic (the game has no levels)",
+        "Medium": "16 events, 16 campfire questions and 6 roles, written separately in Najdi Arabic (the game has no levels)",
+        "Hard": "16 events, 16 campfire questions and 6 roles, written separately in Najdi Arabic (the game has no levels)"
       }
     }
   ],

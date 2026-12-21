@@ -1,3 +1,5 @@
+import{localized}from'../lastOrder/localized';
+import{arRoles,arEvents,arCampfire,arEndings,AR_SUPPLY,AR_TURNED}from'./ar';
 /**
  * The Lost Spring: a team game for 3 to 6 friends. Everyone is on the same side.
  * The village well is dry. The team crosses the desert to find a hidden spring.
@@ -6,7 +8,7 @@
  */
 export type RoleId = 'guide' | 'medic' | 'scout' | 'cook' | 'trader' | 'fixer';
 export type Role = { id: RoleId; name: string; skill: string };
-export const roles: Record<RoleId, Role> = {
+const enRoles: Record<RoleId, Role> = {
   guide: { id: 'guide', name: 'The Guide', skill: 'Knows the paths, the stars and the weather.' },
   medic: { id: 'medic', name: 'The Medic', skill: 'Helps people who are hurt or sick.' },
   scout: { id: 'scout', name: 'The Scout', skill: 'Sees danger early and finds things.' },
@@ -14,11 +16,11 @@ export const roles: Record<RoleId, Role> = {
   trader: { id: 'trader', name: 'The Trader', skill: 'Talks to people and makes good deals.' },
   fixer: { id: 'fixer', name: 'The Fixer', skill: 'Repairs things and builds what is needed.' }
 };
-export const roleIds = Object.keys(roles) as RoleId[];
+export const roleIds = Object.keys(enRoles) as RoleId[];
 
 export type Supply = 'water' | 'food' | 'hope';
 export const SUPPLIES: Supply[] = ['water', 'food', 'hope'];
-export const SUPPLY_LABEL: Record<Supply, string> = { water: 'Water', food: 'Food', hope: 'Hope' };
+const enSupplyLabel: Record<Supply, string> = { water: 'Water', food: 'Food', hope: 'Hope' };
 export type Delta = Record<Supply, number>;
 export const d = (water: number, food: number, hope: number): Delta => ({ water, food, hope });
 export type Outcome = { text: string; delta: Delta };
@@ -41,7 +43,7 @@ const safe = (label: string, text: string, delta: Delta): Option => ({ label, ch
 const risk = (label: string, chance: number, skill: RoleId, good: Outcome, bad: Outcome): Option => ({ label, chance, skill, good, bad });
 const o = (text: string, delta: Delta): Outcome => ({ text, delta });
 
-export const openingEvent: GameEvent = {
+const enOpening: GameEvent = {
   id: 'start', title: 'Setting out', lead: 'trader',
   story: 'The village well has dried up. Your team will cross the desert to find the hidden spring. The camels are ready. What do you load first?',
   options: [
@@ -50,7 +52,7 @@ export const openingEvent: GameEvent = {
     safe('Say goodbye to the village', 'The people sing for you and give you small gifts. You leave full of hope.', d(0, 0, 2))
   ]
 };
-export const finalEvent: GameEvent = {
+const enFinal: GameEvent = {
   id: 'spring', title: 'The last dune', lead: 'guide',
   story: 'The hidden spring must be just behind the last dune. Everyone is tired. The sun is going down.',
   options: [
@@ -60,7 +62,7 @@ export const finalEvent: GameEvent = {
   ]
 };
 
-export const events: GameEvent[] = [
+const enEvents: GameEvent[] = [
   {
     id: 'storm', title: 'The sandstorm', lead: 'guide',
     story: 'A huge wall of sand is rolling toward you. You only have a few minutes.',
@@ -189,7 +191,7 @@ export const events: GameEvent[] = [
   }
 ];
 
-export const campfirePrompts: string[] = [
+const enCampfire: string[] = [
   'What is the best meal you have ever eaten?',
   'What is your favorite place that you have ever been to?',
   'What were you afraid of when you were a child?',
@@ -209,14 +211,25 @@ export const campfirePrompts: string[] = [
 ];
 
 export type EndingId = 'hero' | 'well' | 'close' | 'turned';
-export const endings: Record<EndingId, { title: string; text: string }> = {
+const enEndings: Record<EndingId, { title: string; text: string }> = {
   hero: { title: 'You are heroes!', text: 'You reach the spring with water, food and a happy team. The whole village comes to welcome you. People will tell this story for years.' },
   well: { title: 'You found the spring!', text: 'The team is tired, but you did it. You fill the bags with cold, clean water and head home. The village will have water again.' },
   close: { title: 'You just made it', text: 'You barely reach the spring. Your bags are almost empty. But the water is there, and the village will be saved.' },
   turned: { title: 'You turn back', text: 'The team has run out of something important. It is not safe to go on. You go home to rest, and promise to try again with a better plan.' }
 };
-export const TURNED_TEXT: Record<Supply, string> = {
+const enTurned: Record<Supply, string> = {
   water: 'You ran out of water.',
   food: 'You ran out of food.',
   hope: 'The team lost all hope.'
 };
+
+// Arabic is a separate script of the same game: same stops, same chances and same numbers, with the words rewritten for the table.
+const arEvent=(e:GameEvent):GameEvent=>{const a=arEvents[e.id];if(!a)return e;return{...e,title:a.title,story:a.story,options:e.options.map((o,i)=>({...o,label:a.o[i][0],good:{...o.good,text:a.o[i][1]},bad:o.bad?{...o.bad,text:a.o[i][2]||o.bad.text}:undefined}))as Option[]}};
+export const roles=localized(enRoles,Object.fromEntries(roleIds.map(r=>[r,{...enRoles[r],...arRoles[r]}]))as Record<RoleId,Role>);
+export const SUPPLY_LABEL=localized(enSupplyLabel,AR_SUPPLY);
+export const openingEvent=localized(enOpening,arEvent(enOpening));
+export const finalEvent=localized(enFinal,arEvent(enFinal));
+export const events=localized(enEvents,enEvents.map(arEvent));
+export const campfirePrompts=localized(enCampfire,arCampfire);
+export const endings=localized(enEndings,arEndings);
+export const TURNED_TEXT=localized(enTurned,AR_TURNED);
