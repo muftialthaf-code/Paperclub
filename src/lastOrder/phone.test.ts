@@ -1,6 +1,6 @@
 import test from'node:test';import assert from'node:assert/strict';
 import{characters,type CharacterId}from'./case';import{variants}from'./variants';import{cluesFor}from'./engine';
-import{cardHash,roundHash,parseHash,merge,phoneView,phoneUrl,type PhoneState}from'./phone';
+import{cardHash,roundHash,parseHash,merge,phoneView,phoneUrl,replacesCard,dropCard,type PhoneState}from'./phone';
 const ids=Object.keys(characters) as CharacterId[];
 test('every card and round code can be read back, and bad codes are refused',()=>{
  for(const v of variants){for(const c of ids)assert.deepEqual(parseHash(cardHash(v.id,c)),{kind:'card',variant:v.id,character:c});for(const r of[2,3] as const)assert.deepEqual(parseHash(roundHash(v.id,r)),{kind:'round',variant:v.id,round:r})}
@@ -29,4 +29,23 @@ test('a phone never shows another player’s secret, or a note for someone else,
   assert.ok(view.notes.length<=2);
  }
  assert.equal(phoneView({variant:variants[0].id,character:null,round:3}).card,null);assert.deepEqual(phoneView({variant:variants[0].id,character:null,round:3}).notes,[]);
+});
+
+test('a card code can carry a seat number, and only a card code',()=>{
+ const v=variants[0].id;
+ assert.deepEqual(parseHash(cardHash(v,'maha',3)),{kind:'card',variant:v,character:'maha',seat:3});
+ for(const bad of['#c='+v+'.maha.0','#c='+v+'.maha.7','#c='+v+'.maha.x','#r='+v+'.2.1'])assert.equal(parseHash(bad),null,bad);
+ assert.ok(phoneUrl('https://paperclub.example',cardHash(variants[0].id,'maha',6)).length<84);
+ assert.deepEqual(merge(null,{kind:'card',variant:v,character:'maha',seat:2}),{variant:v,character:'maha',round:1,seat:2});
+ assert.deepEqual(merge(null,{kind:'card',variant:v,character:'maha'}),{variant:v,character:'maha',round:1},'no seat, no seat key');
+});
+test('a different card never replaces the one on the phone without asking, and a wrong card can be dropped',()=>{
+ const v=variants[0].id;const mine:PhoneState={variant:v,character:'maha',round:2,seat:1};
+ assert.equal(replacesCard(mine,{kind:'card',variant:v,character:'noura',seat:2}),true);
+ assert.equal(replacesCard(mine,{kind:'card',variant:v,character:'maha',seat:1}),false,'the same card again is fine');
+ assert.equal(replacesCard(mine,{kind:'round',variant:v,round:3}),false);
+ assert.equal(replacesCard(null,{kind:'card',variant:v,character:'maha'}),false);
+ assert.equal(replacesCard(mine,{kind:'card',variant:variants[1].id,character:'noura'}),false,'a new story starts fresh');
+ assert.deepEqual(dropCard(mine),{variant:v,character:null,round:2},'dropping the card keeps the round and the clues');
+ assert.equal(phoneView(dropCard(mine)).card,null);
 });
