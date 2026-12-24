@@ -25,7 +25,7 @@ export const uiTemplates:Record<string,string>={
 'Round letter {0}':'حرف الجولة {0}', 'Round {0}{1} · {2}':'الجولة {0}{1} · {2}',
 'Saved profile for player {0}':'الملف المحفوظ للاعب {0}', 'The answer has {0} letters. Category: {1}.':'الإجابة {0} حروف. الفئة: {1}.',
 'Up to {0} min':'لين {0} دقيقة', '{0} category points':'نقاط {0} بالفئة',
-'{0} locks opened':'{0} أقفال انفتحت', '{0} players':'{0} لاعبين', '{0} sank the fleet!':'{0} أغرق الأسطول!',
+'{0} locks opened':'{0} أقفال انفتحت', '{0} players':'{0} لاعبين', '{0} used the sonar: name a row or column, and hear how many ship squares it holds.':'السونار عند {0}: سمّ صف أو عمود، والخصم يقول كم مربع سفينة فيه.', '{0} sank the fleet!':'{0} أغرق الأسطول!',
 '{0} seconds':'{0} ثواني', '{0} turns completed':'{0} أدوار اكتملت',
 '{0}: Hit! Mark both paper grids.':'{0}: إصابة! سجّلوا على الشبكتين.',
 '{0}: Miss. Mark both paper grids.':'{0}: ما أصبت. سجّلوا على الشبكتين.',

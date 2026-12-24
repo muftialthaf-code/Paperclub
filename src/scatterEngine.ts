@@ -154,8 +154,8 @@ material|A chemical element|aluminium,boron,carbon,dysprosium,erbium,fluorine,go
 process|A natural process|adaptation,biodegradation,condensation,decay,erosion,freezing,germination,hibernation,infiltration,metamorphosis,nitrification,osmosis,photosynthesis,respiration,sedimentation,transpiration,weathering
 `);
 export type ScatterConfig={players:string[],teams:boolean,difficulty:string,count:10|12,duration:number,houseRule:boolean,sound:boolean};
-export const scatterDefaults:ScatterConfig={players:['Player 1','Player 2'],teams:false,difficulty:'Easy',count:10,duration:120,houseRule:false,sound:false};
-export type ScatterState={config:ScatterConfig,round:number,letter:string,categories:string[],lettersLeft:string[],categoryHistory:string[],combinations:string[],phase:'play'|'compare'|'finished',milliseconds:number,deadline:number|null,points:number[][],base:number[],reviewed:boolean[],cursor:number};
+export const scatterDefaults:ScatterConfig={players:['Player 1','Player 2'],teams:false,difficulty:'Easy',count:10,duration:120,houseRule:true,sound:false};
+export type ScatterState={config:ScatterConfig,round:number,letter:string,categories:string[],lettersLeft:string[],categoryHistory:string[],combinations:string[],phase:'play'|'compare'|'finished',milliseconds:number,deadline:number|null,points:number[][],base:number[],reviewed:boolean[],cursor:number,/** Index of the category worth double. Missing in sessions saved before it existed. */golden?:number};
 const shuffle=<T,>(a:T[])=>{const r=[...a];for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r};
 export function eligibleCategories(difficulty:string,letter:string){if(isArabic())return arabicEligible(difficulty,letter);return scatterCategories.filter(c=>!c.id.startsWith('ar-')&&(difficulty==='Easy'?c.level===0:difficulty==='Hard'?c.level>=1:c.level<=1)&&c.examples.some(w=>w[0].toUpperCase()===letter))}
 function selectCategories(difficulty:string,letter:string,count:number,history:string[]=[]){
@@ -187,9 +187,9 @@ export function createScatterRound(config:ScatterConfig,previous?:ScatterState):
  if(!letter)throw Error('No playable letters for these settings');
  letters.splice(letters.indexOf(letter),1);
  let categories:ScatterCategory[]=[];let signature='';for(let i=0;i<100;i++){categories=selectCategories(config.difficulty,letter,config.count,previous?.categoryHistory);signature=categories.map(c=>c.id).sort().join(',');if(!previous?.combinations.includes(signature))break}
- return {config,round:(previous?.round||0)+1,letter,categories:categories.map(c=>c.id),lettersLeft:letters,categoryHistory:[...(previous?.categoryHistory||[]),...categories.map(c=>c.id)],combinations:[...(previous?.combinations||[]),signature],phase:'play',milliseconds:config.duration*1000,deadline:null,points:categories.map(()=>config.players.map(()=>0)),base:previous?scatterScores(previous):config.players.map(()=>0),reviewed:categories.map(()=>false),cursor:0};
+ return {config,round:(previous?.round||0)+1,letter,categories:categories.map(c=>c.id),lettersLeft:letters,categoryHistory:[...(previous?.categoryHistory||[]),...categories.map(c=>c.id)],combinations:[...(previous?.combinations||[]),signature],phase:'play',milliseconds:config.duration*1000,deadline:null,points:categories.map(()=>config.players.map(()=>0)),base:previous?scatterScores(previous):config.players.map(()=>0),reviewed:categories.map(()=>false),cursor:0,golden:Math.floor(Math.random()*categories.length)};
 }
-export const scatterScores=(s:ScatterState)=>s.base.map((b,p)=>b+s.points.reduce((sum,row)=>sum+row[p],0));
+export const scatterScores=(s:ScatterState)=>s.base.map((b,p)=>b+s.points.reduce((sum,row,c)=>sum+row[p]*(c===s.golden?2:1),0));
 export function awardScatter(s:ScatterState,player:number,delta:number):ScatterState{return {...s,points:s.points.map((row,c)=>c===s.cursor?row.map((n,p)=>p===player?Math.max(0,Math.min(s.config.houseRule?2:1,n+delta)):n):row)}}
 export function stopScatter(s:ScatterState,now=Date.now()):ScatterState{return {...s,phase:'compare',milliseconds:s.deadline?Math.max(0,s.deadline-now):s.milliseconds,deadline:null}}
 export function scatterTime(s:ScatterState,now=Date.now()){return s.deadline?Math.max(0,s.deadline-now):s.milliseconds}

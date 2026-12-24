@@ -66,7 +66,7 @@ export const battleConfig=(difficulty:string):BattleConfig=>difficulty==='Hard'?
 export const battleTarget=(config:BattleConfig)=>config.ships.reduce((a,b)=>a+b,0);
 export function battleRules(config:BattleConfig):string[]{
  const end=String.fromCharCode(64+config.size);
- return [`Each player draws two ${config.size}×${config.size} grids, labelled A–${end} and 1–${config.size}.`,`Secretly place ships of lengths ${config.ships.join(', ')} in straight lines. No overlaps. One grid holds your fleet; the other tracks shots.`,`Alternate calling coordinates. The opponent reports hit or miss. Record the result on both paper grids.`,`The first player to hit all ${battleTarget(config)} enemy ship squares wins. Announce when each ship is sunk.`];
+ return [`Each player draws two ${config.size}×${config.size} grids, labelled A–${end} and 1–${config.size}.`,`Secretly place ships of lengths ${config.ships.join(', ')} in straight lines. No overlaps. One grid holds your fleet; the other tracks shots.`,`Alternate calling coordinates. The opponent reports hit or miss. Record the result on both paper grids.`,`Once per game, use your sonar instead of firing. Name a row or column and your opponent says how many ship squares it holds.`,`The first player to hit all ${battleTarget(config)} enemy ship squares wins. Announce when each ship is sunk.`];
 }
 export function adultAdventure():Puzzle[]{
  const x=choose([12,14,17,19,23,26,29]),offset=choose([5,7,9,11]);

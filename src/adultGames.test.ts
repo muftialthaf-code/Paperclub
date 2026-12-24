@@ -30,7 +30,7 @@ test('adult story turns preserve continuity while adding constraints and nuanced
  assert(storyTurn(settings,settings.players.length*3-1).text.includes('dilemma'));
  assert(!generate('story',{...defaults,difficulty:'Easy'}).instruction.includes('Adults:'));
 });
-test('Battleship uses a larger adult board and fleet',()=>{
+test('Fleet & Seek uses a larger adult board and fleet',()=>{
  assert.deepEqual(battleConfig('Easy'),{size:5,ships:[2,3,4]});
  assert.deepEqual(battleConfig('Medium'),{size:7,ships:[2,3,4]});
  assert.deepEqual(battleConfig('Hard'),{size:9,ships:[2,3,4,5]});

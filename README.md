@@ -35,15 +35,15 @@ QA: production build, generator tests and simulated-DOM journeys. Visual browser
 ## Difficulty audiences
 Easy and Medium are for children. Hard is for adults and does not use the child-age setting. Adult prompts remain family friendly.
 
-Speed Drawing keeps its sixteen cards and direct start; a compact selector changes the content pool. Secret Code Hard keeps A1–Z26 numbers with adult sentences. Drawing and deduction use complex scenes and abstract concepts; storytelling adds narrative constraints; quick thinking uses adult knowledge categories. Battleship uses 5×5 / 7×7 / 9×9 grids (adult fleet lengths 2, 3, 4, 5). Escape Room uses four child puzzles on Easy, five on Medium, and six validated adult puzzles on Hard.
+Speed Drawing keeps its sixteen cards and direct start; a compact selector changes the content pool. Secret Code Hard keeps A1–Z26 numbers with adult sentences. Drawing and deduction use complex scenes and abstract concepts; storytelling adds narrative constraints; quick thinking uses adult knowledge categories. Fleet & Seek uses 5×5 / 7×7 / 9×9 grids (adult fleet lengths 2, 3, 4, 5). Escape Room uses four child puzzles on Easy, five on Medium, and six validated adult puzzles on Hard.
 
 Older saved paper grids and escape adventures keep their original board/puzzles. Their Hard game screen offers a new adult game. Other saved Hard content updates, preserving names and scores; existing stories keep their written opening.
-`node tests/adult-games.mjs` exercises adult mode in all eight games, including the complete adult Battleship and Escape Room flows.
+`node tests/adult-games.mjs` exercises adult mode in all eight games, including the complete adult Fleet & Seek and Escape Room flows.
 
-## Scattergories
+## One Letter Wonders
 `src/scatterEngine.ts` contains 102 categories across eight topic groups. Each category has local example witnesses used to admit only answerable letter/category pairs; these examples never appear in active play. Matching selects distinct answer families and caps each topic at two categories. Letter shuffle bags, category history, scores and paused/running timers persist with the session.
 
-`src/Scattergories.tsx` implements optional setup, individual/teams, 10/12 categories, 60/90/120/180-second timers, optional sound, classic/house scoring, per-category comparison, cumulative leaderboards and round/game endings. No written answers are collected or automatically judged.
+`src/Scattergories.tsx` implements optional setup, individual/teams, 10/12 categories, 60/90/120/180-second timers, optional sound, standard (2/1/0, default) or strict (1/0) scoring, one golden category per round worth double, per-category comparison, cumulative leaderboards and round/game endings. No written answers are collected or automatically judged.
 
 `node tests/scattergories.mjs` checks the complete setup/play/comparison/next-round flow, timer controls and expiry, sound, manual ending, both scoring modes, teams and persisted resume.
 
@@ -62,7 +62,7 @@ Profiles, scores and certificates stay in the current browser. Backup/restore is
 `node tests/clubhouse.mjs` checks profiles, guest play, party rosters, drawing votes, real game results, standings, certificates, profile merging and backup/restore. `node tests/club-results.mjs` checks replay identities, team assignments, party attribution and safe handling of storage failures.
 
 ## Timer buzzer
-`src/timerSound.ts` synthesises a short buzzer locally with Web Audio. Every timed game uses it (Impossible Drawing, Secret Code, 5-Second Challenge, Doodle Detective, Paper Escape Room and Scattergories). `TimerSoundToggle` controls a shared, device-local sound preference, on by default. Audio is prepared during user gestures for mobile autoplay rules. Pauses, resets and manual finishes do not trigger it; deadline keys prevent repeated sounds. Unsupported audio never interrupts gameplay.
+`src/timerSound.ts` synthesises a short buzzer locally with Web Audio. Every timed game uses it (Impossible Drawing, Secret Code, 5-Second Challenge, Doodle Detective, Paper Escape Room and One Letter Wonders). `TimerSoundToggle` controls a shared, device-local sound preference, on by default. Audio is prepared during user gestures for mobile autoplay rules. Pauses, resets and manual finishes do not trigger it; deadline keys prevent repeated sounds. Unsupported audio never interrupts gameplay.
 `node tests/timer-buzzer.mjs` checks all six timed games, expiry, single playback, pause/reset/manual-end silence and shared mute persistence using a mocked audio context. Real-device audibility remains unverified.
 
 ## Four additional paper games

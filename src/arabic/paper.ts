@@ -3,7 +3,7 @@ import{list,content,vocabulary,drawingActions,places}from'./common';
 import{arabicCode,arabicWordChallenge,arabicAlphabet,encodeArabic}from'./words';
 import{creativeChallenge}from'./prompts';
 export function arabicGenerate(id:string,s:Settings,history:string[]=[]):Challenge{
- if(id==='battle')return {key:'ar:battle:board',text:'معركة السفن',instruction:'ارسموا شبكاتكم على الورق، وخبّوا السفن ونادوا الإحداثيات بالتناوب.'};
+ if(id==='battle')return {key:'ar:battle:board',text:'وين الأسطول؟',instruction:'ارسموا شبكاتكم على الورق، وخبّوا السفن ونادوا الإحداثيات بالتناوب.'};
  if(id==='escape')return {key:'ar:escape:mission',text:'مهمة تحتاج تعاونكم لفتح كل الأقفال.',instruction:'اقروا الألغاز وحلّوها على الورق قبل لا يخلص الوقت.'};
  if(id==='code')return arabicCode(s.difficulty,history);
  if(id==='ladder'||id==='anagram')return arabicWordChallenge(id,s.difficulty,history);
