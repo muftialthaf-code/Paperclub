@@ -1,5 +1,5 @@
 /**
- * Expanded English banks for Table Topics, Convince Us, What Would You Do?, Two Truths and a Lie and Opposite Answers.
+ * Expanded English banks for Surprise Speech, Convince Us, What Would You Do?, Two Truths and a Lie and Opposite Answers.
  * Everything is assembled deterministically from curated lists and templates, so prompt keys stay stable.
  */
 import{foods,animals,places,activities,wouldDo,canDo,havePast,claimsMedium,claimsHard,confessions,wouldChoose}from'./yesnoExpansion';
@@ -10,7 +10,7 @@ const unique=(items:string[])=>[...new Set(items)];
 const cap=(s:string)=>s[0].toUpperCase()+s.slice(1);
 type Levels={Easy:string[],Medium:string[],Hard:string[]};
 
-// ---------- Table Topics ----------
+// ---------- Surprise Speech ----------
 const favourites=list('animal|food|game|colour|season|place to visit|toy|song|story|sport|subject at school|holiday|dessert|drink|fruit|vegetable|picnic food|kind of weather|bedtime story|cartoon|film|book|way to travel|hobby|time of day|room in the house|thing to draw|thing to build|memory|birthday');
 export const topics:Levels={
  Easy:unique([

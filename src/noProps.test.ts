@@ -69,7 +69,7 @@ test('Countdown and Rapid Fire have ten times the original categories in English
  }
  setLocale('en' as any);
 });
-test('Would You Rather, Take a Side and Invent Something hold at least ten times the original items per level in both languages with unique keys',async()=>{
+test('Split the Table, Take a Side and Invent Something hold at least ten times the original items per level in both languages with unique keys',async()=>{
  const{dilemmaPools,inventionPools}=await import('./creativeGames');const{arabicDilemmas,arabicInventions}=await import('./arabic/prompts');
  for(const level of['Easy','Medium','Hard']){
   for(const[name,pool]of Object.entries({enDilemmas:dilemmaPools[level],enInventions:inventionPools[level],arDilemmas:arabicDilemmas[level],arInventions:arabicInventions[level]})){
@@ -79,7 +79,7 @@ test('Would You Rather, Take a Side and Invent Something hold at least ten times
   }
  }
 });
-test('Table Topics, Convince Us, What Would You Do?, Two Truths and Opposite Answers have at least ten times the original English prompts, with correct answers and no repeats in one cycle',()=>{
+test('Surprise Speech, Convince Us, What Would You Do?, Two Truths and Opposite Answers have at least ten times the original English prompts, with correct answers and no repeats in one cycle',()=>{
  const floors:Record<string,number>={'np-topics':320,'np-convince':320,'np-scenario':320,'np-truths':320,'np-opposite':320};
  for(const[game,floor]of Object.entries(floors))for(const level of['Easy','Medium','Hard']){
   const history:string[]=[];const texts=new Set<string>();
@@ -90,7 +90,7 @@ test('Table Topics, Convince Us, What Would You Do?, Two Truths and Opposite Ans
  const words=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
  assert.equal(words.length,20);
 });
-test('Arabic Table Topics, Convince Us, What Would You Do? and Two Truths hold ten times the originals with no repeats in one cycle; Opposite Answers answers are well formed',async()=>{
+test('Arabic Surprise Speech, Convince Us, What Would You Do? and Two Truths hold ten times the originals with no repeats in one cycle; Opposite Answers answers are well formed',async()=>{
  const{setLocale}=await import('./i18n/locale');setLocale('ar-SA' as any);
  try{
   for(const game of['np-topics','np-convince','np-scenario','np-truths'])for(const level of['Easy','Medium','Hard']){

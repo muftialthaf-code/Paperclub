@@ -1,5 +1,5 @@
 /**
- * Expanded English category phrases for Categories Countdown, Rapid Fire and The 5-Second Challenge.
+ * Expanded English category phrases for Categories Countdown, Rapid Fire and Buzzer Panic.
  * Phrases are lowercase noun phrases ("things in a kitchen"). Easy uses the kid-friendly first part of each
  * family (listed first); Medium uses every item. Hard has its own word-play list (countdown/rapid) and trivia list (5-second).
  * Every family is rich enough that a countdown of 3/5/7 answers is realistic.

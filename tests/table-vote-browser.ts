@@ -18,8 +18,8 @@ try{
  const jsqr=await import('jsqr' as string).then(m=>m.default||m).catch(()=>null);
  const phone=async(token:string,path='/venue/harbour-vote',motion:'reduce'|'no-preference'='reduce')=>{const context=await browser!.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2,reducedMotion:motion});await context.addCookies([{name:'pc-venue-'+locationId,value:token,url:origin+'/api/venue/harbour-vote',httpOnly:true,sameSite:'Strict'}]);const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));await page.goto(origin+path);if(!path.includes('room='))await page.getByRole('button',{name:'Table Vote',exact:true}).click();return page};
  const host=await phone(raw),guest=await phone(raw2,'/venue/harbour-vote','no-preference');
- // Host a Would You Rather table, show the QR, join by scanning (the room URL pre-fills the code).
- await host.getByLabel('Your name').fill('Host');await host.getByRole('button',{name:'Would You Rather',exact:true}).click();
+ // Host a Split the Table table, show the QR, join by scanning (the room URL pre-fills the code).
+ await host.getByLabel('Your name').fill('Host');await host.getByRole('button',{name:'Split the Table',exact:true}).click();
  const code=(await host.locator('.table-vote-code').innerText()).trim();assert.match(code,/^\d{4}$/);
  const qr=host.locator('.table-vote-qr');await qr.waitFor();
  if(jsqr){const png=await qr.screenshot();const{data,info}=await sharp(png).ensureAlpha().raw().toBuffer({resolveWithObject:true});assert.equal(jsqr(new Uint8ClampedArray(data),info.width,info.height)?.data,origin+'/venue/harbour-vote?room='+code,'the lobby QR decodes to the venue URL with the room code')}else console.log('NOTE: jsqr missing; QR not decoded');
@@ -52,5 +52,5 @@ try{
  await guest2.getByRole('button',{name:'Karak tea',exact:true}).waitFor();await guest2.getByRole('button',{name:'Date cake',exact:true}).waitFor();
  await guest2.getByRole('button',{name:'Karak tea',exact:true}).click();await host.getByRole('button',{name:'Karak tea',exact:true}).click();await host.getByText('2/2 voted').waitFor();await host.getByRole('button',{name:'Reveal results'}).click();await host.getByText('The majority gets a point.').waitFor({timeout:9000});
  assert.equal(await host.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'fits mobile width');
- assert.deepEqual(errors,[]);console.log('PASS: QR join, count-in reveal with names, Would You Rather, Hot Takes, Guess the Majority and Menu Vote on two phones. Screenshots: '+output);
+ assert.deepEqual(errors,[]);console.log('PASS: QR join, count-in reveal with names, Split the Table, Hot Takes, Guess the Majority and Menu Vote on two phones. Screenshots: '+output);
 }finally{await browser?.close();if(server)await new Promise<void>(r=>server!.close(()=>r()));await pool.end();await master.query('DROP SCHEMA '+schema+' CASCADE');await master.end()}

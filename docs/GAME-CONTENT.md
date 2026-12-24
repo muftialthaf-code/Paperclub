@@ -15,7 +15,7 @@ Large libraries are assembled deterministically from curated lists and wording t
 | Don't Say Yes or No | `src/content/yesnoExpansion.ts` | `src/arabic/yesnoExpansion.ts` |
 | Topics, Convince, Scenario, Truths, Opposite | `src/content/spokenExpansion.ts` | `src/arabic/spokenExpansion.ts` |
 | Countdown, Rapid Fire, 5-Second categories | `src/content/categoryExpansion.ts` | `src/arabic/categoryExpansion.ts` |
-| Would You Rather, Take a Side, Invent | `src/content/dilemmaExpansion.ts` | `src/arabic/dilemmaExpansion.ts` |
+| Split the Table, Take a Side, Invent | `src/content/dilemmaExpansion.ts` | `src/arabic/dilemmaExpansion.ts` |
 | Drawing and concept pools | `src/content/drawingExpansion.ts` | `src/arabic/vocabularyExpansion.ts` |
 | Anagram Race, Secret Code Easy | `src/content/anagramExpansion.ts`, `codeWordsExpansion.ts` | tiles from `scripts/generate-arabic-tiles.ts` |
 

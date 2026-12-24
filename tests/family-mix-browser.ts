@@ -13,7 +13,7 @@ try{
  const context=await browser.newContext({viewport:{width:1100,height:1000}});await context.addInitScript(value=>{if(!localStorage.getItem('pc-clubhouse'))localStorage.setItem('pc-clubhouse',value)},JSON.stringify(club));
  const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));await page.goto(origin+'/');
  await page.getByRole('button',{name:'Game Library',exact:true}).first().click();await page.getByRole('button',{name:'No Props Needed'}).first().click();
- await page.getByRole('button',{name:'Table Topics',exact:true}).first().click();
+ await page.getByRole('button',{name:'Surprise Speech',exact:true}).first().click();
  const names=()=>page.locator('.setup-modal .name-inputs input').evaluateAll(els=>els.map(e=>(e as HTMLInputElement).value));
  // the setup opens with the Clubhouse family, not Player 1..4; guests and archived profiles are left out
  await page.locator('#np-setup-title').waitFor();await page.getByText('Player names & saved profiles (optional)').click();

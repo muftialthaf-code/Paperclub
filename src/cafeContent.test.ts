@@ -7,7 +7,7 @@ import{stemOf,STEM_WINDOW}from'./business/cafeSelect';
 import{setCafeMode}from'./business/cafeMode';
 import{generate,defaults}from'./engine';import{setLocale}from'./i18n/locale';
 const levels=['Easy','Medium','Hard'];
-test('Friends Would You Rather has at least 150 pairs in both languages, keys unique, pairs aligned',()=>{
+test('Friends Split the Table has at least 150 pairs in both languages, keys unique, pairs aligned',()=>{
  assert.ok(friendsDilemmas.length>=150);assert.equal(arabicFriendsDilemmas.length,friendsDilemmas.length);
  assert.equal(new Set(friendsDilemmas.map(d=>d.key)).size,friendsDilemmas.length);
  for(const d of [...friendsDilemmas,...arabicFriendsDilemmas]){assert.ok(d.a&&d.b&&d.a!==d.b)}
@@ -43,7 +43,7 @@ test('café mode Two Truths Hard gives short topic labels, other levels unchange
  setCafeMode(true);try{const p=spokenPrompt('np-truths','Hard',[]);assert.ok(cafeTruthLabels.includes(p.text),p.text);assert.ok(p.text.split(' ').length<=4);
   const easy=spokenPrompt('np-truths','Easy',[]);assert.ok(!easy.key.includes('cafe'))}finally{setCafeMode(false)}
 });
-test('café mode Would You Rather uses the Friends pool for Medium only, and the normal library otherwise',()=>{
+test('café mode Split the Table uses the Friends pool for Medium only, and the normal library otherwise',()=>{
  const friendsKeys=new Set(friendsDilemmas.map(d=>d.key)),arKeys=new Set(arabicFriendsDilemmas.map(d=>d.key));
  const draw=(fn:()=>string)=>Array.from({length:12},fn);
  setCafeMode(true);try{

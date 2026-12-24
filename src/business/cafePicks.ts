@@ -15,7 +15,7 @@ export const LEGACY_DEFAULT_GAMES:string[][]=[
  ['rather','five','np-topics','np-yesno','np-likely','np-hottakes','np-side','np-truths','np-rapid','np-opposite','np-countdown','np-association','np-scenario','vote'],
 ].map(l=>[...l].sort());
 export const isUntouchedDefault=(list:string[])=>{const s=[...list].sort().join('|');return LEGACY_DEFAULT_GAMES.some(l=>l.join('|')===s)};
-/** Sections of the guest page. Would You Rather and 5-Second Challenge are registered as paper games but need no pens. */
+/** Sections of the guest page. Split the Table and Buzzer Panic are registered as paper games but need no pens. */
 export type CafeSection='phones'|'pass'|'pen';
 export const cafeSection=(g:{id:string,collection:string}):CafeSection=>g.id==='vote'?'phones':g.collection==='none'||g.id==='rather'||g.id==='five'?'pass':'pen';
 const rank=(id:string)=>{const i=CAFE_PICKS.indexOf(id);if(i>=0)return i;const j=CAFE_MORE.indexOf(id);return j>=0?100+j:1000};

@@ -60,7 +60,7 @@ try{
   await p2.locator('#vs-phones').waitFor();assert.deepEqual(await p2.locator('.venue-section h2').allInnerTexts(),['Everyone on their phones','Pass the phone','Grab a pen']);
   assert.equal(await p2.locator('.game-card').count(),8+2,'eight phone and spoken games plus the two paper games');assert.equal(await p2.locator('section[aria-labelledby=vs-phones] .game-card').count(),1);assert.ok(await p2.getByRole('heading',{name:'Table Vote'}).first().isVisible());
   const more=p2.getByRole('button',{name:/More games \(5\)/});await more.click();assert.equal(await p2.locator('section[aria-labelledby=vs-more] .game-card').count(),5,'the five other default games wait under More games');assert.equal(await p2.getByRole('heading',{name:'Take a Side'}).count(),0,'Take a Side is not offered');
-  await p2.locator('.game-card').filter({hasText:'5-Second'}).first().getByRole('button',{name:/Open|Play|5-Second/}).last().click();
+  await p2.locator('.game-card').filter({hasText:'Buzzer Panic'}).first().getByRole('button',{name:/Open|Play|Buzzer Panic/}).last().click();
   await p2.getByRole('button',{name:/Everyone ready/}).click();
   assert.equal(await p2.getByRole('timer',{name:'Time left'}).count(),0,'no big timer until the timer starts');
   await p2.getByRole('button',{name:'Start timer'}).click();

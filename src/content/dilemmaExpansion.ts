@@ -1,5 +1,5 @@
 /**
- * Expanded English dilemmas (Would You Rather? / Take a Side) and inventions (Invent Something).
+ * Expanded English dilemmas (Split the Table / Take a Side) and inventions (Invent Something).
  * Dilemmas pair items from curated lists using fixed offsets so every pair is distinct and deterministic.
  * Inventions cross a purpose list with a thing or a constraint list.
  */

@@ -3,7 +3,7 @@ import{Rooms,ROOM_LIMITS}from'./business/rooms';
 import{dilemmaPools}from'../../src/creativeGames';import{likelyTo}from'../../src/content/friendsContent';
 const pair=dilemmaPools.Medium[0];const likely=`Who at the table is most likely to ${likelyTo.Medium[0]}?`;
 const err=(fn:()=>unknown,code:string)=>assert.throws(fn,(e:any)=>e.code===code||e.message===code||String(e.message).includes(code));
-test('Table Vote: a Would You Rather room scores the majority and hides votes until the reveal',()=>{
+test('Table Vote: a Split the Table room scores the majority and hides votes until the reveal',()=>{
  const r=new Rooms();const h=r.create('L1','rather','Host');const a=r.join('L1',h.code,'Amal'),c=r.join('L1',h.code,'Sami');
  r.round('L1',h.code,h.key,{a:pair.a,b:pair.b,text:'x'});
  r.vote('L1',h.code,h.key,'A');r.vote('L1',h.code,a.key,'A');r.vote('L1',h.code,c.key,'B');

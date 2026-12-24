@@ -36,7 +36,7 @@ export function menuSpoken(game:string,level:string,history:string[],random:()=>
  const o=options[Math.floor(random()*options.length)];const text=fill(o.t,o.item);
  return{key:o.key,text,...(game==='np-countdown'?{required:level==='Easy'?3:level==='Medium'?5:7}:{})};
 }
-/** Two items of the same kind as a Would You Rather pair. */
+/** Two items of the same kind as a Split the Table pair. */
 export function menuPair(history:string[],random:()=>number=Math.random):{key:string,a:string,b:string}|null{
  const list=usable();const pairs:Array<[MenuItem,MenuItem]>=[];
  for(const kind of['drink','food','dessert','service','product']as const){const group=list.filter(i=>i.kind===kind);for(let x=0;x<group.length;x++)for(let y=x+1;y<group.length;y++)pairs.push([group[x],group[y]])}
@@ -47,7 +47,7 @@ export function menuPair(history:string[],random:()=>number=Math.random):{key:st
 /** Menu-based Challenge objects for the paper-and-pen engine. */
 export function menuChallenge(id:string,level:string,history:string[],random:()=>number=Math.random){
  const list=usable();if(!list.length||random()>=MENU_SHARE)return null;const ar=isArabic();
- if(id==='rather'){const pair=menuPair(history,random);return pair?{key:pair.key,text:ar?'وش تختار؟':'Would you rather…',optionA:pair.a,optionB:pair.b,category:ar?'من قائمتنا':'From our menu',instruction:ar?'كل واحد يختار لحاله. اكشفوا اختياركم مع بعض، وبعدها قولوا ليه. اسمعوا لبعض باحترام.':'Choose independently, then reveal A or B together. Take turns explaining why. There is no correct answer; listen to each other’s reasoning.'}:null}
+ if(id==='rather'){const pair=menuPair(history,random);return pair?{key:pair.key,text:ar?'وش تختار؟':'Which would you choose?',optionA:pair.a,optionB:pair.b,category:ar?'من قائمتنا':'From our menu',instruction:ar?'كل واحد يختار لحاله. اكشفوا اختياركم مع بعض، وبعدها قولوا ليه. اسمعوا لبعض باحترام.':'Choose independently, then reveal A or B together. Take turns explaining why. There is no correct answer; listen to each other’s reasoning.'}:null}
  if(id==='five'){const edible=list.filter(i=>isFoodKind(i.kind));if(!edible.length)return null;const food=edible.filter(i=>i.kind!=='drink');const pool=(food.length?food:edible);const options=pool.map(item=>({key:`menu:five:${pickName(item)}`,item})).filter(o=>!history.includes(o.key));if(!options.length)return null;const o=options[Math.floor(random()*options.length)];const n=level==='Easy'?2:3;
   return{key:o.key,text:ar?`اذكر ${n===2?'مثالين':'ثلاثة أمثلة'}: مكونات ممكن تلقاها في ${pickName(o.item)}.`:`Name ${n===2?'two':'three'} ingredients you might find in ${pickName(o.item)}.`,instruction:ar?'اقروا الفئة أول، وبعدها شغّلوا الخمس ثواني. المضيف يشيك الإجابات ويحسب النقاط.':'Read the challenge aloud, then start the timer. Players write their answers. The host checks them.'}}
  if(id==='detective'){const options=list.map(item=>({key:`menu:detective:${pickName(item)}`,item})).filter(o=>!history.includes(o.key));if(!options.length)return null;const o=options[Math.floor(random()*options.length)];return{key:o.key,text:pickName(o.item),instruction:ar?'أرِ السر للرسام فقط. يرسم دليل بعد دليل، والباقين يكتبون تخمينهم.':'Show the secret to the artist only. Draw one clue at a time. Everyone else writes a guess.'}}

@@ -38,7 +38,7 @@ test('one golden category per round counts double, and sessions saved without on
  let s:ScatterState={...createScatterRound(scatterDefaults),golden:0};s=awardScatter(s,0,2);assert.deepEqual(scatterScores(s),[4,0]);
  assert.deepEqual(scatterScores({...s,golden:1}),[2,0]);assert.deepEqual(scatterScores({...s,golden:undefined}),[2,0]);
 });
-test('public game names and rules never use trademarked Hasbro game names',()=>{
+test('public game names and rules never use other companies’ trademarked game names',()=>{
  const text=JSON.stringify([games.map(g=>[g.name,g.desc,g.tag]),rules,['Easy','Medium','Hard'].map(d=>battleRules(battleConfig(d)))]);
- assert.doesNotMatch(text,/scattergor|battleship/i);
+ assert.doesNotMatch(text,/scattergor|battleship|would you rather|5[- ]second (challenge|rule)|table topics/i);
 });

@@ -348,14 +348,14 @@
     {
       "id": "vote",
       "english": {
-        "Easy": "Table Vote has no bank of its own: it reuses the Would You Rather (Friends pool at Social), Most Likely To and Hot Takes banks, and Menu Vote uses the venue’s own menu items",
-        "Medium": "Table Vote has no bank of its own: it reuses the Would You Rather (Friends pool at Social), Most Likely To and Hot Takes banks, and Menu Vote uses the venue’s own menu items",
-        "Hard": "Table Vote has no bank of its own: it reuses the Would You Rather (Friends pool at Social), Most Likely To and Hot Takes banks, and Menu Vote uses the venue’s own menu items"
+        "Easy": "Table Vote has no bank of its own: it reuses the Split the Table (Friends pool at Social), Most Likely To and Hot Takes banks, and Menu Vote uses the venue’s own menu items",
+        "Medium": "Table Vote has no bank of its own: it reuses the Split the Table (Friends pool at Social), Most Likely To and Hot Takes banks, and Menu Vote uses the venue’s own menu items",
+        "Hard": "Table Vote has no bank of its own: it reuses the Split the Table (Friends pool at Social), Most Likely To and Hot Takes banks, and Menu Vote uses the venue’s own menu items"
       },
       "arabic": {
-        "Easy": "Table Vote has no bank of its own: it reuses the Would You Rather (Friends pool at Social), Most Likely To and Hot Takes banks, and Menu Vote uses the venue’s own menu items",
-        "Medium": "Table Vote has no bank of its own: it reuses the Would You Rather (Friends pool at Social), Most Likely To and Hot Takes banks, and Menu Vote uses the venue’s own menu items",
-        "Hard": "Table Vote has no bank of its own: it reuses the Would You Rather (Friends pool at Social), Most Likely To and Hot Takes banks, and Menu Vote uses the venue’s own menu items"
+        "Easy": "Table Vote has no bank of its own: it reuses the Split the Table (Friends pool at Social), Most Likely To and Hot Takes banks, and Menu Vote uses the venue’s own menu items",
+        "Medium": "Table Vote has no bank of its own: it reuses the Split the Table (Friends pool at Social), Most Likely To and Hot Takes banks, and Menu Vote uses the venue’s own menu items",
+        "Hard": "Table Vote has no bank of its own: it reuses the Split the Table (Friends pool at Social), Most Likely To and Hot Takes banks, and Menu Vote uses the venue’s own menu items"
       }
     },
     {

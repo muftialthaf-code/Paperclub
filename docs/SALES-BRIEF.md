@@ -7,14 +7,14 @@ Paperclub is a games website for friends and groups that a café brands as its o
 Give every table something to do besides their phones, so friends and groups stay longer, order more and come back, and your café becomes the place that has the games.
 
 ## What guests get
-- 24 screen-light party and table games: trivia, Would You Rather, Don't Say Yes or No, 5 Second Challenge, drawing games and more.
+- 24 screen-light party and table games: trivia, Split the Table, Don't Say Yes or No, Buzzer Panic, drawing games and more.
 - Fully bilingual, English and Saudi Najdi Arabic, with a proper right-to-left layout.
 - Difficulty adapts to who is playing (kids, mixed ages, adults), so one table of mixed ages stays engaged.
 - Works on any phone browser. Tens of thousands of prompts, so games rarely repeat.
 
 ## What the café gets
 - **Your own branded page**: your logo centred at the top, colours picked automatically from your logo, and your name on the guest experience.
-- **Your menu inside the games**: your dishes and drinks appear in trivia, Would You Rather and challenge rounds, so guests meet your menu while having fun.
+- **Your menu inside the games**: your dishes and drinks appear in trivia, Split the Table and challenge rounds, so guests meet your menu while having fun.
 - **One QR code per café**: print it on a table card. We provide a bilingual A5/A4 print card.
 - **A six-digit code of the day** (24-hour window) that staff share at the table. It keeps play to real customers and rotates automatically if someone tries to guess it.
 - **No play timer.** Guests play as long as they are there.
@@ -39,14 +39,14 @@ Family-friendly cafés, shisha-free daytime cafés, restaurants with long waits,
 - Pricing and billing are not built yet. Quote only what has been agreed in person.
 - Arabic copy is awaiting native-speaker review.
 - Impact on spend or dwell time is not yet measured. Do not quote numbers. Offer a pilot and share the report data.
-- Table Vote lets every guest play on their own phone. Menu items appear in some games (trivia, Would You Rather, 5 Second Challenge, drawing and spoken prompts), not all 26.
+- Table Vote lets every guest play on their own phone. Menu items appear in some games (trivia, Split the Table, Buzzer Panic, drawing and spoken prompts), not all 26.
 - The Long Table: a 40-minute mystery for 3 to 6 friends, 10 different stories, in English and Najdi Arabic, not yet tested in a real café.
 - The Long Table also has The Lost Spring: a team game for 3 to 6 friends, about 35 minutes, where the whole table shares water, food and hope to cross the desert together. in English and Najdi Arabic, not yet tested in a real café.
 
 ## What guests see at the table (café mode)
 Guests who open a café's page get a short, three-part game menu instead of the full library:
-- **Everyone on their phones.** Table Vote. One guest opens a table and the others join by scanning the QR code on the host's screen (or typing the four-digit code). Five modes: **Would You Rather**, **Most Likely To** (the table votes for a person), **Hot Takes** (agree or disagree, then the split is revealed with names), **Guess the Majority** (vote, and also predict what the table will choose; one point per correct prediction, with a running scoreboard) and **Menu Vote** (the host picks two items from the café's own menu and the table votes). Results appear after a three-second count-in, with names revealed one by one.
-- **Pass the phone.** Quick spoken games on one phone: Would You Rather, Most Likely To, Hot Takes (with an optional "Defend it" round where one person argues for and one against), Don't Say Yes or No, Two Truths and a Lie, 5-Second Challenge and Categories Countdown.
+- **Everyone on their phones.** Table Vote. One guest opens a table and the others join by scanning the QR code on the host's screen (or typing the four-digit code). Five modes: **Split the Table**, **Most Likely To** (the table votes for a person), **Hot Takes** (agree or disagree, then the split is revealed with names), **Guess the Majority** (vote, and also predict what the table will choose; one point per correct prediction, with a running scoreboard) and **Menu Vote** (the host picks two items from the café's own menu and the table votes). Results appear after a three-second count-in, with names revealed one by one.
+- **Pass the phone.** Quick spoken games on one phone: Split the Table, Most Likely To, Hot Takes (with an optional "Defend it" round where one person argues for and one against), Don't Say Yes or No, Two Truths and a Lie, Buzzer Panic and Categories Countdown.
 - **Grab a pen.** Only if the café turns on **We provide paper and pencils** (off by default): Speed Drawing and The Impossible Drawing.
-At most eight games are shown, with the rest under **More games**. Levels read **Warm-up / Social / Deeper** (Arabic: تسخين / سوالف / أعمق) instead of kid and adult labels. The 5-Second Challenge and Categories Countdown can show a full-screen countdown that the whole table can read, with a loud buzzer.
+At most eight games are shown, with the rest under **More games**. Levels read **Warm-up / Social / Deeper** (Arabic: تسخين / سوالف / أعمق) instead of kid and adult labels. Buzzer Panic and Categories Countdown can show a full-screen countdown that the whole table can read, with a loud buzzer.
 - **Pilot numbers.** Each café can see, per game, how many were started, how many rounds were played and how many were left before the end of round one (no names or scores are stored). Offer these as the pilot report. They are counts of games, not people.

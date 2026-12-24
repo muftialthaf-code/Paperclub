@@ -8,7 +8,7 @@ import type{MenuItem}from'./types';
 type Player={id:string,name:string,score:number,isHost:boolean,voted:boolean};
 type RoomState={code:string,kind:RoomKind,phase:'lobby'|'voting'|'reveal'|'finished',round:number,prompt:null|{text:string,a?:string,b?:string},me:{id:string,isHost:boolean,vote:string|null,prediction:string|null},players:Player[],tally:Record<string,number>|null,voters:Record<string,string[]>|null,predicted:Record<string,string[]>|null,winners:string[]};
 const LEVELS:Array<[string,string,string]>=[['Easy','Warm-up','تسخين'],['Medium','Social','سوالف'],['Hard','Deeper','أعمق']];
-const KINDS:Array<[RoomKind,string,string]>=[['rather','Would You Rather','تفضل وش'],['likely','Most Likely To','مين الأكثر'],['hottakes','Hot Takes','رأي جريء'],['majority','Guess the Majority','خمّن الأغلبية'],['menu','Menu Vote','تصويت المنيو']];
+const KINDS:Array<[RoomKind,string,string]>=[['rather','Split the Table','تفضل وش'],['likely','Most Likely To','مين الأكثر'],['hottakes','Hot Takes','رأي جريء'],['majority','Guess the Majority','خمّن الأغلبية'],['menu','Menu Vote','تصويت المنيو']];
 const kindName=(k:RoomKind)=>{const row=KINDS.find(x=>x[0]===k)!;return b(row[1],row[2])};
 const reducedMotion=()=>{try{return window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch{return false}};
 const itemName=(i:MenuItem)=>isArabic()?(i.ar||i.en):(i.en||i.ar);

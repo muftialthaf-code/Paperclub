@@ -1,5 +1,5 @@
 export const noPropsGames=[
-{id:'np-topics',name:'Table Topics',category:'Speaking',desc:'A surprise topic. A minute to make it yours.',min:1,max:8,age:5,time:15,icon:'book',color:'blue',tag:'Find your voice'},
+{id:'np-topics',name:'Surprise Speech',category:'Speaking',desc:'A surprise topic. A minute to make it yours.',min:1,max:8,age:5,time:15,icon:'book',color:'blue',tag:'Find your voice'},
 {id:'np-story60',name:'Story in 60 Seconds',category:'Imagination',desc:'Three words. One story. Tell it out loud.',min:1,max:8,age:5,time:15,icon:'book',color:'peach',tag:'Connect the unexpected'},
 {id:'np-convince',name:'Convince Us',category:'Speaking',desc:'Defend a surprising idea. Win us over.',min:1,max:8,age:5,time:15,icon:'bolt',color:'lilac',tag:'Make your case'},
 {id:'np-side',name:'Take a Side',category:'Speaking',desc:'Choose a position. Defend it. Listen again.',min:1,max:8,age:5,time:15,icon:'book',color:'sage',tag:'A friendly debate'},
