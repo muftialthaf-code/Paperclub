@@ -9,7 +9,7 @@ try{
  await migrate(pool,'db/postgres');await migrateAuth(pool,auth);server=serve({overrideGlobalObjects:false,fetch:app.fetch,hostname:'127.0.0.1',port:18084});
  const businessId=crypto.randomUUID(),locationId=crypto.randomUUID(),codeId=crypto.randomUUID(),sessionId=crypto.randomUUID();
  const logoId=crypto.randomUUID();await pool.query("INSERT INTO businesses(id,name,status,contact_email) VALUES ($1,'Harbour Café','active','host@example.test')",[businessId]);await pool.query('INSERT INTO venue_assets(id,business_id,content) VALUES ($1,$2,$3)',[logoId,businessId,await sharp({create:{width:240,height:90,channels:4,background:'#bc4d3a'}}).png().toBuffer()]);
- const brand={...blankBrand('Harbour Café'),logoId,menu:[{kind:'drink',en:'Karak tea',ar:'شاي كرك'},{kind:'dessert',en:'Date cake',ar:'كيكة التمر'}],games:['vote','np-yesno'],categories:[]};
+ const brand={...blankBrand('Harbour Café'),logoId,menu:[{kind:'drink',en:'Karak tea',ar:'شاي كرك'},{kind:'dessert',en:'Date cake',ar:'كيكة التمر'},...['Purple berry latte','Red velvet mocha','Marshmallow hot chocolate','Halloumi croissant','Spicy chicken toastie','Strawberry kunafa'].map(en=>({kind:'food' as const,en,ar:''}))],games:['vote','np-yesno'],categories:[]};
 
  await pool.query("INSERT INTO venue_locations(id,business_id,slug,name,status,draft,published,rotation_anchor) VALUES ($1,$2,'harbour-vote','Harbour','active',$3,$3,NOW())",[locationId,businessId,JSON.stringify(brand)]);
  await pool.query("INSERT INTO venue_daily_codes(id,location_id,starts_at,expires_at,verifier,ciphertext) VALUES ($1,$2,NOW()-INTERVAL '1 hour',NOW()+INTERVAL '23 hours','x','x')",[codeId,locationId]);
@@ -48,7 +48,7 @@ try{
  await host.getByText(/Right on the majority: Host/).waitFor({timeout:9000});assert.equal(await host.locator('.score-row').filter({hasText:'Host'}).locator('b').innerText(),'1');assert.equal(await host.locator('.score-row').filter({hasText:'Amal'}).locator('b').innerText(),'0');
  await host.getByRole('button',{name:'Leave table'}).click();await guest2.getByRole('button',{name:'Back to games'}).or(guest2.getByRole('button',{name:'Leave table'})).click();
  // Menu Vote: the host picks two of the venue's own items.
- await lobby('Menu Vote');await host.getByRole('button',{name:'Karak tea',exact:true}).click();await host.getByRole('button',{name:'Date cake',exact:true}).click();await host.getByRole('button',{name:'Start first round'}).click();
+ await lobby('Menu Vote');for(const sel of['.table-vote-qr','.table-vote-code','.table-vote-menu button:last-child']){const x=(await host.locator(sel).last().boundingBox())!;assert.ok(x.x>=0&&x.x+x.width<=390,'a long menu keeps '+sel+' on the phone screen: '+JSON.stringify(x))}await host.getByRole('button',{name:'Karak tea',exact:true}).click();await host.getByRole('button',{name:'Date cake',exact:true}).click();await host.getByRole('button',{name:'Start first round'}).click();
  await guest2.getByRole('button',{name:'Karak tea',exact:true}).waitFor();await guest2.getByRole('button',{name:'Date cake',exact:true}).waitFor();
  await guest2.getByRole('button',{name:'Karak tea',exact:true}).click();await host.getByRole('button',{name:'Karak tea',exact:true}).click();await host.getByText('2/2 voted').waitFor();await host.getByRole('button',{name:'Reveal results'}).click();await host.getByText('The majority gets a point.').waitFor({timeout:9000});
  assert.equal(await host.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'fits mobile width');
